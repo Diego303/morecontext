@@ -1,0 +1,11 @@
+---
+// Fase 14.3: frases con las que alguien busca esta página (campo «consultas» del frontmatter). Van en un atributo
+// que solo indexa Pagefind (data-pagefind-index-attrs): no es texto visible ni texto oculto con CSS.
+// El peso va en un elemento que lo envuelve: en Pagefind 1.5, data-pagefind-weight en el propio elemento no afecta a
+// sus atributos indexados (comprobado: misma puntuación con 0,5 y con 5); envolviéndolo, sí.
+interface Props { consultas?: string[] }
+const { consultas = [] } = Astro.props;
+---
+{consultas.length > 0 && (
+  <span data-pagefind-weight="0.5"><span data-consultas={consultas.join(' · ')} data-pagefind-index-attrs="data-consultas"></span></span>
+)}

@@ -2,6 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import LecturaLayout from '../../layouts/LecturaLayout.astro';
+import Consultas from '../../components/entrada/Consultas.astro';
 import { publicados } from '../../lib/contenido';
 import { TEMA } from '../../lib/nombres';
 import { ldArticulo } from '../../lib/jsonld';
@@ -21,5 +22,6 @@ const { Content, headings } = await render(e);
       <div><dt>Tema</dt><dd>{TEMA[e.data.tema]}</dd></div>
     </dl>
   </div>
+  <Consultas consultas={e.data.consultas} />
   <Content />
 </LecturaLayout>

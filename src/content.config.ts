@@ -23,6 +23,8 @@ const nivelDificultad = z.enum(['inicial', 'intermedio', 'avanzado']);
 const temaReceta = z.enum(['prompting', 'herramientas', 'rag', 'agentes', 'evals', 'produccion', 'seguridad']); // recetas y problemas
 const categoriaGlosario = z.enum(['fundamentos', 'prompting', 'herramientas', 'contexto', 'agentes', 'evals', 'produccion', 'seguridad']); // glosario y biblioteca
 const escala = z.number().int().min(1).max(3);
+// Fase 14.3: cómo busca la página quien tiene el problema; lo indexa Pagefind (Consultas.astro). Nunca frases del eval.
+const consultas = z.array(z.string().min(8).max(140)).max(5).optional();
 
 // ---------- Portadillas de sección: contenido/<seccion>/index.md ----------
 const secciones = defineCollection({
@@ -116,6 +118,7 @@ const recetas = plana('recetas', base.extend({
 const glosario = plana('glosario', base.extend({
   categoria: categoriaGlosario,
   ingles: z.string().optional(),            // término original si se usa en inglés
+  consultas,
 }));
 const radar = plana('radar', base.extend({
   categoria: z.enum(['modelos', 'herramientas', 'practicas', 'seguridad', 'evals']),
@@ -133,6 +136,7 @@ const paginas = plana('paginas', base);
 const problemas = plana('problemas', base.extend({
   orden: z.number().int().optional(),
   sintoma: z.string().min(10),              // «Mi agente entra en bucle»
+  consultas,
   tema: temaReceta,
   nivel: nivelDificultad.default('intermedio'),
 }));
