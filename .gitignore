@@ -31,3 +31,6 @@ morecontext-kit/
 TMP/
 # Informes generados (eval de la búsqueda, fase 14)
 informes/
+
+# Modelo de embeddings y caché de vectores (fase 14): solo para el build
+.cache/
