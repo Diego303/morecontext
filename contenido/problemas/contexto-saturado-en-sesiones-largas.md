@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: "Sesiones largas: el agente olvida y se contradice"
 tema: agentes
 nivel: intermedio
+consultas: ["claude code se vuelve tonto después de un rato", "a mitad de la sesión se olvida de lo que hablamos", "contradice lo que dijo hace una hora", "cuándo empezar una conversación nueva con el agente"]
 tags: [contexto, sesiones-largas, compactacion, canario]
 relacionados: ["[[recetas/canario-de-contexto]]", "[[cursos/harness-engineering/11-sesiones-largas]]", "[[glosario/context-rot]]", "[[cursos/context-engineering/04-contexto-para-agentes-largos]]"]
 ---

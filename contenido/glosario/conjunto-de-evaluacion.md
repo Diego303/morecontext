@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: evals
 ingles: eval set
 aliases: [eval set, dataset de evaluación, conjunto de prueba, golden set]
+consultas: ["dataset para probar mi agente", "casos de prueba para un llm", "cuántos ejemplos necesito para evaluar"]
 tags: [evals]
 relacionados: ["[[roadmap/80-evals/02-conjunto-de-prueba]]", "[[cursos/evals-para-agentes/02-datasets-de-evaluacion]]"]
 ---

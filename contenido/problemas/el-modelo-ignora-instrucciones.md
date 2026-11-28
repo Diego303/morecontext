@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El modelo ignora mis instrucciones
 tema: prompting
 nivel: intermedio
+consultas: ["el system prompt no le hace caso", "le pido que conteste en español y responde en inglés", "se salta el formato que le pido", "no respeta las reglas del prompt"]
 tags: [prompting, prompt-de-sistema, evals]
 relacionados: ["[[roadmap/10-prompting/04-prompt-de-sistema]]", "[[docs/prompting/01-prompt-de-sistema]]", "[[modelos/08-antipatrones]]", "[[problemas/contexto-saturado-en-sesiones-largas]]"]
 ---

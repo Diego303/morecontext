@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El RAG recupera bien pero responde mal
 tema: rag
 nivel: intermedio
+consultas: ["los chunks son correctos pero la respuesta no", "inventa aunque le paso el contexto bueno", "contesta con datos que no están en los documentos"]
 tags: [rag, prompting, citas, contexto]
 relacionados: ["[[roadmap/30-contexto-y-rag/05-respuestas-con-citas]]", "[[problemas/el-rag-no-encuentra-el-documento]]", "[[glosario/lost-in-the-middle]]", "[[glosario/fidelidad]]"]
 ---

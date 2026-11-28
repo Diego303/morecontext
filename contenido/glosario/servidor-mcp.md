@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: herramientas
 ingles: MCP server
 aliases: [MCP server, servidores MCP]
+consultas: ["crear un servidor mcp", "exponer mi api a claude", "servidor de herramientas para agentes"]
 tags: [herramientas, mcp]
 relacionados: ["[[cursos/mcp-de-cero-a-servidor/03-tu-primer-servidor]]", "[[recetas/servidor-mcp-de-solo-lectura]]"]
 ---

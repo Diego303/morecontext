@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: "Error 429: demasiadas peticiones"
 tema: produccion
 nivel: intermedio
+consultas: ["rate limit exceeded", "too many requests en la api de anthropic", "cuántas peticiones por minuto puedo hacer", "retry-after cuánto hay que esperar"]
 tags: [produccion, limites-de-tasa, reintentos, errores]
 relacionados: ["[[recetas/reintentos-y-limites-de-tasa]]", "[[docs/produccion/02-costes-y-limites]]", "[[roadmap/100-produccion/06-despliegue]]", "[[problemas/la-cache-no-se-aprovecha]]"]
 ---

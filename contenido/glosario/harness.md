@@ -5,6 +5,7 @@ creado: 2026-10-29
 categoria: agentes
 ingles: Agent harness
 aliases: [Arnés, arnés de agente, agent harness, harness de agente]
+consultas: ["el entorno donde corre el agente", "todo lo que rodea al modelo en un agente", "configuración de claude code para un proyecto"]
 tags: [agentes, harness]
 relacionados: ["[[roadmap/90-harness/01-que-es-un-harness]]", "[[glosario/harness-engineering]]", "[[cursos/harness-engineering/index]]", "[[disciplinas/harness-engineering]]"]
 ---

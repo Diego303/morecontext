@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El agente repite la misma herramienta en bucle
 tema: agentes
 nivel: intermedio
+consultas: ["llama a la misma función con los mismos argumentos todo el rato", "se queda atascado reintentando la búsqueda", "repite la tool aunque ya tiene el resultado"]
 tags: [agentes, herramientas, is-error, depuracion]
 relacionados: ["[[roadmap/20-herramientas/03-errores-e-is-error]]", "[[problemas/el-agente-no-para]]", "[[disciplinas/diseno-de-herramientas]]", "[[glosario/trayectoria]]"]
 ---

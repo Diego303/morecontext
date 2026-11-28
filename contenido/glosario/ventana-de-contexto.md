@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: fundamentos
 ingles: context window
 aliases: [context window, contexto del modelo]
+consultas: ["cuántos tokens caben en una conversación", "límite de memoria del modelo", "por qué se olvida del principio de la conversación"]
 tags: [fundamentos, contexto]
 relacionados: ["[[roadmap/00-fundamentos/03-ventana-de-contexto]]", "[[docs/contexto/01-ventana-de-contexto]]"]
 ---

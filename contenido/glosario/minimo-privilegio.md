@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: seguridad
 ingles: principle of least privilege
 aliases: [principle of least privilege, least privilege, principio de mínimo privilegio]
+consultas: ["qué permisos darle a un agente", "limitar lo que puede hacer el agente", "agente con acceso de solo lectura"]
 tags: [seguridad]
 relacionados: ["[[docs/seguridad/02-permisos-y-minimo-privilegio]]", "[[cursos/seguridad-y-prompt-injection/04-permisos-y-sandbox]]"]
 ---

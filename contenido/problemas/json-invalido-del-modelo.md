@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El modelo devuelve JSON inválido
 tema: prompting
 nivel: intermedio
+consultas: ["json.loads falla con la respuesta del modelo", "el modelo añade texto antes del json", "JSONDecodeError con la salida del LLM", "cómo obligar a que devuelva json válido"]
 tags: [salida-estructurada, json, pydantic, prompting]
 relacionados: ["[[docs/prompting/03-salida-estructurada]]", "[[roadmap/10-prompting/03-formato-de-salida]]", "[[glosario/salida-estructurada]]", "[[problemas/respuesta-cortada-por-max-tokens]]"]
 ---

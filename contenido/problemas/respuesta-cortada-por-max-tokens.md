@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: La respuesta se corta a medias
 tema: produccion
 nivel: intermedio
+consultas: ["el texto termina sin cerrar el json", "la salida se corta en mitad de una frase", "cómo subir el límite de tokens de salida"]
 tags: [max-tokens, stop-reason, streaming, produccion]
 relacionados: ["[[docs/fundamentos/06-motivos-de-parada-y-rechazos]]", "[[glosario/max-tokens]]", "[[glosario/stop-reason]]", "[[problemas/json-invalido-del-modelo]]"]
 ---

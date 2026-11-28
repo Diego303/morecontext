@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: evals
 ingles: LLM-as-a-judge
 aliases: [LLM-as-a-judge, LLM como juez, juez LLM]
+consultas: ["usar un llm para puntuar respuestas", "llm as a judge", "que otro modelo corrija las respuestas"]
 tags: [evals]
 relacionados: ["[[docs/evals/02-modelo-como-juez]]", "[[recetas/modelo-juez-con-rubrica]]"]
 ---

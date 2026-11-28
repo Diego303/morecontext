@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: contexto
 ingles: Retrieval-Augmented Generation
 aliases: [Retrieval-Augmented Generation, generación aumentada por recuperación, recuperación aumentada]
+consultas: ["chatbot con mis documentos", "que el modelo responda con mis pdfs", "buscar en documentos y responder con IA"]
 tags: [rag, contexto]
 relacionados: ["[[docs/contexto/03-rag]]", "[[cursos/rag-a-fondo/index]]"]
 ---

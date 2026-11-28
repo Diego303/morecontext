@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: Mi modelo local no llama a las herramientas
 tema: herramientas
 nivel: intermedio
+consultas: ["ollama no usa las tools", "llama.cpp ignora las funciones", "el modelo local responde texto en vez de llamar a la herramienta", "qué modelos locales soportan function calling"]
 tags: [modelos-abiertos, ollama, vllm, herramientas]
 relacionados: ["[[docs/modelos-abiertos/01-ollama]]", "[[docs/modelos-abiertos/02-vllm-y-llama-cpp]]", "[[cursos/agentes-con-modelos-abiertos/04-herramientas-con-modelos-abiertos]]", "[[recetas/agente-local-con-ollama]]"]
 ---

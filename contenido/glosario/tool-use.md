@@ -5,6 +5,7 @@ creado: 2026-07-20
 actualizado: 2026-10-29
 categoria: herramientas
 aliases: [uso de herramientas, tool_use, herramientas del modelo]
+consultas: ["function calling", "que el modelo llame a una api", "darle herramientas al llm"]
 tags: [herramientas, api]
 relacionados: ["[[docs/herramientas/01-uso-de-herramientas]]", "[[roadmap/20-herramientas/01-ciclo-tool-use]]"]
 ---
