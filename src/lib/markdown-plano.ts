@@ -9,7 +9,7 @@ import remarkGfm from 'remark-gfm';
 import remarkStringify from 'remark-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import remarkWikilinks from '../plugins/remark-wikilinks.mjs';
-import { ETIQUETAS, TIPOS } from '../plugins/remark-callouts.mjs';
+import { ETIQUETAS, extraerAviso } from '../plugins/remark-callouts.mjs';
 import { SITIO_URL } from './markdown.mjs';
 
 type Nodo = { type: string; value?: string; url?: string; alt?: string; lang?: string | null; meta?: string | null; children?: Nodo[] };
@@ -31,17 +31,13 @@ function limpiar() {
     });
     // Avisos: > [!tipo] Título → > **Tipo · Título**
     visit(arbol as never, 'blockquote', (n: Nodo) => {
+      const aviso = extraerAviso(n) as { tipo: string; titulo: Nodo[] } | null;
+      if (!aviso) return;
+      const etiqueta = (ETIQUETAS as Record<string, string>)[aviso.tipo];
+      const cabeza = { type: 'strong', children: aviso.titulo.length ? [{ type: 'text', value: `${etiqueta} · ` }, ...aviso.titulo] : [{ type: 'text', value: etiqueta }] };
       const p = n.children?.[0];
-      const t = p?.type === 'paragraph' ? p.children?.[0] : undefined;
-      if (!p || !t || t.type !== 'text') return;
-      const m = (t.value ?? '').match(/^\[!([\p{L}-]+)\]([+-]?)[ \t]*([^\n]*)\n?/u);
-      if (!m) return;
-      const tipo = (TIPOS as Record<string, string>)[m[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')] ?? 'info';
-      const etiqueta = (ETIQUETAS as Record<string, string>)[tipo];
-      t.value = (t.value ?? '').slice(m[0].length);
-      const cabeza = { type: 'strong', children: [{ type: 'text', value: m[3].trim() ? `${etiqueta} · ${m[3].trim()}` : etiqueta }] };
-      p.children!.unshift(cabeza, ...(t.value || p.children!.length > 1 ? [{ type: 'break' }] : []));
-      if (!t.value) p.children!.splice(p.children!.indexOf(t), 1);
+      if (p?.type === 'paragraph') p.children!.unshift(cabeza, { type: 'break' });
+      else n.children!.unshift({ type: 'paragraph', children: [cabeza] });
     });
     // Bloques de código: la pestaña (y el archivo) pasan a una línea en negrita delante; el bloque queda limpio
     visit(arbol as never, 'code', (n: Nodo, i?: number, padre?: Nodo) => {
