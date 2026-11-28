@@ -1,6 +1,7 @@
 // Contenido conectado (fase 14), paso principal: trocea las páginas, calcula sus embeddings (con caché) y genera
 // lo que usan la web y los informes. Va antes de `astro build`.
-// Salidas: src/data/relacionadas.json («Páginas parecidas»), .cache/semantica/paginas.json (vector y enlaces de cada
+// Salidas: src/data/relacionadas.json («Páginas parecidas»), src/data/mapa.json (mapa del contenido), public/corpus/
+// (corpus de práctica, ver corpus.ts), .cache/semantica/paginas.json (vector y enlaces de cada
 // página, para enlaces-sugeridos.ts) e informes/similitudes.md (distribución y pares de ejemplo, para elegir umbrales).
 // Si `umbralRelacionadas` es null (config.ts), no genera relacionadas.
 // Uso: pnpm semantica
@@ -10,7 +11,8 @@ import path from 'node:path';
 import { SEMANTICA } from './config';
 import { prepararModelo } from './modelo';
 import { entradaModelo, trocear, type Pagina } from './trocear';
-import { aBase64, aInt8, coseno, normalizar, vectorizar } from './vectores';
+import { aBase64, aInt8, clave, coseno, normalizar, vectorizar } from './vectores';
+import { DIR_CORPUS, escribirCorpus } from './corpus';
 
 const t0 = Date.now();
 await prepararModelo();
@@ -42,6 +44,12 @@ fs.writeFileSync(path.join(SEMANTICA.dirCache, 'paginas.json'), JSON.stringify({
     t: p.titulo, c: p.coleccion, enlaza: p.enlaza, v: aBase64(aInt8(vectorDe.get(p.url)!)),
   }])),
 }));
+
+// ---------- Corpus de práctica: public/corpus/ ----------
+const corpus = escribirCorpus(fragmentos.map((x) => x.f), vectores);
+// Para verificar.ts: la clave de caché de cada fragmento del corpus
+fs.writeFileSync(path.join(SEMANTICA.dirCache, 'claves-corpus.json'), JSON.stringify(Object.fromEntries(fragmentos.map((x) => [x.f.id, clave(x.entrada)]))));
+console.log(`· corpus: ${corpus.n} fragmentos de ${corpus.paginas} páginas · ${(corpus.bytes / 1024 / 1024).toFixed(1)} MB → ${DIR_CORPUS}/`);
 
 // ---------- Candidatas a «Páginas parecidas» ----------
 // Se descartan la propia página y las que ya están enlazadas en cualquier dirección (lo que A enlaza o tiene en

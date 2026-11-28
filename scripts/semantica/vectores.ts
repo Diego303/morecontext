@@ -9,7 +9,7 @@ import { SEMANTICA } from './config';
 
 const ARCHIVO = path.join(SEMANTICA.dirCache, 'vectores.jsonl');
 
-const clave = (texto: string) =>
+export const clave = (texto: string) =>
   crypto.createHash('sha256').update(`${SEMANTICA.modelo}|${SEMANTICA.revision}|${SEMANTICA.dtype}|${texto}`).digest('hex');
 
 export function normalizar(v: Float32Array): Float32Array {

@@ -38,3 +38,6 @@ informes/*
 
 # Datos generados en el build por pnpm semantica (fase 14)
 src/data/*.json
+
+# Corpus de práctica (fase 14.6): se genera en cada build
+public/corpus/
