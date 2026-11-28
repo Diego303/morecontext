@@ -1,0 +1,26 @@
+---
+// «Páginas parecidas» (fase 14): las de significado más cercano según los embeddings, sin repetir lo que ya enlaza la
+// página ni lo que la enlaza. Se calculan en el build (pnpm semantica → src/data/relacionadas.json). Sin ese JSON
+// (por ejemplo, en pnpm dev sin generarlo) no hay bloque. Sin JavaScript.
+import fs from 'node:fs';
+import path from 'node:path';
+import { NOMBRE_SECCION } from '../../config/sitio';
+
+type Parecida = { u: string; t: string; c: string };
+let todas: Record<string, Parecida[]> | null = null;
+function leer(): Record<string, Parecida[]> {
+  try { todas ??= JSON.parse(fs.readFileSync(path.resolve('src/data/relacionadas.json'), 'utf8')); } catch { todas = {}; }
+  return todas ?? {};
+}
+
+interface Props { url: string }
+const lista = leer()[Astro.props.url] ?? [];
+---
+{lista.length >= 2 && (
+  <section aria-labelledby="h-parecidas" data-pagefind-ignore="all">
+    <h2 id="h-parecidas">Páginas parecidas</h2>
+    <ul class="lista-flecha">
+      {lista.map((r) => <li><a href={r.u}>{r.t}<span class="s">{NOMBRE_SECCION[r.c] ?? 'Página'}</span></a></li>)}
+    </ul>
+  </section>
+)}

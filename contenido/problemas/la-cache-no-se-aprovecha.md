@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El prompt caching no ahorra nada
 tema: produccion
 nivel: intermedio
+consultas: ["cache_read_input_tokens siempre a cero", "por qué no se cachea mi prompt", "pago cache_creation_input_tokens en cada llamada", "la factura no baja con la caché activada"]
 tags: [prompt-caching, costes, diagnostico, produccion]
 relacionados: ["[[recetas/diagnosticar-fallos-de-cache]]", "[[docs/contexto/02-prompt-caching]]", "[[glosario/prompt-caching]]", "[[roadmap/100-produccion/02-costes-y-prompt-caching]]"]
 ---

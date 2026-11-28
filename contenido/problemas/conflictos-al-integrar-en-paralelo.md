@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: Conflictos al integrar features hechas en paralelo
 tema: agentes
 nivel: intermedio
+consultas: ["dos ramas tocan el mismo archivo y git no deja mergear", "el lockfile choca al juntar features", "conflicto de merge trabajando con varios agentes a la vez", "migraciones duplicadas tras unir ramas"]
 tags: [paralelo, worktrees, git, olas]
 relacionados: ["[[recetas/integrar-features-en-paralelo]]", "[[cursos/harness-engineering/13-features-en-paralelo-con-olas]]", "[[disciplinas/trabajo-en-paralelo-con-agentes]]", "[[glosario/worktree]]"]
 ---

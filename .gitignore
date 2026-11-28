@@ -29,3 +29,15 @@ contenido/.trash/
 # Kit de arranque (material local, no se publica)
 morecontext-kit/
 TMP/
+# Informes generados (fase 14); solo se versiona la lista de enlaces sugeridos que se ignoran
+informes/*
+!informes/enlaces-ignorados.yaml
+
+# Modelo de embeddings y caché de vectores (fase 14): solo para el build
+.cache
+
+# Datos generados en el build por pnpm semantica (fase 14)
+src/data/*.json
+
+# Corpus de práctica (fase 14.6): se genera en cada build
+public/corpus/

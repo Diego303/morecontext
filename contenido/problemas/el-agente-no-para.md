@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El agente no para nunca
 tema: agentes
 nivel: intermedio
+consultas: ["bucle infinito llamando herramientas", "nunca devuelve end_turn", "cómo poner un máximo de pasos al agente", "se come el presupuesto de tokens sin terminar"]
 tags: [agentes, bucle-agentico, presupuesto, langgraph]
 relacionados: ["[[roadmap/40-primer-agente/03-condiciones-de-parada]]", "[[problemas/el-agente-repite-la-misma-herramienta]]", "[[glosario/presupuesto-de-tarea]]", "[[docs/agentes/01-el-bucle-agentico]]"]
 ---

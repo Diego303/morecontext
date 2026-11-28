@@ -25,10 +25,15 @@ pnpm dev            # http://localhost:4321 (la búsqueda no funciona en dev: ne
 pnpm dev:limpio     # dev borrando la caché de contenido (wikilinks recién resueltos)
 pnpm validar        # frontmatter, nombres de archivo, wikilinks, URLs duplicadas
 pnpm check          # tipos (astro check)
-pnpm build          # validar + astro build --force + pagefind
+pnpm build          # validar + semantica + astro build --force + pagefind + verificar:semantica
 pnpm preview        # sirve dist/ (con búsqueda)
 pnpm enlaces        # enlaces internos rotos en dist/
 pnpm nuevo <plantilla> <ruta> "<Título>"   # nota nueva desde contenido/_plantillas
+pnpm semantica      # embeddings con caché → src/data/relacionadas.json, mapa.json, public/corpus/ (va dentro de build)
+pnpm verificar:semantica   # post-build: parecidas, mapa, llms.txt, .md y anclas del corpus existen en dist/ (va dentro de build)
+pnpm sugerir:enlaces       # informes/enlaces-sugeridos.md: pares muy parecidos sin enlace (aviso, nunca falla)
+pnpm eval:busqueda         # con la preview levantada: recall@5 y MRR; falla si un tipo baja > 0,05 frente a la línea base
+pnpm test:navegador        # con la preview levantada: pruebas de la fase 14 a 400 y 1440 px
 ```
 
 Node ≥ 22.23.4 (CI en Node 24). Gestor: pnpm.
@@ -57,6 +62,18 @@ Node ≥ 22.23.4 (CI en Node 24). Gestor: pnpm.
 8. **Responsive real**: sin scroll horizontal de 360 a 1440 px; tablas y código con scroll propio.
 9. `src/fetch.ts` es un nombre reservado en Astro 7. Con dominio propio, **no** uses `base`.
 10. Si el plan choca con la realidad (API cambiada, paquete distinto), **para y explica** la alternativa; no improvises en silencio.
+
+## Contenido conectado (fase 14)
+
+- El modelo de embeddings solo corre en el build. Nunca va a `public/` ni a `dist/`.
+- Toda la configuración vive en `scripts/semantica/config.ts`: modelo, revisión, sha256, dtype, prefijos y umbrales.
+- Prefijos E5: `passage: ` al indexar, `query: ` al consultar.
+- Los fragmentos se trocean con el procesador unified real (`src/lib/markdown.mjs`); las anclas salen de su hast. `verificar:semantica` debe pasar siempre.
+- `Parecidas.astro` lleva `data-pagefind-ignore`. `/mapa-del-contenido/` no lleva `data-pagefind-body`. Manual (`relacionados`) y automático («Páginas parecidas») conviven; `sin_relacionadas: true` quita el bloque automático.
+- `consultas` va en un atributo indexado por Pagefind, nunca en texto oculto. Máximo 5. Nunca copiar consultas del eval (lo impide `pnpm validar`).
+- Umbrales y pesos se cambian solo con el eval delante, con el antes y el después en el commit.
+- Lo generado (`.cache/`, `src/data/*.json`, `public/corpus/`, `informes/`) no va a git, salvo `informes/enlaces-ignorados.yaml`.
+- Cada página publicada tiene su `.md` (`mdDe()` en `src/lib/contenido.ts`) y sale en `llms.txt`; si añades una sección a la navegación, dale orden en `src/lib/llms.ts` (el build falla si no).
 
 ## Cómo trabajar
 

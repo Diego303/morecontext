@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El RAG no encuentra el documento que existe
 tema: rag
 nivel: intermedio
+consultas: ["la búsqueda vectorial no devuelve el pdf que toca", "el retriever no recupera el chunk correcto", "pregunto por un nombre exacto y no lo encuentra"]
 tags: [rag, recuperacion, chunking, diagnostico]
 relacionados: ["[[recetas/depurar-un-rag]]", "[[cursos/rag-a-fondo/03-recuperar-bien]]", "[[problemas/el-rag-encuentra-pero-responde-mal]]", "[[glosario/recall-at-k]]"]
 ---

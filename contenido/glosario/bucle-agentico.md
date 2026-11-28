@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: agentes
 ingles: agent loop
 aliases: [agent loop, agentic loop, bucle del agente]
+consultas: ["cómo funciona un agente por dentro", "ciclo de llamada, herramienta y respuesta", "while que llama al modelo hasta terminar"]
 tags: [agentes, herramientas]
 relacionados: ["[[roadmap/40-primer-agente/02-el-bucle-agentico]]", "[[docs/agentes/01-el-bucle-agentico]]"]
 ---

@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: prompting
 ingles: structured outputs
 aliases: [structured outputs, salidas estructuradas, salida JSON]
+consultas: ["obligar al modelo a responder en json", "respuesta con un esquema fijo", "extraer datos en formato json"]
 tags: [prompting, api]
 relacionados: ["[[docs/prompting/03-salida-estructurada]]", "[[modelos/03-formato-y-salidas-estructuradas]]"]
 ---

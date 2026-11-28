@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: "Error 400: tool_result sin su tool_use"
 tema: herramientas
 nivel: intermedio
+consultas: ["error 400 al devolver el resultado de una herramienta", "invalid_request_error con tool_use_id", "el historial de mensajes falla al responder a una herramienta"]
 tags: [herramientas, tool-use, errores, api]
 relacionados: ["[[roadmap/20-herramientas/01-ciclo-tool-use]]", "[[docs/herramientas/01-uso-de-herramientas]]", "[[glosario/tool-result]]", "[[problemas/el-agente-repite-la-misma-herramienta]]"]
 ---
