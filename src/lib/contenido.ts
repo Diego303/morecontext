@@ -23,6 +23,9 @@ export function urlDe(e: { collection: CollectionKey; id: string }): string {
   return `/${CARPETA[e.collection]}/${e.id}/`;
 }
 
+/** Versión Markdown de una página para agentes (fase 14.4): /recetas/x/ → /recetas/x.md; la portada, /index.md. */
+export const mdDe = (url: string) => (url === '/' ? '/index.md' : `${url.slice(0, -1)}.md`);
+
 /** Todas las entradas publicables de una colección (los borradores solo se ven en `pnpm dev`). */
 export async function publicados<C extends CollectionKey>(col: C): Promise<CollectionEntry<C>[]> {
   return getCollection(col, (e: CollectionEntry<C>) => !(ES_PROD && (e.data as { estado?: string }).estado === 'borrador'));

@@ -1,7 +1,7 @@
 // Callouts estilo Obsidian/GitHub:  > [!consejo] Título opcional   |  > [!aviso]- Plegado
 import { visit } from 'unist-util-visit';
 
-const TIPOS = {
+export const TIPOS = {
   nota: 'info', note: 'info', info: 'info', abstract: 'info', resumen: 'info',
   consejo: 'consejo', tip: 'consejo', hint: 'consejo', important: 'consejo', importante: 'consejo',
   aviso: 'aviso', warning: 'aviso', caution: 'aviso', attention: 'aviso', atencion: 'aviso',

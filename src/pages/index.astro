@@ -22,7 +22,7 @@ const jsonld = {
   publisher: { '@type': 'Organization', name: SITIO.nombre, url: SITIO.url, logo: new URL('/icon-512.png', SITIO.url).href },
 };
 ---
-<BaseLayout titulo={SITIO.nombre} descripcion={descripcion} jsonld={jsonld}>
+<BaseLayout titulo={SITIO.nombre} descripcion={descripcion} jsonld={jsonld} markdown="/index.md">
   <main id="main">
     <Hero cifras={d.cifras} />
     <EmpiezaAqui rutas={d.rutas} urlTest={d.urlTest} />
