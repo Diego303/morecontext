@@ -19,7 +19,7 @@
   esperadas: [/glosario/max-tokens/, /problemas/respuesta-cortada-por-max-tokens/]
   tipo: exacta
 - consulta: stop_reason
-  esperadas: [/glosario/stop-reason/]
+  esperadas: [/glosario/stop-reason/, /roadmap/40-primer-agente/el-bucle-agentico/]
   tipo: exacta
 - consulta: tool_choice
   esperadas: [/glosario/tool-choice/, /roadmap/20-herramientas/tool-choice/]

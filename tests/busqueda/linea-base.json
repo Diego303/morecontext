@@ -1,0 +1,212 @@
+{
+  "fecha": "2026-11-28",
+  "consultas": 40,
+  "metricas": {
+    "pagefind": {
+      "exacta": {
+        "n": 13,
+        "recall5": 1,
+        "mrr": 0.8717948717948717
+      },
+      "sintoma": {
+        "n": 13,
+        "recall5": 0,
+        "mrr": 0
+      },
+      "concepto": {
+        "n": 14,
+        "recall5": 0.6428571428571429,
+        "mrr": 0.49659863945578225
+      },
+      "total": {
+        "n": 40,
+        "recall5": 0.55,
+        "mrr": 0.457142857142857
+      }
+    },
+    "paleta": {
+      "exacta": {
+        "n": 13,
+        "recall5": 1,
+        "mrr": 0.8717948717948718
+      },
+      "sintoma": {
+        "n": 13,
+        "recall5": 0,
+        "mrr": 0
+      },
+      "concepto": {
+        "n": 14,
+        "recall5": 0.8571428571428571,
+        "mrr": 0.7738095238095238
+      },
+      "total": {
+        "n": 40,
+        "recall5": 0.625,
+        "mrr": 0.5541666666666667
+      }
+    }
+  },
+  "posiciones": {
+    "Error 429": {
+      "pagefind": 1,
+      "paleta": 2
+    },
+    "tool_result": {
+      "pagefind": 3,
+      "paleta": 1
+    },
+    "max_tokens": {
+      "pagefind": 2,
+      "paleta": 1
+    },
+    "stop_reason": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "tool_choice": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "is_error": {
+      "pagefind": 1,
+      "paleta": 2
+    },
+    "unexpected tool_use_id found in tool_result blocks": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "cache_control": {
+      "pagefind": 2,
+      "paleta": 1
+    },
+    "HNSW": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "BM25": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "AGENTS.md": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "pgvector": {
+      "pagefind": 1,
+      "paleta": 3
+    },
+    "Reciprocal Rank Fusion": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "mi bot no se detiene jamás": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "lo recibo truncado al final": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "me penalizan por ir deprisa": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "no consigo deserializarlo": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "desobedece mis indicaciones": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "pasado un buen rato desvaría": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "erre que erre con lo previo": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "ignora el fichero que subí": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "acierta con los pedazos y falla al redactar": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "repito el arranque y no abarata": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "puse el plugin y la app no lo detecta": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "en mi PC sin nube no dispara nada": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "combinar avances simultáneos revienta el proyecto": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "qué es la ventana de contexto": {
+      "pagefind": 2,
+      "paleta": 1
+    },
+    "qué es un embedding": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "qué es RAG": {
+      "pagefind": 7,
+      "paleta": 3
+    },
+    "diferencia entre workflow y agente": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "qué es el prompt caching": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "qué es la inyección de prompt": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "qué es un subagente": {
+      "pagefind": 6,
+      "paleta": 1
+    },
+    "qué es un harness": {
+      "pagefind": 7,
+      "paleta": 1
+    },
+    "qué es una skill": {
+      "pagefind": 3,
+      "paleta": 1
+    },
+    "para qué sirve el reranking": {
+      "pagefind": null,
+      "paleta": null
+    },
+    "cómo trocear documentos para RAG": {
+      "pagefind": 1,
+      "paleta": 1
+    },
+    "qué es un modelo juez": {
+      "pagefind": 3,
+      "paleta": 1
+    },
+    "qué es un token": {
+      "pagefind": 3,
+      "paleta": 2
+    },
+    "qué es la temperatura de un modelo": {
+      "pagefind": null,
+      "paleta": null
+    }
+  }
+}
