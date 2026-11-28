@@ -34,7 +34,7 @@ informes/*
 !informes/enlaces-ignorados.yaml
 
 # Modelo de embeddings y caché de vectores (fase 14): solo para el build
-.cache/
+.cache
 
 # Datos generados en el build por pnpm semantica (fase 14)
 src/data/*.json

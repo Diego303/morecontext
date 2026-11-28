@@ -5,6 +5,7 @@
 #     exacta   errores, nombres de API, campos y productos, tal cual
 #     sintoma  como lo describe alguien con el problema, SIN palabras de la página esperada
 #              (comprobado: ninguna palabra con contenido coincide, por raíz, con el texto indexado de su página)
+#     sintoma-natural  como lo teclearía un lector con prisa, sin restricciones de vocabulario (añadido en 14.3)
 #     concepto pregunta por un concepto con su nombre
 # Nunca copies estas consultas al campo `consultas` de una página: el validador lo impedirá (14.3).
 
@@ -90,6 +91,40 @@
   esperadas: [/problemas/conflictos-al-integrar-en-paralelo/]
   tipo: sintoma
 
+# ---------- sintoma-natural ----------
+# Escritas a partir del problema, como un lector con prisa. Las escribió el mismo autor que las «consultas» de las
+# páginas: miden de forma orientativa, no independiente. Ninguna está contenida en un campo «consultas» (pnpm validar).
+- consulta: mi agente no termina nunca y gasta tokens
+  esperadas: [/problemas/el-agente-no-para/]
+  tipo: sintoma-natural
+- consulta: la respuesta de claude sale incompleta
+  esperadas: [/problemas/respuesta-cortada-por-max-tokens/]
+  tipo: sintoma-natural
+- consulta: me da error de límite de peticiones
+  esperadas: [/problemas/error-429-limite-de-tasa/, /recetas/reintentos-y-limites-de-tasa/]
+  tipo: sintoma-natural
+- consulta: el modelo me devuelve un json mal formado
+  esperadas: [/problemas/json-invalido-del-modelo/]
+  tipo: sintoma-natural
+- consulta: claude no sigue mis instrucciones
+  esperadas: [/problemas/el-modelo-ignora-instrucciones/]
+  tipo: sintoma-natural
+- consulta: en conversaciones largas el agente se lía
+  esperadas: [/problemas/contexto-saturado-en-sesiones-largas/]
+  tipo: sintoma-natural
+- consulta: mi agente llama a la misma tool una y otra vez
+  esperadas: [/problemas/el-agente-repite-la-misma-herramienta/]
+  tipo: sintoma-natural
+- consulta: mi rag no encuentra la respuesta en los documentos
+  esperadas: [/problemas/el-rag-no-encuentra-el-documento/]
+  tipo: sintoma-natural
+- consulta: no me aparece el servidor mcp
+  esperadas: [/problemas/servidor-mcp-no-aparece/]
+  tipo: sintoma-natural
+- consulta: mi hook de claude code bloquea todos los comandos
+  esperadas: [/problemas/el-hook-bloquea-todo/]
+  tipo: sintoma-natural
+
 # ---------- concepto ----------
 - consulta: qué es la ventana de contexto
   esperadas: [/glosario/ventana-de-contexto/]
@@ -101,7 +136,7 @@
   esperadas: [/glosario/rag/]
   tipo: concepto
 - consulta: diferencia entre workflow y agente
-  esperadas: [/patrones/workflows-vs-agentes/, /glosario/workflow/, /roadmap/40-primer-agente/que-es-un-agente/]
+  esperadas: [/patrones/workflows-vs-agentes/, /glosario/workflow/, /roadmap/40-primer-agente/que-es-un-agente/, /glosario/agente/]
   tipo: concepto
 - consulta: qué es el prompt caching
   esperadas: [/glosario/prompt-caching/]

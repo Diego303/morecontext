@@ -13,7 +13,7 @@ import { chromium } from 'playwright';
 import { parse } from 'yaml';
 import { ordenarParaPaleta } from '../../src/lib/orden-busqueda';
 
-type Tipo = 'exacta' | 'sintoma' | 'concepto';
+type Tipo = 'exacta' | 'sintoma' | 'sintoma-natural' | 'concepto';
 type Consulta = { consulta: string; esperadas: string[]; tipo: Tipo };
 type Resultado = { url: string; meta: { title?: string }; filters: { seccion?: string[] } };
 type Columna = 'pagefind' | 'paleta';
@@ -21,7 +21,7 @@ type Metricas = Record<string, { n: number; recall5: number; mrr: number }>;
 type LineaBase = { fecha: string; consultas: number; metricas: Record<Columna, Metricas>; posiciones: Record<string, Record<Columna, number | null>> };
 
 const COLUMNAS: Columna[] = ['pagefind', 'paleta'];
-const TIPOS: Tipo[] = ['exacta', 'sintoma', 'concepto'];
+const TIPOS: Tipo[] = ['exacta', 'sintoma', 'sintoma-natural', 'concepto'];
 const TOLERANCIA = 0.05;
 const RAIZ = process.cwd();
 const ARCHIVO_CONSULTAS = path.join(RAIZ, 'tests/busqueda/consultas.yaml');
