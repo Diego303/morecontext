@@ -37,7 +37,10 @@ jobs:
         run: pnpm enlaces
       - name: Navegador para el eval de la búsqueda
         run: pnpm exec playwright install --with-deps chromium
-      - name: Eval de la búsqueda (falla si recall@5 de algún tipo baja más de 0,05 frente a la línea base)
+      - name: Eval de la búsqueda y pruebas de navegador (fase 14)
+        # El eval falla si recall@5 de algún tipo baja más de 0,05 frente a la línea base; las pruebas, a 400 y 1440 px
         run: |
           pnpm preview --port 4321 &
           pnpm eval:busqueda
+          pnpm test:navegador
+          du -sh dist; du -sh dist/corpus

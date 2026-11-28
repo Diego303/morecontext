@@ -1,8 +1,11 @@
 // Eval de la búsqueda (fase 14.1): mide Pagefind con el juego de tests/busqueda/consultas.yaml.
 // Con la preview levantada, abre una página con Playwright y llama a pagefind.search directamente, sin la interfaz.
-// Dos columnas:
-//   pagefind  orden bruto de Pagefind
-//   paleta    lo que ve el lector en Ctrl+K (src/lib/orden-busqueda.ts: el glosario primero)
+// Columnas:
+//   pagefind     orden bruto de Pagefind
+//   paleta       lo que ve el lector en Ctrl+K (src/lib/orden-busqueda.ts: el glosario primero)
+//   significado  (informativa, 14.7) la consulta con «query: » contra los vectores de página de .cache/semantica/
+//   hibrida      (informativa, 14.7) RRF por página de pagefind y significado, k = 60, pesos según la consulta
+// Las dos informativas dicen qué pasaría con búsqueda semántica en la web; no se comparan con la línea base.
 // Métricas, en total y por tipo: recall@5 (alguna esperada entre las 5 primeras) y MRR (1/posición de la primera
 // esperada entre las 10 primeras; 0 si no sale).
 // Uso: pnpm build && pnpm preview   →   pnpm eval:busqueda [--base http://localhost:4321] [--guardar-linea-base]
@@ -12,15 +15,19 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { parse } from 'yaml';
 import { ordenarParaPaleta } from '../../src/lib/orden-busqueda';
+import { SEMANTICA } from '../semantica/config';
+import { prepararModelo } from '../semantica/modelo';
+import { coseno, deBase64, vectorizar } from '../semantica/vectores';
 
 type Tipo = 'exacta' | 'sintoma' | 'sintoma-natural' | 'concepto';
 type Consulta = { consulta: string; esperadas: string[]; tipo: Tipo };
 type Resultado = { url: string; meta: { title?: string }; filters: { seccion?: string[] } };
-type Columna = 'pagefind' | 'paleta';
+type Columna = 'pagefind' | 'paleta' | 'significado' | 'hibrida';
 type Metricas = Record<string, { n: number; recall5: number; mrr: number }>;
 type LineaBase = { fecha: string; consultas: number; metricas: Record<Columna, Metricas>; posiciones: Record<string, Record<Columna, number | null>> };
 
-const COLUMNAS: Columna[] = ['pagefind', 'paleta'];
+const COLUMNAS: Columna[] = ['pagefind', 'paleta', 'significado', 'hibrida'];
+const CON_UMBRAL: Columna[] = ['pagefind', 'paleta'];   // las que pueden romper el CI
 const TIPOS: Tipo[] = ['exacta', 'sintoma', 'sintoma-natural', 'concepto'];
 const TOLERANCIA = 0.05;
 const RAIZ = process.cwd();
@@ -81,11 +88,38 @@ const crudos = await pagina.evaluate(async (qs: string[]) => {
 await navegador.close();
 
 // ---------- Métricas ----------
-const listas: Record<Columna, Record<string, string[]>> = { pagefind: {}, paleta: {} };
+// ---------- Significado (en Node, con el modelo del build) ----------
+await prepararModelo();
+const { paginas: vectoresPagina } = JSON.parse(fs.readFileSync(path.join(RAIZ, SEMANTICA.dirCache, 'paginas.json'), 'utf8')) as { paginas: Record<string, { v: string }> };
+const urlsPagina = Object.keys(vectoresPagina);
+const matriz = urlsPagina.map((u) => deBase64(vectoresPagina[u].v));
+const { vectores: vectoresConsulta } = await vectorizar(consultas.map((c) => SEMANTICA.prefijoConsulta + c.consulta), { podar: false });
+const porSignificado = new Map(consultas.map((c, i) => [c.consulta,
+  matriz.map((v, j) => ({ u: urlsPagina[j], s: coseno(v, vectoresConsulta[i]) })).sort((a, b) => b.s - a.s).slice(0, 30).map((x) => x.u)]));
+
+// ---------- Híbrida: RRF por página (nunca por ancla), k = 60 ----------
+/** Pesos [pagefind, significado] según la forma de la consulta (plan 14.7). */
+function pesos(q: string): [number, number] {
+  const pareceCodigo = /\b\d{3}\b/.test(q) || /[a-z0-9]_[a-z0-9]/i.test(q) || /[a-z][A-Z]/.test(q) || /`|::|\(\)/.test(q) || /^error/i.test(q.trim());
+  if (pareceCodigo) return [1.5, 0.7];
+  return q.trim().split(/\s+/).length <= 2 ? [1.2, 1.0] : [1.0, 1.2];
+}
+function rrf(a: string[], b: string[], [wa, wb]: [number, number]): string[] {
+  const puntos = new Map<string, number>();
+  a.forEach((u, i) => puntos.set(u, (puntos.get(u) ?? 0) + wa / (60 + i + 1)));
+  b.forEach((u, i) => puntos.set(u, (puntos.get(u) ?? 0) + wb / (60 + i + 1)));
+  return [...puntos].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([u]) => u);
+}
+
+const listas: Record<Columna, Record<string, string[]>> = { pagefind: {}, paleta: {}, significado: {}, hibrida: {} };
 for (const c of consultas) {
   const datos: Resultado[] = crudos[c.consulta].map((d) => ({ url: d.url, meta: { title: d.titulo }, filters: { seccion: d.seccion ? [d.seccion] : [] } }));
+  const pf = [...new Set(datos.map((d) => normalizarUrl(d.url)))];
+  const sem = porSignificado.get(c.consulta)!.map(normalizarUrl);
   listas.pagefind[c.consulta] = datos.slice(0, 10).map((d) => normalizarUrl(d.url));
   listas.paleta[c.consulta] = ordenarParaPaleta(datos, c.consulta).slice(0, 10).map((d) => normalizarUrl(d.url));
+  listas.significado[c.consulta] = sem.slice(0, 10);
+  listas.hibrida[c.consulta] = rrf(pf, sem, pesos(c.consulta)).slice(0, 10);
 }
 /** Posición (1-10) de la primera esperada, o null si no sale entre las 10 primeras. */
 const posicion = (lista: string[], c: Consulta) => {
@@ -94,7 +128,7 @@ const posicion = (lista: string[], c: Consulta) => {
   return i < 0 ? null : i + 1;
 };
 const posiciones: LineaBase['posiciones'] = {};
-for (const c of consultas) posiciones[c.consulta] = { pagefind: posicion(listas.pagefind[c.consulta], c), paleta: posicion(listas.paleta[c.consulta], c) };
+for (const c of consultas) posiciones[c.consulta] = Object.fromEntries(COLUMNAS.map((col) => [col, posicion(listas[col][c.consulta], c)])) as Record<Columna, number | null>;
 
 function metricas(col: Columna): Metricas {
   const m: Metricas = {};
@@ -112,7 +146,7 @@ function metricas(col: Columna): Metricas {
 const actual: LineaBase = {
   fecha: new Date().toISOString().slice(0, 10),
   consultas: consultas.length,
-  metricas: { pagefind: metricas('pagefind'), paleta: metricas('paleta') },
+  metricas: Object.fromEntries(COLUMNAS.map((col) => [col, metricas(col)])) as Record<Columna, Metricas>,
   posiciones,
 };
 
@@ -120,7 +154,7 @@ const actual: LineaBase = {
 const base: LineaBase | null = fs.existsSync(ARCHIVO_LINEA_BASE) ? JSON.parse(fs.readFileSync(ARCHIVO_LINEA_BASE, 'utf8')) : null;
 const caidas: string[] = [];
 if (base && !GUARDAR) {
-  for (const col of COLUMNAS) for (const t of TIPOS) {
+  for (const col of CON_UMBRAL) for (const t of TIPOS) {
     const antes = base.metricas[col]?.[t]?.recall5;
     const ahora = actual.metricas[col][t].recall5;
     if (antes !== undefined && ahora < antes - TOLERANCIA) caidas.push(`${col} · ${t}: recall@5 ${antes.toFixed(2)} → ${ahora.toFixed(2)}`);
@@ -142,34 +176,31 @@ const md = [
   `${actual.fecha} · ${consultas.length} consultas (\`tests/busqueda/consultas.yaml\`) · ${BASE}`,
   '',
   '- **pagefind**: orden bruto de `pagefind.search`. **paleta**: lo que ve el lector en Ctrl+K (glosario primero).',
+  '- Informativas (no rompen el CI): **significado**, la consulta con `query: ` contra los vectores de página; **híbrida**, RRF por página de pagefind y significado (k = 60; pesos 1,5/0,7 si parece código o un error, 1,2/1,0 con 1–2 palabras y 1,0/1,2 con 3 o más).',
   '- **recall@5**: proporción de consultas con alguna página esperada entre las 5 primeras. **MRR**: media de 1/posición de la primera esperada (0 si no sale entre las 10 primeras).',
   base && !GUARDAR ? `- Entre paréntesis, la diferencia con la línea base del ${base.fecha}.` : '- Sin comparación con línea base.',
   '',
-  '| Tipo | n | recall@5 pagefind | MRR pagefind | recall@5 paleta | MRR paleta |',
-  '|---|---:|---:|---:|---:|---:|',
+  `| Tipo | n | ${COLUMNAS.map((c) => `recall@5 ${c} | MRR ${c}`).join(' | ')} |`,
+  `|---|---:|${COLUMNAS.map(() => '---:|---:').join('|')}|`,
   ...[...TIPOS, 'total'].map((t) => {
-    const p = actual.metricas.pagefind[t], q = actual.metricas.paleta[t];
     const n = t === 'total' ? `**${t}**` : t;
-    return `| ${n} | ${p.n} | ${f2(p.recall5)}${dif('pagefind', t, 'recall5')} | ${f2(p.mrr)}${dif('pagefind', t, 'mrr')} | ${f2(q.recall5)}${dif('paleta', t, 'recall5')} | ${f2(q.mrr)}${dif('paleta', t, 'mrr')} |`;
+    return `| ${n} | ${actual.metricas.pagefind[t].n} | ${COLUMNAS.map((col) => `${f2(actual.metricas[col][t].recall5)}${dif(col, t, 'recall5')} | ${f2(actual.metricas[col][t].mrr)}${dif(col, t, 'mrr')}`).join(' | ')} |`;
   }),
   '',
   '## Consultas',
   '',
   'Posición de la primera página esperada (— = no sale entre las 10 primeras).',
   '',
-  '| Tipo | Consulta | pagefind | paleta | 3 primeras (pagefind) |',
-  '|---|---|---:|---:|---|',
-  ...consultas.map((c) => `| ${c.tipo} | ${c.consulta.replace(/\|/g, '\\|')} | ${pos(posiciones[c.consulta].pagefind)} | ${pos(posiciones[c.consulta].paleta)} | ${listas.pagefind[c.consulta].slice(0, 3).map((u) => `\`${u}\``).join(' ')} |`),
+  `| Tipo | Consulta | ${COLUMNAS.join(' | ')} | 3 primeras (pagefind) | 3 primeras (significado) |`,
+  `|---|---|${COLUMNAS.map(() => '---:').join('|')}|---|---|`,
+  ...consultas.map((c) => `| ${c.tipo} | ${c.consulta.replace(/\|/g, '\\|')} | ${COLUMNAS.map((col) => pos(posiciones[c.consulta][col])).join(' | ')} | ${listas.pagefind[c.consulta].slice(0, 3).map((u) => `\`${u}\``).join(' ')} | ${listas.significado[c.consulta].slice(0, 3).map((u) => `\`${u}\``).join(' ')} |`),
   '',
 ];
 fs.mkdirSync(path.dirname(ARCHIVO_INFORME), { recursive: true });
 fs.writeFileSync(ARCHIVO_INFORME, md.join('\n'));
 
-console.log(['', 'Tipo        n   recall@5 pf  MRR pf   recall@5 paleta  MRR paleta',
-  ...[...TIPOS, 'total'].map((t) => {
-    const p = actual.metricas.pagefind[t], q = actual.metricas.paleta[t];
-    return `${t.padEnd(10)} ${String(p.n).padStart(2)}   ${p.recall5.toFixed(2).padStart(11)}  ${p.mrr.toFixed(2).padStart(6)}   ${q.recall5.toFixed(2).padStart(15)}  ${q.mrr.toFixed(2).padStart(10)}`;
-  })].join('\n'));
+console.log(['', `${'recall@5 · MRR'.padEnd(16)} n  ${COLUMNAS.map((c) => c.padStart(13)).join('')}`,
+  ...[...TIPOS, 'total'].map((t) => `${t.padEnd(16)} ${String(actual.metricas.pagefind[t].n).padStart(2)} ${COLUMNAS.map((col) => `${actual.metricas[col][t].recall5.toFixed(2)} · ${actual.metricas[col][t].mrr.toFixed(2)}`.padStart(13)).join('')}`)].join('\n'));
 console.log(`\nInforme: ${path.relative(RAIZ, ARCHIVO_INFORME)}`);
 
 if (GUARDAR) {

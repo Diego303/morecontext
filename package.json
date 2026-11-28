@@ -22,6 +22,7 @@
     "semantica": "tsx scripts/semantica/generar.ts",
     "sugerir:enlaces": "tsx scripts/semantica/enlaces-sugeridos.ts",
     "verificar:semantica": "tsx scripts/semantica/verificar.ts",
+    "test:navegador": "tsx tests/navegador/contenido-conectado.ts",
     "astro": "astro"
   },
   "dependencies": {

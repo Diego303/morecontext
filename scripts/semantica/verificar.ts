@@ -1,8 +1,9 @@
 // Comprobaciones posteriores al build (fase 14): lo que generan pnpm semantica y los endpoints tiene que existir en
-// dist/. Rompe el build si algo falla. Va después de pagefind en `pnpm build`; también suelto: pnpm verificar:semantica
+// dist/: «Páginas parecidas», el mapa, llms.txt y el .md de cada página, y el corpus con sus anclas y vectores. Rompe el build si algo falla. Va después de pagefind en `pnpm build`; también suelto: pnpm verificar:semantica
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { obtenerIndice } from '../../src/lib/indice-contenido.mjs';
 import { SEMANTICA } from './config';
 import { coseno, deBase64 } from './vectores';
 
@@ -10,7 +11,7 @@ const DIST = 'dist';
 const SITIO = 'https://morecontextai.com';
 const fallos: string[] = [];
 const ok: string[] = [];
-const falla = (m: string) => fallos.push(m);
+const falla = (m: string) => { if (!fallos.includes(m)) fallos.push(m); };
 const leerJsonl = <T>(ruta: string): T[] => fs.readFileSync(ruta, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T);
 
 // HTML de una URL pública, en caché: «/recetas/x/» → dist/recetas/x/index.html
@@ -24,6 +25,48 @@ function html(url: string): string | null {
   return htmls.get(ruta)!;
 }
 const tieneId = (h: string, id: string) => h.includes(`id="${id}"`);
+
+// ---------- «Páginas parecidas» y mapa (14.2, 14.5) ----------
+const leerDatos = <T>(ruta: string): T | null => (fs.existsSync(ruta) ? JSON.parse(fs.readFileSync(ruta, 'utf8')) as T : null);
+const relacionadas = leerDatos<Record<string, { u: string }[]>>('src/data/relacionadas.json');
+if (!relacionadas) falla('falta src/data/relacionadas.json');
+else {
+  let n = 0;
+  for (const [origen, lista] of Object.entries(relacionadas)) {
+    if (html(origen) === null) falla(`relacionadas: la página ${origen} no está en dist/`);
+    else if (!html(origen)!.includes('id="h-parecidas"')) falla(`relacionadas: ${origen} no muestra el bloque «Páginas parecidas»`);
+    for (const { u } of lista) { n++; if (html(u) === null) falla(`relacionadas: ${origen} → ${u}, que no está en dist/`); }
+  }
+  ok.push(`relacionadas: ${Object.keys(relacionadas).length} páginas con bloque y sus ${n} enlaces existen`);
+}
+const mapa = leerDatos<{ puntos: { u: string }[] }>('src/data/mapa.json');
+if (!mapa) falla('falta src/data/mapa.json');
+else {
+  const antes = fallos.length;
+  for (const { u } of mapa.puntos) if (html(u) === null) falla(`mapa: ${u} no está en dist/`);
+  if (fallos.length === antes) ok.push(`mapa: sus ${mapa.puntos.length} puntos existen`);
+}
+
+// ---------- Markdown para agentes (14.4) ----------
+const md = (url: string) => path.join(DIST, decodeURIComponent(url === '/' ? '/index.md' : `${url.slice(0, -1)}.md`));
+if (!fs.existsSync(path.join(DIST, 'llms.txt'))) falla('falta dist/llms.txt');
+else {
+  const antes = fallos.length;
+  const enlaces = [...fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8').matchAll(/\]\((https:\/\/morecontextai\.com[^)]+)\)/g)].map((m) => new URL(m[1]).pathname);
+  for (const u of enlaces) if (!fs.existsSync(path.join(DIST, decodeURIComponent(u)))) falla(`llms.txt enlaza ${u}, que no está en dist/`);
+  if (fallos.length === antes) ok.push(`llms.txt: sus ${enlaces.length} enlaces existen`);
+}
+{
+  // Cada página publicada del contenido (la que tiene HTML en dist/) tiene su .md
+  const antes = fallos.length;
+  let n = 0;
+  for (const e of obtenerIndice().entradas as { url: string; estado: string }[]) {
+    if (e.estado === 'borrador' || html(e.url) === null) continue;
+    n++;
+    if (!fs.existsSync(md(e.url))) falla(`${e.url} no tiene su versión Markdown (${path.relative(DIST, md(e.url))})`);
+  }
+  if (fallos.length === antes) ok.push(`markdown: las ${n} páginas publicadas tienen su .md`);
+}
 
 // ---------- Corpus de práctica (14.6) ----------
 const CORPUS = path.join(DIST, 'corpus');
