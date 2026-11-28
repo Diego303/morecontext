@@ -44,7 +44,7 @@ fs.writeFileSync(path.join(SEMANTICA.dirCache, 'paginas.json'), JSON.stringify({
 
 // ---------- Candidatas a «Páginas parecidas» ----------
 // Se descartan la propia página y las que ya están enlazadas en cualquier dirección (lo que A enlaza o tiene en
-// «relacionados», y sus retroenlaces, que ya salen en «Relacionado» y «Enlazado desde»).
+// «relacionados», y sus retroenlaces, que ya salen en «Relacionado» y «Enlazado desde») y las páginas del proyecto.
 const conVector = paginas.filter((p) => vectorDe.has(p.url));
 const enlazadas = new Set<string>();
 for (const p of conVector) for (const u of p.enlaza) { enlazadas.add(`${p.url}|${u}`); enlazadas.add(`${u}|${p.url}`); }
@@ -54,6 +54,7 @@ const candidatasDe = new Map<string, Par[]>();
 for (let i = 0; i < conVector.length; i++) for (let j = i + 1; j < conVector.length; j++) {
   const a = conVector[i], b = conVector[j];
   if (enlazadas.has(`${a.url}|${b.url}`)) continue;
+  if (a.coleccion === 'paginas' || b.coleccion === 'paginas') continue;   // Empieza aquí, Manifiesto…: hablan de la web, no de un tema
   const par = { a, b, s: coseno(vectorDe.get(a.url)!, vectorDe.get(b.url)!) };
   pares.push(par);
   for (const [x, y] of [[a, b], [b, a]] as const) (candidatasDe.get(x.url) ?? candidatasDe.set(x.url, []).get(x.url)!).push({ a: x, b: y, s: par.s });
@@ -149,10 +150,25 @@ if (SEMANTICA.umbralRelacionadas === null) {
   fs.rmSync(RELACIONADAS, { force: true });
   console.log('! umbralRelacionadas es null (config.ts): no se generan «Páginas parecidas» hasta elegirlo con el informe.');
 } else {
+  // Reparto global y determinista: primero los pares más parecidos de todo el sitio. Cada página da como mucho 5
+  // (3 de la misma colección) y sale como mucho maxApariciones veces en total: así las páginas muy generales
+  // («Despliegue», «Agente de código») no acaban en todos los bloques y cada una conserva sus vecinas más fuertes.
+  const umbral = SEMANTICA.umbralRelacionadas;
+  const dirigidos = conVector.filter(llevaBloque).flatMap((p) => (candidatasDe.get(p.url) ?? []).filter((c) => c.s >= umbral))
+    .sort((x, y) => y.s - x.s || x.a.url.localeCompare(y.a.url) || x.b.url.localeCompare(y.b.url));
+  const listas = new Map<string, Par[]>();
+  const apariciones = new Map<string, number>();
+  for (const c of dirigidos) {
+    const lista = listas.get(c.a.url) ?? [];
+    if (lista.length === 5 || (apariciones.get(c.b.url) ?? 0) >= SEMANTICA.maxApariciones) continue;
+    if (lista.filter((x) => x.b.coleccion === c.b.coleccion).length === 3) continue;
+    lista.push(c);
+    listas.set(c.a.url, lista);
+    apariciones.set(c.b.url, (apariciones.get(c.b.url) ?? 0) + 1);
+  }
   const salida: Record<string, { u: string; t: string; c: string }[]> = {};
   for (const p of conVector) {
-    if (!llevaBloque(p)) continue;
-    const lista = elegir(p.url, SEMANTICA.umbralRelacionadas);
+    const lista = listas.get(p.url) ?? [];
     if (lista.length >= 2) salida[p.url] = lista.map(({ b }) => ({ u: b.url, t: b.titulo, c: b.coleccion === 'paginas' ? '' : b.coleccion }));
   }
   fs.mkdirSync(path.dirname(RELACIONADAS), { recursive: true });
