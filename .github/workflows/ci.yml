@@ -24,3 +24,9 @@ jobs:
         run: pnpm build
       - name: Enlaces internos del sitio generado
         run: pnpm enlaces
+      - name: Navegador para el eval de la búsqueda
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Eval de la búsqueda (falla si recall@5 de algún tipo baja más de 0,05 frente a la línea base)
+        run: |
+          pnpm preview --port 4321 &
+          pnpm eval:busqueda

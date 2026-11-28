@@ -1,0 +1,135 @@
+# PROPUESTA: revisar
+# Juego de eval de la búsqueda (fase 14.1). Lo lee scripts/busqueda/eval.ts.
+# - esperadas: todas las respuestas válidas; acierta si cualquiera sale entre las primeras.
+# - tipo:
+#     exacta   errores, nombres de API, campos y productos, tal cual
+#     sintoma  como lo describe alguien con el problema, SIN palabras de la página esperada
+#              (comprobado: ninguna palabra con contenido coincide, por raíz, con el texto indexado de su página)
+#     concepto pregunta por un concepto con su nombre
+# Nunca copies estas consultas al campo `consultas` de una página: el validador lo impedirá (14.3).
+
+# ---------- exacta ----------
+- consulta: Error 429
+  esperadas: [/problemas/error-429-limite-de-tasa/, /recetas/reintentos-y-limites-de-tasa/]
+  tipo: exacta
+- consulta: tool_result
+  esperadas: [/glosario/tool-result/]
+  tipo: exacta
+- consulta: max_tokens
+  esperadas: [/glosario/max-tokens/, /problemas/respuesta-cortada-por-max-tokens/]
+  tipo: exacta
+- consulta: stop_reason
+  esperadas: [/glosario/stop-reason/]
+  tipo: exacta
+- consulta: tool_choice
+  esperadas: [/glosario/tool-choice/, /roadmap/20-herramientas/tool-choice/]
+  tipo: exacta
+- consulta: is_error
+  esperadas: [/roadmap/20-herramientas/errores-e-is-error/]
+  tipo: exacta
+- consulta: unexpected tool_use_id found in tool_result blocks
+  esperadas: [/problemas/tool-result-sin-tool-use/]
+  tipo: exacta
+- consulta: cache_control
+  esperadas: [/glosario/prompt-caching/, /recetas/recortar-costes-con-prompt-caching/]
+  tipo: exacta
+- consulta: HNSW
+  esperadas: [/glosario/hnsw/]
+  tipo: exacta
+- consulta: BM25
+  esperadas: [/glosario/bm25/, /recetas/busqueda-hibrida-con-bm25/]
+  tipo: exacta
+- consulta: AGENTS.md
+  esperadas: [/glosario/agents-md/, /plantillas/agents-md/]
+  tipo: exacta
+- consulta: pgvector
+  esperadas: [/recetas/rag-local-con-pgvector/, /herramientas/pgvector/]
+  tipo: exacta
+- consulta: Reciprocal Rank Fusion
+  esperadas: [/glosario/rrf/, /recetas/fusionar-rankings-con-rrf/]
+  tipo: exacta
+
+# ---------- sintoma ----------
+- consulta: mi bot no se detiene jamás
+  esperadas: [/problemas/el-agente-no-para/]
+  tipo: sintoma
+- consulta: lo recibo truncado al final
+  esperadas: [/problemas/respuesta-cortada-por-max-tokens/]
+  tipo: sintoma
+- consulta: me penalizan por ir deprisa
+  esperadas: [/problemas/error-429-limite-de-tasa/]
+  tipo: sintoma
+- consulta: no consigo deserializarlo
+  esperadas: [/problemas/json-invalido-del-modelo/]
+  tipo: sintoma
+- consulta: desobedece mis indicaciones
+  esperadas: [/problemas/el-modelo-ignora-instrucciones/]
+  tipo: sintoma
+- consulta: pasado un buen rato desvaría
+  esperadas: [/problemas/contexto-saturado-en-sesiones-largas/]
+  tipo: sintoma
+- consulta: erre que erre con lo previo
+  esperadas: [/problemas/el-agente-repite-la-misma-herramienta/]
+  tipo: sintoma
+- consulta: ignora el fichero que subí
+  esperadas: [/problemas/el-rag-no-encuentra-el-documento/]
+  tipo: sintoma
+- consulta: acierta con los pedazos y falla al redactar
+  esperadas: [/problemas/el-rag-encuentra-pero-responde-mal/]
+  tipo: sintoma
+- consulta: repito el arranque y no abarata
+  esperadas: [/problemas/la-cache-no-se-aprovecha/]
+  tipo: sintoma
+- consulta: puse el plugin y la app no lo detecta
+  esperadas: [/problemas/servidor-mcp-no-aparece/]
+  tipo: sintoma
+- consulta: en mi PC sin nube no dispara nada
+  esperadas: [/problemas/modelo-local-no-llama-herramientas/]
+  tipo: sintoma
+- consulta: combinar avances simultáneos revienta el proyecto
+  esperadas: [/problemas/conflictos-al-integrar-en-paralelo/]
+  tipo: sintoma
+
+# ---------- concepto ----------
+- consulta: qué es la ventana de contexto
+  esperadas: [/glosario/ventana-de-contexto/]
+  tipo: concepto
+- consulta: qué es un embedding
+  esperadas: [/glosario/embeddings/, /roadmap/30-contexto-y-rag/embeddings/]
+  tipo: concepto
+- consulta: qué es RAG
+  esperadas: [/glosario/rag/]
+  tipo: concepto
+- consulta: diferencia entre workflow y agente
+  esperadas: [/patrones/workflows-vs-agentes/, /glosario/workflow/, /roadmap/40-primer-agente/que-es-un-agente/]
+  tipo: concepto
+- consulta: qué es el prompt caching
+  esperadas: [/glosario/prompt-caching/]
+  tipo: concepto
+- consulta: qué es la inyección de prompt
+  esperadas: [/glosario/inyeccion-de-prompt/]
+  tipo: concepto
+- consulta: qué es un subagente
+  esperadas: [/glosario/subagente/]
+  tipo: concepto
+- consulta: qué es un harness
+  esperadas: [/glosario/harness/, /roadmap/90-harness/que-es-un-harness/]
+  tipo: concepto
+- consulta: qué es una skill
+  esperadas: [/glosario/skill/, /roadmap/50-skills/que-es-una-skill/]
+  tipo: concepto
+- consulta: para qué sirve el reranking
+  esperadas: [/glosario/reranking/, /roadmap/30-contexto-y-rag/reranking/]
+  tipo: concepto
+- consulta: cómo trocear documentos para RAG
+  esperadas: [/glosario/chunking/, /recetas/trocear-documentos/, /roadmap/30-contexto-y-rag/chunking/]
+  tipo: concepto
+- consulta: qué es un modelo juez
+  esperadas: [/glosario/modelo-juez/, /recetas/modelo-juez-con-rubrica/]
+  tipo: concepto
+- consulta: qué es un token
+  esperadas: [/glosario/token/]
+  tipo: concepto
+- consulta: qué es la temperatura de un modelo
+  esperadas: [/glosario/temperatura/]
+  tipo: concepto
