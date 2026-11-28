@@ -215,6 +215,9 @@ importers:
       '@huggingface/transformers':
         specifier: 4.3.2
         version: 4.3.2(@types/node@24.19.2)
+      hast-util-from-html:
+        specifier: 2.0.3
+        version: 2.0.3
       playwright:
         specifier: ^1.64.1
         version: 1.64.1

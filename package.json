@@ -19,6 +19,7 @@
     "og": "node scripts/og.mjs",
     "smoke": "node scripts/smoke.mjs",
     "eval:busqueda": "tsx scripts/busqueda/eval.ts",
+    "semantica": "tsx scripts/semantica/generar.ts",
     "astro": "astro"
   },
   "dependencies": {
@@ -40,6 +41,7 @@
     "@astrojs/check": "^0.9.12",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@huggingface/transformers": "4.3.2",
+    "hast-util-from-html": "2.0.3",
     "playwright": "^1.64.1",
     "sharp": "^0.35.5",
     "tsx": "4.23.15",
