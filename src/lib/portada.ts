@@ -236,7 +236,8 @@ export async function datosPortada() {
       lineas: entradas.slice(0, 4).map((e) => ({ n: '', t: e.data.titulo, href: urlDe(e), d: datoDe(e), nuevo: esNuevo(e), k: claves(e) })),
     })),
     { t: 'Laboratorio', href: '/laboratorio/', d: 'en el navegador', lineas: [{ n: '', t: 'Calculadora de tokens y costes', href: '/laboratorio/', d: 'tus precios', k: 'tokens costes precio calculadora' }] },
-    { t: 'Mapa de notas', href: '/mapa/', d: `${notas} notas`, lineas: [] },
+    { t: 'Mapa de enlaces', href: '/mapa/', d: `${notas} notas`, lineas: [] },
+    { t: 'Mapa del contenido', href: '/mapa-del-contenido/', d: 'por parecido', lineas: [] },
     {
       t: 'Etiquetas', href: '/tags/', d: `${tags.length} etiquetas`,
       lineas: tags.slice(0, 4).map(([slug, g]) => ({ n: '', t: `#${g.nombre}`, href: urlDeTag(slug), d: `${g.entradas.length} páginas`, k: g.nombre })),

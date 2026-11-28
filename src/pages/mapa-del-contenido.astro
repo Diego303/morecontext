@@ -8,6 +8,7 @@ import path from 'node:path';
 import PaginaLayout from '../layouts/PaginaLayout.astro';
 import { NOMBRE_SECCION } from '../config/sitio';
 import { ldColeccion } from '../lib/jsonld';
+import { etiquetaLegible } from '../lib/etiquetas';
 
 type Punto = { u: string; t: string; c: string; x: number; y: number; g: number };
 type Grupo = { g: number; etiqueta: string; x: number; y: number; n: number };
@@ -21,6 +22,7 @@ const colecciones = mapa ? [...new Set(mapa.puntos.map((p) => p.c))].sort((a, b)
 ---
 <PaginaLayout titulo={titulo} descripcion={descripcion} lead={descripcion} seccion="mapa" ancho="completo" indexar={false}
   migas={[{ href: '/', texto: 'Inicio' }, { texto: titulo }]} jsonld={ldColeccion(titulo, descripcion, '/mapa-del-contenido/')}>
+  <p slot="cabecera" class="mono faint">¿Buscas quién enlaza a quién? Mira el <a href="/mapa/">mapa de enlaces</a>.</p>
   <div slot="despues" class="wrap listado">
     {!mapa ? (
       <p class="faint">Genera el mapa con <code>pnpm semantica</code>.</p>
@@ -49,7 +51,7 @@ const colecciones = mapa ? [...new Set(mapa.puntos.map((p) => p.c))].sort((a, b)
               ))}
             </g>
             <g class="grupos" aria-hidden="true">
-              {mapa.grupos.map((g) => <text x={g.x} y={g.y} text-anchor="middle">{g.etiqueta}</text>)}
+              {mapa.grupos.map((g) => <text x={g.x} y={g.y} text-anchor="middle">{etiquetaLegible(g.etiqueta)}</text>)}
             </g>
           </svg>
           <p class="mc-etiqueta mono" data-mc-etiqueta hidden></p>
@@ -60,7 +62,7 @@ const colecciones = mapa ? [...new Set(mapa.puntos.map((p) => p.c))].sort((a, b)
           <div class="listado-cab"><h2 id="h-grupos">Las páginas por grupo</h2><span class="mono">{mapa.grupos.length} grupos · {mapa.puntos.length} páginas</span></div>
           {mapa.grupos.map((g) => (
             <details>
-              <summary><b>{g.etiqueta}</b> <span class="faint">· {g.n} páginas</span></summary>
+              <summary><b>{etiquetaLegible(g.etiqueta)}</b> <span class="faint">· {g.n} páginas</span></summary>
               <ul class="lista-flecha">
                 {mapa!.puntos.filter((p) => p.g === g.g).sort((a, b) => a.t.localeCompare(b.t, 'es')).map((p) => (
                   <li><a href={p.u}>{p.t}<span class="s">{nombre(p.c)}</span></a></li>
