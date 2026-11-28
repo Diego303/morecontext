@@ -18,7 +18,19 @@ async function sha256(archivo: string): Promise<string> {
   return h.digest('hex');
 }
 
+/** Descarga con hasta 3 intentos (la conexión con Hugging Face a veces se corta a mitad de un archivo grande). */
 async function descargar(archivo: string, destino: string) {
+  for (let intento = 1; ; intento++) {
+    try { return await descargarUnaVez(archivo, destino); } catch (e) {
+      fs.rmSync(`${destino}.parcial`, { force: true });
+      if (intento === 3) throw e;
+      console.log(`! ${archivo}: ${(e as Error).message}; reintento ${intento + 1} de 3`);
+      await new Promise((ok) => setTimeout(ok, 2000 * intento));
+    }
+  }
+}
+
+async function descargarUnaVez(archivo: string, destino: string) {
   const r = await fetch(urlDe(archivo));
   if (!r.ok || !r.body) throw new Error(`No se pudo descargar ${archivo}: HTTP ${r.status}`);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
