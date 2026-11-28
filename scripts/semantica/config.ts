@@ -20,7 +20,7 @@ export const SEMANTICA = {
   dirModelos: '.cache/modelos/',
   dirCache: '.cache/semantica/',
   excluir: ['_plantillas/', '_borradores/', '_adjuntos/'],   // además de los borradores y de las portadillas que solo listan
-  umbralRelacionadas: null as number | null,   // se fija en 14.2 leyendo informes/similitudes.md, nunca a ojo
-  umbralEnlace: null as number | null,
+  umbralRelacionadas: 0.944 as number | null,  // p99 de los pares candidatos; elegido por el autor leyendo informes/similitudes.md (28-11-2026)
+  umbralEnlace: 0.958 as number | null,        // p99,9: más alto que el de relacionadas; solo un aviso (pnpm sugerir:enlaces)
   version: 1,                     // súbelo si cambia el formato de cualquier salida
 } as const;

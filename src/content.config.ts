@@ -17,6 +17,7 @@ const base = z.object({
   tags: z.array(z.string()).default([]),
   aliases: z.array(z.string()).default([]),
   relacionados: wikilinks,
+  sin_relacionadas: z.boolean().optional(),   // fase 14: sin bloque «Páginas parecidas» en esta página
 });
 const nivelDificultad = z.enum(['inicial', 'intermedio', 'avanzado']);
 const temaReceta = z.enum(['prompting', 'herramientas', 'rag', 'agentes', 'evals', 'produccion', 'seguridad']); // recetas y problemas

@@ -1,7 +1,8 @@
 // Contenido conectado (fase 14), paso principal: trocea las páginas, calcula sus embeddings (con caché) y genera
 // lo que usan la web y los informes. Va antes de `astro build`.
-// Mientras `umbralRelacionadas` sea null (config.ts), no genera relacionadas: escribe informes/similitudes.md con la
-// distribución y pares de ejemplo para elegir el umbral leyéndolos.
+// Salidas: src/data/relacionadas.json («Páginas parecidas»), .cache/semantica/paginas.json (vector y enlaces de cada
+// página, para enlaces-sugeridos.ts) e informes/similitudes.md (distribución y pares de ejemplo, para elegir umbrales).
+// Si `umbralRelacionadas` es null (config.ts), no genera relacionadas.
 // Uso: pnpm semantica
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,7 +37,9 @@ for (const p of paginas) {
 fs.mkdirSync(SEMANTICA.dirCache, { recursive: true });
 fs.writeFileSync(path.join(SEMANTICA.dirCache, 'paginas.json'), JSON.stringify({
   version: SEMANTICA.version, modelo: SEMANTICA.modelo, revision: SEMANTICA.revision,
-  vectores: Object.fromEntries([...vectorDe].map(([u, v]) => [u, aBase64(aInt8(v))])),
+  paginas: Object.fromEntries(paginas.filter((p) => vectorDe.has(p.url)).map((p) => [p.url, {
+    t: p.titulo, c: p.coleccion, enlaza: p.enlaza, v: aBase64(aInt8(vectorDe.get(p.url)!)),
+  }])),
 }));
 
 // ---------- Candidatas a «Páginas parecidas» ----------
@@ -134,7 +137,27 @@ fs.writeFileSync('informes/similitudes.md', md.join('\n'));
 console.log(`· distribución de ${pares.length} pares candidatos: ${PERCENTILES.map((q) => `p${q} ${percentil(q).toFixed(3)}`).join(' · ')}`);
 console.log('· informe: informes/similitudes.md');
 
+// ---------- «Páginas parecidas»: src/data/relacionadas.json ----------
+// Solo para las páginas que muestran el bloque: lecciones (roadmap y cursos), docs, recetas, patrones, problemas,
+// glosario y sistemas, salvo las que llevan sin_relacionadas: true. Las parecidas pueden ser de cualquier sección.
+const CON_BLOQUE = new Set(['recetas', 'patrones', 'problemas', 'glosario', 'sistemas']);
+const CON_BLOQUE_EN_ARTICULOS = new Set(['docs', 'roadmap', 'cursos']);   // solo artículos y lecciones, no sus portadas
+const llevaBloque = (p: Pagina) => !p.sinParecidas
+  && (CON_BLOQUE.has(p.coleccion) || (CON_BLOQUE_EN_ARTICULOS.has(p.coleccion) && p.url.split('/').length === 5));
+const RELACIONADAS = 'src/data/relacionadas.json';
 if (SEMANTICA.umbralRelacionadas === null) {
+  fs.rmSync(RELACIONADAS, { force: true });
   console.log('! umbralRelacionadas es null (config.ts): no se generan «Páginas parecidas» hasta elegirlo con el informe.');
+} else {
+  const salida: Record<string, { u: string; t: string; c: string }[]> = {};
+  for (const p of conVector) {
+    if (!llevaBloque(p)) continue;
+    const lista = elegir(p.url, SEMANTICA.umbralRelacionadas);
+    if (lista.length >= 2) salida[p.url] = lista.map(({ b }) => ({ u: b.url, t: b.titulo, c: b.coleccion === 'paginas' ? '' : b.coleccion }));
+  }
+  fs.mkdirSync(path.dirname(RELACIONADAS), { recursive: true });
+  fs.writeFileSync(RELACIONADAS, JSON.stringify(salida));
+  const candidatas = conVector.filter(llevaBloque).length;
+  console.log(`· páginas parecidas (umbral ${SEMANTICA.umbralRelacionadas}): ${Object.keys(salida).length} de ${candidatas} páginas con bloque → ${RELACIONADAS}`);
 }
 console.log(`✓ semantica en ${((Date.now() - t0) / 1000).toFixed(1)} s`);

@@ -9,6 +9,7 @@ import AvisoRevision from '../components/entrada/AvisoRevision.astro';
 import TablaContenidos from '../components/entrada/TablaContenidos.astro';
 import Relacionados from '../components/entrada/Relacionados.astro';
 import Retroenlaces from '../components/entrada/Retroenlaces.astro';
+import Parecidas from '../components/entrada/Parecidas.astro';
 import Comentarios from '../components/entrada/Comentarios.astro';
 import EditarEnGitHub from '../components/entrada/EditarEnGitHub.astro';
 import { NOMBRE_SECCION } from '../config/sitio';
@@ -49,6 +50,7 @@ const d = entrada.data as typeof entrada.data & { actualizado?: Date; relacionad
           <slot name="antes-pie" />
           <Relacionados lista={d.relacionados} />
           <Retroenlaces url={urlDe(entrada)} />
+          <Parecidas url={urlDe(entrada)} />
           <slot name="paginador" />
           <EditarEnGitHub filePath={entrada.filePath} />
         </footer>
