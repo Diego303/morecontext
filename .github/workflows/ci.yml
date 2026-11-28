@@ -20,8 +20,19 @@ jobs:
         run: pnpm validar
       - name: Tipos
         run: pnpm check
+      - name: Caché del modelo de embeddings y de los vectores (fase 14)
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: semantica-${{ hashFiles('scripts/semantica/config.ts') }}-${{ github.sha }}
+          # Cualquier caché anterior sirve: las claves de los vectores ya dependen del modelo y del texto
+          restore-keys: |
+            semantica-${{ hashFiles('scripts/semantica/config.ts') }}-
+            semantica-
       - name: Construir e indexar
         run: pnpm build
+      - name: Enlaces sugeridos (aviso, nunca falla)
+        run: pnpm sugerir:enlaces
       - name: Enlaces internos del sitio generado
         run: pnpm enlaces
       - name: Navegador para el eval de la búsqueda

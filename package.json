@@ -12,7 +12,7 @@
     "dev:limpio": "astro dev --force",
     "validar": "node scripts/validar-contenido.mjs",
     "check": "astro check",
-    "build": "node scripts/validar-contenido.mjs && astro build --force && pagefind --site dist",
+    "build": "node scripts/validar-contenido.mjs && pnpm semantica && astro build --force && pagefind --site dist",
     "preview": "astro preview",
     "enlaces": "node scripts/comprobar-enlaces.mjs",
     "nuevo": "node scripts/nueva-nota.mjs",
@@ -20,6 +20,7 @@
     "smoke": "node scripts/smoke.mjs",
     "eval:busqueda": "tsx scripts/busqueda/eval.ts",
     "semantica": "tsx scripts/semantica/generar.ts",
+    "sugerir:enlaces": "tsx scripts/semantica/enlaces-sugeridos.ts",
     "astro": "astro"
   },
   "dependencies": {

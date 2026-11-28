@@ -20,6 +20,15 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v7
+      - name: Caché del modelo de embeddings y de los vectores (fase 14)
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: semantica-${{ hashFiles('scripts/semantica/config.ts') }}-${{ github.sha }}
+          # Cualquier caché anterior sirve: las claves de los vectores ya dependen del modelo y del texto
+          restore-keys: |
+            semantica-${{ hashFiles('scripts/semantica/config.ts') }}-
+            semantica-
       - name: Instalar, validar, construir e indexar (pnpm build)
         uses: withastro/action@v6
         with:
