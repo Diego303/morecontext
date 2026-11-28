@@ -31,3 +31,11 @@ export async function indiceTags() {
   }
   return mapa;
 }
+
+/** Nombre legible de una etiqueta (tags) para mostrarla como título: «modelos-abiertos» → «Modelos abiertos»,
+ *  «rag» → «RAG». Las siglas van en mayúsculas; el resto, con la primera letra en mayúscula. */
+const SIGLAS = new Set(['rag', 'sdd', 'mcp', 'llm', 'llms', 'a2a', 'api', 'sdk', 'ui', 'ux', 'ia', 'ocr', 'rlhf', 'tdd', 'cli', 'json', 'sql']);
+export const etiquetaLegible = (tag: string) => {
+  const palabras = tag.replace(/[-_]+/g, ' ').trim().split(/\s+/).map((p) => (SIGLAS.has(p.toLowerCase()) ? p.toUpperCase() : p));
+  return palabras.map((p, i) => (i === 0 && p === p.toLowerCase() ? p.charAt(0).toUpperCase() + p.slice(1) : p)).join(' ');
+};

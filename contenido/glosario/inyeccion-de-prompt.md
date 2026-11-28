@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: seguridad
 ingles: prompt injection
 aliases: [prompt injection, inyección indirecta, inyección de instrucciones]
+consultas: ["un documento le da órdenes al modelo", "jailbreak con texto escondido en una web", "cómo se cuelan instrucciones en un agente"]
 tags: [seguridad]
 relacionados: ["[[docs/seguridad/01-prompt-injection]]", "[[cursos/seguridad-y-prompt-injection/02-inyeccion-directa-e-indirecta]]"]
 ---

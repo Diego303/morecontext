@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: herramientas
 ingles: Model Context Protocol
 aliases: [Model Context Protocol, protocolo MCP]
+consultas: ["model context protocol", "conectar claude con mis herramientas", "estándar para dar herramientas a un llm"]
 tags: [herramientas, mcp]
 relacionados: ["[[docs/herramientas/02-mcp]]", "[[cursos/mcp-de-cero-a-servidor/index]]"]
 ---

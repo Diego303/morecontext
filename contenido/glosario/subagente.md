@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: agentes
 ingles: subagent
 aliases: [subagent, agente trabajador, worker]
+consultas: ["agente que delega en otro agente", "dividir una tarea entre varios agentes", "agentes hijos con contexto limpio"]
 tags: [agentes, multiagente]
 relacionados: ["[[docs/agentes/02-subagentes]]", "[[cursos/sistemas-multiagente/02-disenar-subagentes]]"]
 ---

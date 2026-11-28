@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: Mi hook bloquea todo (o nada)
 tema: seguridad
 nivel: intermedio
+consultas: ["el hook PreToolUse no deja ejecutar nada", "mi hook no bloquea rm -rf", "exit code 2 en un hook de claude code", "hook de seguridad que no salta nunca"]
 tags: [hooks, claude-code, seguridad, permisos]
 relacionados: ["[[recetas/hook-que-bloquea-comandos-peligrosos]]", "[[docs/claude-code/04-hooks]]", "[[glosario/hook]]", "[[glosario/fallo-en-cerrado]]"]
 ---

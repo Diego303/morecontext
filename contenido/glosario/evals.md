@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: evals
 ingles: evaluations
 aliases: [evaluaciones, evaluations, eval]
+consultas: ["cómo medir si mi prompt funciona", "tests para un llm", "saber si una versión del agente es mejor que otra"]
 tags: [evals, calidad]
 relacionados: ["[[roadmap/80-evals/01-por-que-evals]]", "[[disciplinas/evals]]"]
 ---

@@ -18,8 +18,9 @@ export interface Props {
   jsonld?: object | object[];
   fecha?: Date;
   actualizado?: Date;
+  markdown?: string;   // versión Markdown de la página para agentes (fase 14.4), p. ej. «/recetas/x.md»
 }
-const { titulo, descripcion, tipo = 'website', imagen = '/og/default.png', noindex = false, jsonld, fecha, actualizado } = Astro.props;
+const { titulo, descripcion, tipo = 'website', imagen = '/og/default.png', noindex = false, jsonld, fecha, actualizado, markdown } = Astro.props;
 
 const tituloCompleto = titulo === SITIO.nombre ? `${SITIO.nombre} · Más contexto, menos ruido` : `${titulo} · ${SITIO.nombre}`;
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
@@ -59,6 +60,7 @@ const ld = jsonld && JSON.stringify(jsonld).replace(/</g, '\\u003c');
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0f0f11" />
     <meta name="color-scheme" content="dark" />
+    {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, Astro.site).href} />}
     <link rel="alternate" type="application/rss+xml" title={`${SITIO.nombre} · RSS`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {ld && <script type="application/ld+json" set:html={ld} />}

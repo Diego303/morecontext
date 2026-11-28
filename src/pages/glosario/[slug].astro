@@ -2,6 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import LecturaLayout from '../../layouts/LecturaLayout.astro';
+import Consultas from '../../components/entrada/Consultas.astro';
 import { publicados } from '../../lib/contenido';
 import { ldTermino } from '../../lib/jsonld';
 
@@ -18,5 +19,6 @@ const CATEGORIA: Record<string, string> = { fundamentos: 'Fundamentos', promptin
   {e.data.aliases.length > 0 && (
     <p slot="cabecera" class="alias mono">También: {e.data.aliases.join(' · ')}</p>
   )}
+  <Consultas consultas={e.data.consultas} />
   <Content />
 </LecturaLayout>

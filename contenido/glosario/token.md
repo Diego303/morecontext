@@ -5,6 +5,7 @@ creado: 2026-07-01
 actualizado: 2026-10-29
 categoria: fundamentos
 aliases: [tokens]
+consultas: ["cuánto cuesta una palabra en la api", "por qué cobran por tokens", "cuántas palabras son mil tokens"]
 tags: [fundamentos, costes]
 relacionados: ["[[roadmap/00-fundamentos/02-tokens]]", "[[glosario/tokenizador]]"]
 ---

@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: contexto
 ingles: compaction
 aliases: [compaction, compactación del contexto, resumen del historial]
+consultas: ["resumir la conversación para no pasarse de tokens", "el contexto se llena en sesiones largas", "comprimir el historial del agente"]
 tags: [contexto, agentes]
 relacionados: ["[[cursos/context-engineering/03-compactacion-y-memoria]]", "[[cursos/context-engineering/04-contexto-para-agentes-largos]]"]
 ---

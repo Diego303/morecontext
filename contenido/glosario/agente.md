@@ -6,6 +6,7 @@ actualizado: 2026-10-29
 categoria: agentes
 ingles: agent
 aliases: [agent, agente de IA, AI agent]
+consultas: ["ia que hace tareas sola", "llm que usa herramientas por su cuenta", "diferencia entre chatbot y agente"]
 tags: [agentes]
 relacionados: ["[[roadmap/40-primer-agente/01-que-es-un-agente]]", "[[patrones/08-agente-autonomo]]"]
 ---

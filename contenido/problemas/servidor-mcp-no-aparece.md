@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: El servidor MCP no aparece en el cliente
 tema: herramientas
 nivel: intermedio
+consultas: ["claude desktop no muestra mi servidor mcp", "el mcp no sale en la lista de herramientas", "claude_desktop_config.json no carga el servidor", "mcp server no conecta"]
 tags: [mcp, depuracion, claude-code, herramientas]
 relacionados: ["[[cursos/mcp-de-cero-a-servidor/03-tu-primer-servidor]]", "[[docs/claude-code/07-mcp-en-claude-code]]", "[[glosario/servidor-mcp]]", "[[herramientas/mcp-sdks]]"]
 ---

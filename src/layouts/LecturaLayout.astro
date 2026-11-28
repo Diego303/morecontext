@@ -9,10 +9,11 @@ import AvisoRevision from '../components/entrada/AvisoRevision.astro';
 import TablaContenidos from '../components/entrada/TablaContenidos.astro';
 import Relacionados from '../components/entrada/Relacionados.astro';
 import Retroenlaces from '../components/entrada/Retroenlaces.astro';
+import Parecidas from '../components/entrada/Parecidas.astro';
 import Comentarios from '../components/entrada/Comentarios.astro';
 import EditarEnGitHub from '../components/entrada/EditarEnGitHub.astro';
 import { NOMBRE_SECCION } from '../config/sitio';
-import { urlDe } from '../lib/contenido';
+import { urlDe, mdDe } from '../lib/contenido';
 import { ogDe } from '../lib/og';
 
 interface Props {
@@ -30,7 +31,7 @@ interface Props {
 const { entrada, headings, migas, seccion, jsonld, estrecho = false, peso, meta = true, comentarios = false } = Astro.props;
 const d = entrada.data as typeof entrada.data & { actualizado?: Date; relacionados?: string[] };
 ---
-<BaseLayout titulo={d.titulo} descripcion={d.descripcion} seccion={seccion} tipo="article" fecha={d.creado} actualizado={d.actualizado} jsonld={jsonld} imagen={ogDe(entrada)}>
+<BaseLayout titulo={d.titulo} descripcion={d.descripcion} seccion={seccion} tipo="article" fecha={d.creado} actualizado={d.actualizado} jsonld={jsonld} imagen={ogDe(entrada)} markdown={mdDe(urlDe(entrada))}>
   <main id="main" class="wrap">
     <div class:list={['lectura-layout', { estrecho }]}>
       <article data-pagefind-body>
@@ -49,6 +50,7 @@ const d = entrada.data as typeof entrada.data & { actualizado?: Date; relacionad
           <slot name="antes-pie" />
           <Relacionados lista={d.relacionados} />
           <Retroenlaces url={urlDe(entrada)} />
+          <Parecidas url={urlDe(entrada)} />
           <slot name="paginador" />
           <EditarEnGitHub filePath={entrada.filePath} />
         </footer>

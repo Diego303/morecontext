@@ -12,7 +12,7 @@ import Paginador from '../../components/entrada/Paginador.astro';
 import Relacionados from '../../components/entrada/Relacionados.astro';
 import Retroenlaces from '../../components/entrada/Retroenlaces.astro';
 import EditarEnGitHub from '../../components/entrada/EditarEnGitHub.astro';
-import { resolverEnlaces, urlDe, vecinos } from '../../lib/contenido';
+import { resolverEnlaces, urlDe, vecinos, mdDe } from '../../lib/contenido';
 import { temarioRoadmap, navRoadmap, idLeccion } from '../../lib/navegacion';
 import { ldAprendizaje } from '../../lib/jsonld';
 import { ogDe } from '../../lib/og';
@@ -48,7 +48,7 @@ const nombreNivel = (n: Nivel) => n.data.titulo.replace(/^Nivel \d+ · /, '');
 const TIPO = { teoria: 'teoría', practica: 'práctica', proyecto: 'proyecto' } as const;
 ---
 {p.tipo === 'nivel' && (
-  <PaginaLayout titulo={p.nivel.data.titulo} descripcion={p.nivel.data.descripcion} lead={p.nivel.data.descripcion} seccion="roadmap"
+  <PaginaLayout markdown={mdDe(urlDe(p.nivel))} titulo={p.nivel.data.titulo} descripcion={p.nivel.data.descripcion} lead={p.nivel.data.descripcion} seccion="roadmap"
     migas={[{ href: '/', texto: 'Inicio' }, { href: '/roadmap/', texto: 'Roadmap' }, { texto: corto(p.nivel) }]}
     jsonld={ldAprendizaje(p.nivel, { nivel: corto(p.nivel), horas: p.nivel.data.horas })} imagen={ogDe(p.nivel)}>
     <BarraCurso slot="cabecera" horas={p.nivel.data.horas} lecciones={p.lecciones.map(idLeccion)}

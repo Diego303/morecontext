@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Valida /contenido antes de construir: nombres de archivo, frontmatter mínimo,
-// wikilinks y enlaces .md rotos, URLs duplicadas y órdenes repetidos.
+// wikilinks y enlaces .md rotos, URLs duplicadas, órdenes repetidos y que ningún campo «consultas» contenga una
+// consulta del eval de la búsqueda (fase 14.3).
 // Uso: node scripts/validar-contenido.mjs [--estricto]   (--estricto: los avisos también fallan)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +18,14 @@ const SECCIONES = ['roadmap', 'cursos', 'docs', 'modelos', 'sistemas', 'patrones
   'problemas', 'plantillas', 'biblioteca', 'herramientas', 'comunidad'];
 const RE_WIKI = /(!?)\[\[([^\]|#\\]+)(?:#[^\]|\\]+)?\\?(?:\|[^\]]+)?\]\]/g; // admite \| dentro de tablas
 const RE_NOMBRE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+
+// Consultas del eval (tests/busqueda/consultas.yaml), normalizadas: si alguna está dentro de un campo «consultas»,
+// el eval se aprobaría solo. Se compara por palabras completas, sin tildes ni mayúsculas.
+const normalizar = (s) => ` ${s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_]+/g, ' ').trim()} `;
+const ARCHIVO_EVAL = path.resolve('tests/busqueda/consultas.yaml');
+const consultasEval = fs.existsSync(ARCHIVO_EVAL)
+  ? (parseYaml(fs.readFileSync(ARCHIVO_EVAL, 'utf8')) ?? []).map((c) => ({ original: String(c.consulta), n: normalizar(String(c.consulta)) }))
+  : [];
 
 const { entradas } = obtenerIndice();
 const urls = new Map();
@@ -43,6 +52,15 @@ for (const e of entradas) {
   if (typeof fm.descripcion === 'string' && (fm.descripcion.length < 20 || fm.descripcion.length > 220))
     err(archivo, `"descripcion" debe tener 20–220 caracteres (tiene ${fm.descripcion.length})`);
   if (fm.estado && !['borrador', 'revision', 'publicado'].includes(fm.estado)) err(archivo, `estado "${fm.estado}" no válido`);
+  for (const c of [].concat(fm.consultas ?? [])) {
+    const nc = normalizar(String(c));
+    const palabras = new Set(nc.trim().split(' '));
+    // La consulta del eval dentro de la frase, la frase dentro de la consulta del eval (si tiene 2 palabras o más),
+    // o todas las palabras de la consulta del eval en la frase, en cualquier orden
+    const fuga = consultasEval.find((q) => nc.includes(q.n) || (palabras.size >= 2 && q.n.includes(nc))
+      || q.n.trim().split(' ').every((w) => palabras.has(w)));
+    if (fuga) err(archivo, `"consultas" contiene una consulta del eval de la búsqueda («${fuga.original}»): escríbela con otras palabras`);
+  }
   if (fm.estado === 'borrador') continue; // los borradores pueden tener enlaces pendientes
 
   // URL única

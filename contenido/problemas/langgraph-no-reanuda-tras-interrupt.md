@@ -5,6 +5,7 @@ creado: 2026-10-29
 sintoma: LangGraph no reanuda tras un interrupt
 tema: agentes
 nivel: intermedio
+consultas: ["Command resume no continúa el grafo", "el grafo vuelve a empezar tras la aprobación humana", "thread_id y checkpointer no recuperan el estado", "langgraph se queda colgado esperando al humano"]
 tags: [langgraph, interrupt, humano-en-el-bucle, checkpointer]
 relacionados: ["[[cursos/langchain-y-langgraph/07-humano-en-el-bucle-con-interrupt]]", "[[recetas/aprobacion-humana-con-langgraph]]", "[[glosario/checkpointer]]", "[[docs/frameworks/05-langgraph]]"]
 ---

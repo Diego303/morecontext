@@ -15,12 +15,13 @@ const px = (v: number) => Math.round(v);
 const etiquetas = new Set([...nodos].sort((a, b) => b.grado - a.grado).slice(0, 18).map((n) => n.url));
 const top = [...nodos].sort((a, b) => b.grado - a.grado || a.titulo.localeCompare(b.titulo, 'es')).slice(0, 20);
 const nombre = (s: string) => NOMBRE_SECCION[s] ?? 'Páginas';
-const titulo = 'Mapa';
+const titulo = 'Mapa de enlaces';
 const descripcion = `Todas las notas de MoreContext y sus enlaces: ${nodos.length} notas y ${aristas.length} conexiones, como la vista de grafo de una bóveda de Obsidian.`;
 const r = (g: number) => Math.min(9, 2.5 + Math.sqrt(g) * 0.9).toFixed(1);
 ---
 <PaginaLayout titulo={titulo} descripcion={descripcion} lead={descripcion} seccion="mapa" ancho="completo" indexar={false}
   migas={[{ href: '/', texto: 'Inicio' }, { texto: titulo }]} jsonld={ldColeccion(titulo, descripcion, '/mapa/')}>
+  <p slot="cabecera" class="mono faint">¿Buscas páginas que hablan de lo mismo aunque no se enlacen? Mira el <a href="/mapa-del-contenido/">mapa del contenido</a>.</p>
   <div slot="despues" class="wrap listado">
     <div class="filtros" data-mapa-filtros>
       <div class="filtro-grupo" role="group" aria-label="Resaltar una sección">
@@ -33,7 +34,7 @@ const r = (g: number) => Math.min(9, 2.5 + Math.sqrt(g) * 0.9).toFixed(1);
     </div>
     <figure class="mapa">
       <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="mapa-t" aria-describedby="mapa-d" data-mapa>
-        <title id="mapa-t">Mapa de notas de MoreContext</title>
+        <title id="mapa-t">Mapa de enlaces de MoreContext</title>
         <desc id="mapa-d">{nodos.length} notas unidas por {aristas.length} enlaces. Debajo tienes la misma información en texto.</desc>
         <g class="aristas">
           {aristas.map(([a, b]) => <line x1={px(xy(a).x)} y1={px(xy(a).y)} x2={px(xy(b).x)} y2={px(xy(b).y)} data-a={indice.get(a)} data-b={indice.get(b)} />)}

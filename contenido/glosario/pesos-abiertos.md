@@ -5,6 +5,7 @@ creado: 2026-10-29
 categoria: fundamentos
 ingles: Open weights
 aliases: [open weights, open-weight, modelo de pesos abiertos, modelo abierto, modelos abiertos]
+consultas: ["modelos que puedo descargar", "llama y mistral se pueden usar gratis", "diferencia entre open source y pesos abiertos"]
 tags: [fundamentos, modelos-abiertos, licencias]
 relacionados: ["[[cursos/agentes-con-modelos-abiertos/01-pesos-abiertos-y-licencias]]", "[[glosario/open-source-ai]]", "[[modelos/11-modelos-abiertos]]", "[[glosario/inferencia-local]]"]
 ---

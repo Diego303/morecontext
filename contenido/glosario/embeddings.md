@@ -5,6 +5,7 @@ creado: 2026-08-03
 actualizado: 2026-10-29
 categoria: contexto
 aliases: [embedding, incrustaciones, vectores semánticos]
+consultas: ["convertir texto en vectores", "vectores para búsqueda semántica", "qué modelo usar para vectorizar textos"]
 tags: [rag, contexto]
 relacionados: ["[[roadmap/30-contexto-y-rag/01-embeddings]]", "[[glosario/vector-store]]"]
 ---

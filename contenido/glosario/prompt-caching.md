@@ -5,6 +5,7 @@ creado: 2026-07-21
 actualizado: 2026-10-29
 categoria: produccion
 aliases: [caché de prompts, cache_control, caché de contexto]
+consultas: ["abaratar llamadas repitiendo el mismo prompt", "cachear el system prompt", "descuento por tokens en caché"]
 tags: [produccion, costes]
 relacionados: ["[[docs/contexto/02-prompt-caching]]", "[[recetas/recortar-costes-con-prompt-caching]]"]
 ---
