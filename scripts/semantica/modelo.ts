@@ -5,6 +5,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
 import { env } from '@huggingface/transformers';
 import { SEMANTICA } from './config';
@@ -35,9 +37,7 @@ async function descargarUnaVez(archivo: string, destino: string) {
   if (!r.ok || !r.body) throw new Error(`No se pudo descargar ${archivo}: HTTP ${r.status}`);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   const parcial = `${destino}.parcial`;
-  const salida = fs.createWriteStream(parcial);
-  for await (const trozo of r.body as unknown as AsyncIterable<Uint8Array>) salida.write(trozo);
-  await new Promise<void>((ok, mal) => salida.end((e?: Error | null) => (e ? mal(e) : ok())));
+  await pipeline(Readable.fromWeb(r.body as never), fs.createWriteStream(parcial));
   fs.renameSync(parcial, destino);
 }
 

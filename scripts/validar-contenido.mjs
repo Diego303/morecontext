@@ -53,7 +53,12 @@ for (const e of entradas) {
     err(archivo, `"descripcion" debe tener 20–220 caracteres (tiene ${fm.descripcion.length})`);
   if (fm.estado && !['borrador', 'revision', 'publicado'].includes(fm.estado)) err(archivo, `estado "${fm.estado}" no válido`);
   for (const c of [].concat(fm.consultas ?? [])) {
-    const fuga = consultasEval.find((q) => normalizar(String(c)).includes(q.n));
+    const nc = normalizar(String(c));
+    const palabras = new Set(nc.trim().split(' '));
+    // La consulta del eval dentro de la frase, la frase dentro de la consulta del eval (si tiene 2 palabras o más),
+    // o todas las palabras de la consulta del eval en la frase, en cualquier orden
+    const fuga = consultasEval.find((q) => nc.includes(q.n) || (palabras.size >= 2 && q.n.includes(nc))
+      || q.n.trim().split(' ').every((w) => palabras.has(w)));
     if (fuga) err(archivo, `"consultas" contiene una consulta del eval de la búsqueda («${fuga.original}»): escríbela con otras palabras`);
   }
   if (fm.estado === 'borrador') continue; // los borradores pueden tener enlaces pendientes

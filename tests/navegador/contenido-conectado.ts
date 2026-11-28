@@ -18,10 +18,11 @@ for (let i = 0; ; i++) {
   await new Promise((r) => setTimeout(r, 1000));
 }
 
-const relacionadas = JSON.parse(fs.readFileSync('src/data/relacionadas.json', 'utf8')) as Record<string, { u: string }[]>;
+const relacionadas = (fs.existsSync('src/data/relacionadas.json') ? JSON.parse(fs.readFileSync('src/data/relacionadas.json', 'utf8')) : {}) as Record<string, { u: string }[]>;
 const mapa = JSON.parse(fs.readFileSync('src/data/mapa.json', 'utf8')) as { puntos: { u: string; c: string }[] };
-const conBloque = Object.keys(relacionadas).find((u) => u.startsWith('/recetas/'))!;
-const sinBloque = mapa.puntos.map((p) => p.u).find((u) => u.startsWith('/recetas/') && !relacionadas[u])!;
+const conBloque = Object.keys(relacionadas).find((u) => u.startsWith('/recetas/'));
+const sinBloque = mapa.puntos.map((p) => p.u).find((u) => u.startsWith('/recetas/') && !relacionadas[u]);
+comprobar(!!conBloque && !!sinBloque, `parecidas: hay una receta con bloque (${conBloque ?? 'ninguna'}) y otra sin él (${sinBloque ?? 'ninguna'})`);
 
 const sinScroll = (p: Page) => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 async function abrir(p: Page, url: string) { const js: string[] = []; p.on('request', (r) => { if (/\.m?js(\?|$)/.test(r.url())) js.push(r.url()); }); await p.goto(BASE + url, { waitUntil: 'networkidle' }); return js; }
@@ -33,6 +34,7 @@ for (const ancho of ANCHOS) {
   console.log(`\n— ${ancho} px —`);
 
   // Páginas parecidas
+  if (conBloque && sinBloque) {
   const jsCon = await abrir(p, conBloque);
   const enlaces = await p.locator('section[aria-labelledby="h-parecidas"] a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
   comprobar(enlaces.length >= 2 && enlaces.length <= 5, `parecidas: ${conBloque} muestra ${enlaces.length} enlaces (2–5)`);
@@ -44,6 +46,8 @@ for (const ancho of ANCHOS) {
   comprobar(await p2.locator('section[aria-labelledby="h-parecidas"]').count() === 0, `parecidas: ${sinBloque}, sin datos, no muestra el bloque`);
   comprobar(jsCon.length === jsSin.length, `parecidas: el bloque no añade JavaScript (peticiones .js: ${jsCon.length} con bloque, ${jsSin.length} sin él)`);
   await p2.close();
+  }
+  await abrir(p, '/');
 
   // Búsqueda
   const dlg = p.locator('#buscador');
@@ -60,9 +64,11 @@ for (const ancho of ANCHOS) {
   await p.keyboard.press('ArrowDown');
   const sel = p.locator('#buscador [data-resultados] a.is-sel');
   const destino = urls.length > 1 ? await sel.evaluate((a) => new URL((a as HTMLAnchorElement).href).pathname) : null;
-  comprobar(urls.length < 2 || destino === urls[1], 'búsqueda: la flecha abajo marca el segundo resultado');
-  await Promise.all([p.waitForURL((u) => u.pathname === destino), p.keyboard.press('Enter')]);
-  comprobar(new URL(p.url()).pathname === destino, `búsqueda: Enter abre el resultado marcado (${destino})`);
+  comprobar(destino !== null && destino === urls[1], `búsqueda: la flecha abajo marca el segundo resultado (hay ${urls.length})`);
+  if (destino) {
+    await Promise.all([p.waitForURL((u) => u.pathname === destino, { timeout: 15000 }).catch(() => {}), p.keyboard.press('Enter')]);
+    comprobar(new URL(p.url()).pathname === destino, `búsqueda: Enter abre el resultado marcado (${destino})`);
+  }
 
   // Mapa del contenido
   await abrir(p, '/mapa-del-contenido/');

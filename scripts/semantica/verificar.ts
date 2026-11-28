@@ -29,7 +29,8 @@ const tieneId = (h: string, id: string) => h.includes(`id="${id}"`);
 // ---------- «Páginas parecidas» y mapa (14.2, 14.5) ----------
 const leerDatos = <T>(ruta: string): T | null => (fs.existsSync(ruta) ? JSON.parse(fs.readFileSync(ruta, 'utf8')) as T : null);
 const relacionadas = leerDatos<Record<string, { u: string }[]>>('src/data/relacionadas.json');
-if (!relacionadas) falla('falta src/data/relacionadas.json');
+if (SEMANTICA.umbralRelacionadas === null) ok.push('relacionadas: umbralRelacionadas es null en config.ts; no hay bloque que comprobar');
+else if (!relacionadas) falla('falta src/data/relacionadas.json');
 else {
   let n = 0;
   for (const [origen, lista] of Object.entries(relacionadas)) {
@@ -96,13 +97,16 @@ else {
   if (fallos.length === antes) ok.push(`corpus: ${fragmentos.length} fragmentos, sus páginas y sus ${anclas} anclas existen`);
 
   // 20 vectores al azar (semilla fija) frente a la caché: coseno > 0,999
-  const claves = JSON.parse(fs.readFileSync(path.join(SEMANTICA.dirCache, 'claves-corpus.json'), 'utf8')) as Record<string, string>;
+  const [archivoClaves, archivoCache] = [path.join(SEMANTICA.dirCache, 'claves-corpus.json'), path.join(SEMANTICA.dirCache, 'vectores.jsonl')];
+  const faltan = [archivoClaves, archivoCache].filter((a) => !fs.existsSync(a));
+  if (faltan.length) falla(`corpus: falta ${faltan.join(' y ')}; ejecuta pnpm semantica`);
+  const claves = faltan.length ? {} : JSON.parse(fs.readFileSync(archivoClaves, 'utf8')) as Record<string, string>;
   const cache = new Map<string, string>();
-  for (const l of fs.readFileSync(path.join(SEMANTICA.dirCache, 'vectores.jsonl'), 'utf8').split('\n')) if (l) { const { k, v } = JSON.parse(l); cache.set(k, v); }
+  if (!faltan.length) for (const l of fs.readFileSync(archivoCache, 'utf8').split('\n')) if (l) { const { k, v } = JSON.parse(l); cache.set(k, v); }
   let semilla = 14;
   const azar = () => ((semilla = (Math.imul(semilla, 1103515245) + 12345) >>> 0) / 4294967296);
   let minimo = 1;
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < (faltan.length ? 0 : 20); i++) {
     const f = fragmentos[Math.floor(azar() * fragmentos.length)];
     const enCache = cache.get(claves[f.id]);
     const enCorpus = vectores.get(f.id);
@@ -111,7 +115,7 @@ else {
     minimo = Math.min(minimo, c);
     if (c <= 0.999) falla(`corpus: el vector de ${f.id} se aleja de la caché (coseno ${c.toFixed(4)})`);
   }
-  ok.push(`corpus: 20 vectores al azar, coseno mínimo con la caché ${minimo.toFixed(5)}`);
+  if (!faltan.length) ok.push(`corpus: 20 vectores al azar, coseno mínimo con la caché ${minimo.toFixed(5)}`);
 
   // Peso de la carpeta
   const bytes = fs.readdirSync(CORPUS).reduce((s, a) => s + fs.statSync(path.join(CORPUS, a)).size, 0);

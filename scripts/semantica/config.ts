@@ -1,6 +1,7 @@
 // Contenido conectado (fase 14): ÚNICA fuente de verdad del modelo de embeddings y de lo que se genera con él.
 // Si cambian el modelo, la revisión, el dtype o los prefijos, los vectores dejan de ser comparables:
-// sube `version` y la caché se rehace sola (sus claves dependen de todo esto).
+// la caché de vectores se rehace sola, porque sus claves dependen de modelo, revisión, dtype y texto con su prefijo;
+// `version` es el formato de las salidas: súbelo si lo cambias (no invalida la caché; para eso, borra .cache/semantica/).
 export const SEMANTICA = {
   modelo: 'Xenova/multilingual-e5-small',
   revision: '761b726dd34fb83930e26aab4e9ac3899aa1fa78',   // commit fijado (main desde el 22-07-2025); nunca `main`

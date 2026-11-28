@@ -73,9 +73,25 @@ function wikilinks(n: Nodo, out: Set<string>) {
 }
 
 /** Parte un texto en trozos de como mucho `max` caracteres, por párrafos (y por frases si un párrafo no cabe). */
+/** Corta por espacios (o a lo bruto, si no hay) un texto sin puntuación más largo que max. */
+function cortar(f: string, max: number): string[] {
+  const out: string[] = [];
+  let resto = f.trim();
+  while (resto.length > max) {
+    let i = resto.lastIndexOf(' ', max);
+    if (i <= 0) i = max;
+    out.push(resto.slice(0, i).trim());
+    resto = resto.slice(i).trim();
+  }
+  return resto ? [...out, resto] : out;
+}
+const sinEspacios = (s: string) => s.replace(/\s+/g, '');
+
 function partir(t: string, max: number): string[] {
   const parrafos = t.split(/\n{2,}/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
-    .flatMap((p) => (p.length <= max ? [p] : p.match(new RegExp(`[^.!?]{1,${max}}(?:[.!?]+|$)`, 'g')) ?? [p.slice(0, max)]));
+    .flatMap((p) => (p.length <= max ? [p]
+      : (p.match(/[^.!?]*[.!?]+|[^.!?]+$/g) ?? [p]).map((x) => x.trim()).filter(Boolean).flatMap((x) => (x.length <= max ? [x] : cortar(x, max)))));
+  if (sinEspacios(parrafos.join('')) !== sinEspacios(t)) throw new Error('trocear: partir() ha perdido texto');
   const trozos: string[] = [];
   let actual = '';
   for (const p of parrafos) {
