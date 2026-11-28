@@ -1,0 +1,78 @@
+---
+// Mapa del contenido (fase 14.5): cada página colocada por parecido (embeddings → UMAP → grupos con k-means), con los
+// datos de src/data/mapa.json que genera pnpm semantica. Sin data-pagefind-body: no sale en las búsquedas (si no, todas
+// la encontrarían, porque contiene todos los títulos). Los puntos no son paradas de teclado (tabindex="-1"): la lista
+// por grupos de debajo es la alternativa accesible y la versión cómoda en móvil.
+import fs from 'node:fs';
+import path from 'node:path';
+import PaginaLayout from '../layouts/PaginaLayout.astro';
+import { NOMBRE_SECCION } from '../config/sitio';
+import { ldColeccion } from '../lib/jsonld';
+
+type Punto = { u: string; t: string; c: string; x: number; y: number; g: number };
+type Grupo = { g: number; etiqueta: string; x: number; y: number; n: number };
+let mapa: { puntos: Punto[]; grupos: Grupo[] } | null = null;
+try { mapa = JSON.parse(fs.readFileSync(path.resolve('src/data/mapa.json'), 'utf8')); } catch { /* sin generar */ }
+
+const titulo = 'Mapa del contenido';
+const descripcion = 'Cada punto es una página. Las que hablan de cosas parecidas quedan cerca.';
+const nombre = (c: string) => NOMBRE_SECCION[c] ?? 'Páginas';
+const colecciones = mapa ? [...new Set(mapa.puntos.map((p) => p.c))].sort((a, b) => nombre(a).localeCompare(nombre(b), 'es')) : [];
+---
+<PaginaLayout titulo={titulo} descripcion={descripcion} lead={descripcion} seccion="mapa" ancho="completo" indexar={false}
+  migas={[{ href: '/', texto: 'Inicio' }, { texto: titulo }]} jsonld={ldColeccion(titulo, descripcion, '/mapa-del-contenido/')}>
+  <div slot="despues" class="wrap listado">
+    {!mapa ? (
+      <p class="faint">Genera el mapa con <code>pnpm semantica</code>.</p>
+    ) : (
+      <>
+        <div class="filtros" data-mc-filtros>
+          <div class="filtro-grupo" role="group" aria-label="Resaltar una colección">
+            <span class="label">Colección</span>
+            <div class="chips">
+              <button class="chip" type="button" aria-pressed="true" data-c="*">Todas</button>
+              {colecciones.map((c) => <button class="chip" type="button" aria-pressed="false" data-c={c}>{nombre(c)}<span class="n">{mapa!.puntos.filter((p) => p.c === c).length}</span></button>)}
+            </div>
+          </div>
+          <label class="mc-buscar">
+            <span class="label">Resaltar por título</span>
+            <input class="input" type="search" data-mc-titulo placeholder="rag, evals, harness…" autocomplete="off" spellcheck="false" />
+          </label>
+        </div>
+        <figure class="mapa mapa-contenido">
+          <svg viewBox="0 0 1000 700" role="group" aria-labelledby="mc-t" aria-describedby="mc-d" data-mc>
+            <title id="mc-t">Mapa del contenido de MoreContext</title>
+            <desc id="mc-d">{mapa.puntos.length} páginas en {mapa.grupos.length} grupos, colocadas por parecido. Debajo tienes las mismas páginas en una lista por grupos.</desc>
+            <g class="puntos">
+              {mapa.puntos.map((p) => (
+                <a href={p.u} tabindex="-1" data-c={p.c} data-t={p.t}><circle cx={p.x} cy={p.y} r="4"><title>{p.t} · {nombre(p.c)}</title></circle></a>
+              ))}
+            </g>
+            <g class="grupos" aria-hidden="true">
+              {mapa.grupos.map((g) => <text x={g.x} y={g.y} text-anchor="middle">{g.etiqueta}</text>)}
+            </g>
+          </svg>
+          <p class="mc-etiqueta mono" data-mc-etiqueta hidden></p>
+          <figcaption class="mono faint">Pasa el ratón o toca un punto para ver qué página es; haz clic para abrirla. La posición sale de los embeddings de cada página: no tiene ejes ni unidades.</figcaption>
+        </figure>
+
+        <section class="mc-lista" aria-labelledby="h-grupos">
+          <div class="listado-cab"><h2 id="h-grupos">Las páginas por grupo</h2><span class="mono">{mapa.grupos.length} grupos · {mapa.puntos.length} páginas</span></div>
+          {mapa.grupos.map((g) => (
+            <details>
+              <summary><b>{g.etiqueta}</b> <span class="faint">· {g.n} páginas</span></summary>
+              <ul class="lista-flecha">
+                {mapa!.puntos.filter((p) => p.g === g.g).sort((a, b) => a.t.localeCompare(b.t, 'es')).map((p) => (
+                  <li><a href={p.u}>{p.t}<span class="s">{nombre(p.c)}</span></a></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </section>
+      </>
+    )}
+  </div>
+</PaginaLayout>
+<script>
+  import '../scripts/mapa-contenido.ts';
+</script>

@@ -926,3 +926,17 @@ dl.datos > .ancho { flex-basis: 100%; }
 .sobre-titulo .tag { margin-left: 8px; vertical-align: 1px; }
 .fila-leccion .tag { margin-left: 6px; }
 .revisado-enlaces { margin: 10px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+
+/* Mapa del contenido (fase 14.5): puntos neutros; los de la colección o el título buscados, en amarillo */
+.mapa-contenido .puntos circle { fill: var(--text-faint); stroke: var(--code-bg); stroke-width: 1; transition: fill .12s ease, opacity .12s ease; }
+.mapa-contenido .puntos a:hover circle, .mapa-contenido .puntos a:focus circle { fill: var(--accent-pink); }
+.mapa-contenido svg.filtrado .puntos a:not(.sel) { opacity: .2; }
+.mapa-contenido svg.filtrado .puntos a.sel circle { fill: var(--accent-yellow); }
+.mapa-contenido .grupos text { fill: var(--text-muted); font-family: var(--font-mono); font-size: 13px; paint-order: stroke; stroke: var(--code-bg); stroke-width: 4px; pointer-events: none; }
+.mc-etiqueta { min-height: 1.6em; margin: 8px 0 0; font-size: 13px; color: var(--text); }
+.mc-buscar { display: grid; gap: 6px; max-width: 360px; }
+.mc-lista { margin-top: var(--s8); }
+.mc-lista details { border-bottom: 1px dashed var(--border); padding: 10px 0; }
+.mc-lista summary { cursor: pointer; }
+.mc-lista .lista-flecha { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .mapa-contenido .puntos circle { transition: none; } }

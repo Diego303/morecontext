@@ -30,6 +30,7 @@ export type Pagina = {
   coleccion: string;
   enlaza: string[];        // urls a las que apunta la nota: wikilinks del cuerpo y «relacionados» (src/lib/enlaces.mjs)
   sinParecidas: boolean;   // frontmatter sin_relacionadas: true
+  tags: string[];
   fragmentos: Fragmento[];
 };
 
@@ -133,6 +134,7 @@ export async function trocear(): Promise<Pagina[]> {
       url: e.url, titulo: e.titulo, descripcion: String(fm.descripcion ?? ''), coleccion,
       enlaza: enlacesSalientes(cuerpo, relacionados).map((r: { url: string }) => r.url).filter((u: string) => u !== e.url),
       sinParecidas: fm.sin_relacionadas === true,
+      tags: ([] as unknown[]).concat(fm.tags ?? []).map(String),
       fragmentos,
     });
   }

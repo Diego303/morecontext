@@ -5,6 +5,7 @@
 // Si `umbralRelacionadas` es null (config.ts), no genera relacionadas.
 // Uso: pnpm semantica
 import fs from 'node:fs';
+import { UMAP } from 'umap-js';
 import path from 'node:path';
 import { SEMANTICA } from './config';
 import { prepararModelo } from './modelo';
@@ -137,6 +138,74 @@ fs.mkdirSync('informes', { recursive: true });
 fs.writeFileSync('informes/similitudes.md', md.join('\n'));
 console.log(`· distribución de ${pares.length} pares candidatos: ${PERCENTILES.map((q) => `p${q} ${percentil(q).toFixed(3)}`).join(' · ')}`);
 console.log('· informe: informes/similitudes.md');
+
+// ---------- Mapa del contenido: src/data/mapa.json ----------
+// Vectores de página → 2D con UMAP (semilla fija) → grupos con k-means (k entre 10 y 14, regla del codo).
+// La misma entrada da siempre el mismo mapa.
+function mulberry32(semilla: number) {
+  let a = semilla;
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+const enMapa = conVector;
+const crudo = new UMAP({ nComponents: 2, nNeighbors: 15, minDist: 0.1, random: mulberry32(14) }).fit(enMapa.map((p) => Array.from(vectorDe.get(p.url)!)));
+const [xs, ys] = [crudo.map((c) => c[0]), crudo.map((c) => c[1])];
+const escala = (v: number, min: number, max: number, hasta: number, margen: number) => margen + ((v - min) / (max - min || 1)) * (hasta - 2 * margen);
+const coords = crudo.map(([x, y]) => [
+  Math.round(escala(x, Math.min(...xs), Math.max(...xs), 1000, 30) * 10) / 10,
+  Math.round(escala(y, Math.min(...ys), Math.max(...ys), 700, 30) * 10) / 10,
+]);
+type Km = { asignacion: number[]; centros: number[][]; inercia: number };
+function kmeans(k: number): Km {
+  const azar = mulberry32(14 + k);
+  const d2 = (a: number[], b: number[]) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  const centros = [coords[Math.floor(azar() * coords.length)]];
+  while (centros.length < k) {   // k-means++ con la semilla fija
+    const pesos = coords.map((c) => Math.min(...centros.map((m) => d2(c, m))));
+    let umbral = azar() * pesos.reduce((s, w) => s + w, 0), i = 0;
+    while ((umbral -= pesos[i]) > 0 && i < pesos.length - 1) i++;
+    centros.push(coords[i]);
+  }
+  let asignacion = coords.map(() => 0);
+  for (let it = 0; it < 100; it++) {
+    const nueva = coords.map((c) => { let mejor = 0; for (let j = 1; j < k; j++) if (d2(c, centros[j]) < d2(c, centros[mejor])) mejor = j; return mejor; });
+    for (let j = 0; j < k; j++) {
+      const del = coords.filter((_, i) => nueva[i] === j);
+      if (del.length) centros[j] = [del.reduce((s, c) => s + c[0], 0) / del.length, del.reduce((s, c) => s + c[1], 0) / del.length];
+    }
+    const igual = nueva.every((g, i) => g === asignacion[i]);
+    asignacion = nueva;
+    if (igual) break;
+  }
+  return { asignacion, centros, inercia: coords.reduce((s, c, i) => s + d2(c, centros[asignacion[i]]), 0) };
+}
+// Regla del codo: la k (de 10 a 14) más alejada de la recta entre la inercia de k=4 y la de k=20
+const pruebas = new Map<number, Km>();
+for (let k = 4; k <= 20; k++) pruebas.set(k, kmeans(k));
+const [i4, i20] = [pruebas.get(4)!.inercia, pruebas.get(20)!.inercia];
+const distanciaALaRecta = (k: number) => ((i4 + ((i20 - i4) * (k - 4)) / 16) - pruebas.get(k)!.inercia) / i4;
+const kElegida = [10, 11, 12, 13, 14].reduce((mejor, k) => (distanciaALaRecta(k) > distanciaALaRecta(mejor) ? k : mejor), 10);
+const { asignacion, centros } = pruebas.get(kElegida)!;
+// Etiqueta: la etiqueta (tags) más frecuente del grupo que no use ya un grupo mayor; si no hay, la colección dominante
+const grupos = centros.map((c, g) => ({ g, x: Math.round(c[0] * 10) / 10, y: Math.round(c[1] * 10) / 10, paginas: enMapa.filter((_, i) => asignacion[i] === g) }))
+  .sort((a, b) => b.paginas.length - a.paginas.length || a.g - b.g);
+const usadas = new Set<string>();
+const frecuencias = (valores: string[]) => [...valores.reduce((m, v) => m.set(v, (m.get(v) ?? 0) + 1), new Map<string, number>())]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const etiquetaDe = new Map<number, string>();
+for (const gr of grupos) {
+  const libre = frecuencias(gr.paginas.flatMap((p) => p.tags)).find(([t]) => !usadas.has(t))?.[0]
+    ?? frecuencias(gr.paginas.map((p) => p.coleccion))[0][0];
+  usadas.add(libre);
+  etiquetaDe.set(gr.g, libre);
+}
+const MAPA = 'src/data/mapa.json';
+fs.mkdirSync(path.dirname(MAPA), { recursive: true });
+fs.writeFileSync(MAPA, JSON.stringify({
+  version: SEMANTICA.version,
+  puntos: enMapa.map((p, i) => ({ u: p.url, t: p.titulo, c: p.coleccion === 'paginas' ? '' : p.coleccion, x: coords[i][0], y: coords[i][1], g: asignacion[i] })),
+  grupos: grupos.map((gr) => ({ g: gr.g, etiqueta: etiquetaDe.get(gr.g)!, x: gr.x, y: gr.y, n: gr.paginas.length })),
+}));
+console.log(`· mapa: ${enMapa.length} páginas en ${kElegida} grupos (codo entre 10 y 14; inercia k=4…20: ${[...pruebas].map(([k, m]) => `${k}:${Math.round(m.inercia / 1000)}k`).join(' ')}) → ${MAPA}`);
 
 // ---------- «Páginas parecidas»: src/data/relacionadas.json ----------
 // Solo para las páginas que muestran el bloque: lecciones (roadmap y cursos), docs, recetas, patrones, problemas,
