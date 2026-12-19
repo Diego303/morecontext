@@ -1,0 +1,29 @@
+---
+import { GALERIA, GRUPOS_GALERIA } from '../../lib/harness/datos/portada';
+import { ESQ, SV } from '../../lib/harness/glifos';
+import FiltroChips from '../listados/FiltroChips.astro';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const grupos = [{ clave: 'grupo', etiqueta: 'Tipo', opciones: GRUPOS_GALERIA.map(([valor, texto]) => ({ valor, texto, n: GALERIA.filter((h) => h.g === valor).length })) }];
+---
+<Seccion mas="galeria" n="06" titulo="Galería de harnesses" lead={`${GALERIA.length} harnesses reales, cada uno con su arquitectura dibujada, y lo que enseñan.`}>
+  <FiltroChips grupos={grupos} objetivo="hz-gal" total={GALERIA.length} nombre="harnesses" />
+  <ul class="hz-gal" id="hz-gal">
+    {GALERIA.map((h) => (
+      <li data-filtrable data-grupo={h.g}>
+        <article class:list={['card', { tuyo: h.g === 'tuyo' }]}>
+          <div class="esq" data-pagefind-ignore set:html={SV(220, 104, ESQ[h.esq](), '', 'esq-svg')} />
+          <div class="cu">
+            <span class="tipo">{h.t}</span>
+            <h3>{h.n}</h3>
+            <p>{h.p}</p>
+            <p class="ens"><b>enseña</b> {h.en}</p>
+            {h.fuente && <Fuentes lista={[h.fuente]} />}
+            {h.interno && <p class="hz-fuente"><a href={`/${h.interno}/`}>Ver el sistema en MoreContext</a></p>}
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+</Seccion>

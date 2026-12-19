@@ -1,0 +1,12 @@
+---
+import { dominio, LECTURAS } from '../../lib/harness/datos/portada';
+import Seccion from './Seccion.astro';
+---
+<Seccion mas="fuentes" n="13" titulo="Para leer primero" lead={`${LECTURAS.length} lecturas para empezar.`}>
+  <ul class="hz-fu">
+    {LECTURAS.map((f) => (
+      <li><a class="card" href={f.url} rel="noopener noreferrer"><span class="s">{dominio(f.url)}</span><span class="t">{f.titulo}</span></a></li>
+    ))}
+  </ul>
+  <p class="hz-aviso"><b>sin humo:</b> todas las cifras de esta página salen de una fuente enlazada y comprobada. Donde las fuentes se contradicen o la cifra es de los propios autores, el texto lo dice.</p>
+</Seccion>

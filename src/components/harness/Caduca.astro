@@ -1,0 +1,21 @@
+---
+import { FUENTES_LINEA, LINEA } from '../../lib/harness/datos/portada';
+import { ico } from '../../lib/harness/glifos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion mas="el-harness-caduca" n="11" titulo="El harness caduca" lead="Lo que ayer era buena práctica hoy puede ser un antipatrón. Esta línea de tiempo recoge piezas que Anthropic y otros equipos añadieron y luego retiraron.">
+  <ol class="hz-linea">
+    {LINEA.map((h) => (
+      <li class:list={['hz-hito', { y: h.y }]}>
+        <span class:list={['ico-h', h.modo]} set:html={ico(h.icono)} />
+        <div>
+          <span class="f">{h.f}</span>
+          <h3>{h.n}</h3>
+          <p>{h.quita && <><s class="quita">{h.quita}</s> </>}{h.p}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <Fuentes lista={FUENTES_LINEA} prefijo="fuentes:" />
+</Seccion>

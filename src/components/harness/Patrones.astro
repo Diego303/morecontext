@@ -1,0 +1,37 @@
+---
+import GithubSlugger from 'github-slugger';
+import { AMBITOS, ANTIPATRONES, PATRONES, type Patron } from '../../lib/harness/datos/portada';
+import { DIA, SV } from '../../lib/harness/glifos';
+import FiltroChips from '../listados/FiltroChips.astro';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const slug = (a: string) => new GithubSlugger().slug(a);
+const todos = [...PATRONES, ...ANTIPATRONES];
+const grupos = [{ clave: 'ambito', etiqueta: 'Ámbito', opciones: AMBITOS.map((a) => ({ valor: slug(a), texto: a, n: todos.filter((p) => p.a === a).length })) }];
+const COLUMNAS: [string, string, Patron[]][] = [['bien', 'Patrones', PATRONES], ['mal', 'Antipatrones', ANTIPATRONES]];
+---
+<Seccion mas="patrones" n="08" titulo="Patrones y antipatrones" lead={`Una muestra de ${PATRONES.length} patrones y ${ANTIPATRONES.length} antipatrones, cada uno con su mecanismo dibujado. Algunos antipatrones fueron recomendaciones de Anthropic no hace tanto.`}>
+  <FiltroChips grupos={grupos} objetivo="hz-pa" total={todos.length} nombre="patrones y antipatrones" />
+  <div class="hz-pa" id="hz-pa">
+    {COLUMNAS.map(([cls, titulo, lista]) => (
+      <div class:list={['pa-col', cls]} data-contenedor>
+        <h3><i aria-hidden="true"></i>{titulo}</h3>
+        <ul>
+          {lista.map((p) => (
+            <li data-filtrable data-ambito={slug(p.a)} class="pa-it">
+              <div class="dia" data-pagefind-ignore set:html={SV(150, 60, DIA[p.dia](), '', 'libre')} />
+              <div>
+                <span class="amb">{p.a}</span>
+                <h4>{p.n}</h4>
+                <p>{p.p}</p>
+                {p.arreglo && <p class="fix">{p.arreglo}</p>}
+                <Fuentes lista={[p.fuente]} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Seccion>

@@ -148,7 +148,7 @@
   esperadas: [/glosario/subagente/]
   tipo: concepto
 - consulta: qué es un harness
-  esperadas: [/glosario/harness/, /roadmap/90-harness/que-es-un-harness/]
+  esperadas: [/glosario/harness/, /roadmap/90-harness/que-es-un-harness/, /harness/que-es/]
   tipo: concepto
 - consulta: qué es una skill
   esperadas: [/glosario/skill/, /roadmap/50-skills/que-es-una-skill/]

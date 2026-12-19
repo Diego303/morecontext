@@ -1,0 +1,31 @@
+---
+import { ESCALERA } from '../../lib/harness/datos/portada';
+import { escaleraSVG, FAM_ESCALERA } from '../../lib/harness/objetos';
+import { FAM } from '../../lib/harness/paleta';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const svg = escaleraSVG();
+const INICIAL = 2;
+const conSel = svg.contenido.replace(`class="esc-col" data-i="${INICIAL}"`, `class="esc-col sel" data-i="${INICIAL}"`);
+---
+<Seccion n="04" titulo="Escalera de madurez" lead="Cada nivel añade un bloque sobre los anteriores. Solo se sube cuando el nivel actual se queda corto en algo medido: cada bloque cuesta tokens, latencia y mantenimiento.">
+  <div class="hz-escalera" data-escalera>
+    <svg class="esc-svg" viewBox={svg.viewBox} aria-hidden="true" focusable="false" data-pagefind-ignore set:html={conSel} />
+    <div class="esc-labs" role="group" aria-label="Niveles de madurez">
+      {ESCALERA.map((e, i) => (
+        <button type="button" class="esc-lab" data-i={i} aria-controls={`nivel-${i}`} aria-pressed={(i === INICIAL) ? 'true' : 'false'}>
+          <span class="lv"><i style={`background:${FAM[FAM_ESCALERA[i]].css}`} aria-hidden="true"></i>nivel {i}</span><span class="nm">{e.n}</span>
+        </button>
+      ))}
+    </div>
+    {ESCALERA.map((e, i) => (
+      <div class:list={['esc-det', { on: i === INICIAL }]} id={`nivel-${i}`} data-nivel={i}>
+        <h3 class="sr-only">Nivel {i}: {e.n}</h3>
+        <div class="card"><h4><i class="esc-dot" style={`background:${FAM[FAM_ESCALERA[i]].css}`} aria-hidden="true"></i>Añades</h4><ul>{e.add.map((a) => <li>{a}</li>)}</ul></div>
+        <div class="card"><h4>Por qué</h4><p>{e.por}</p><Fuentes lista={[e.fuente]} /></div>
+        <div class="card"><h4>Sube al siguiente si…</h4><p>{e.para}</p></div>
+      </div>
+    ))}
+  </div>
+</Seccion>

@@ -4,7 +4,7 @@ import { publicados, urlDe } from './contenido';
 import { enlacesSalientes } from './enlaces.mjs';
 
 const COLECCIONES: CollectionKey[] = ['secciones', 'niveles', 'lecciones', 'cursos', 'leccionesCurso', 'docsGrupos', 'docs',
-  'modelos', 'sistemas', 'patrones', 'disciplinas', 'recetas', 'glosario', 'radar', 'blog', 'boletin', 'paginas',
+  'modelos', 'sistemas', 'patrones', 'disciplinas', 'harness', 'recetas', 'glosario', 'radar', 'blog', 'boletin', 'paginas',
   'problemas', 'plantillas', 'biblioteca', 'herramientas', 'comunidad'];
 
 type Ref = { url: string; titulo: string; seccion: string };

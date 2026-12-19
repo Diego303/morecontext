@@ -1,0 +1,72 @@
+---
+// Hero de /harness/: la arquitectura de referencia en isométrico, con la traza simulada de una tarea y sus controles.
+// El SVG se dibuja en el build; src/scripts/harness-hero.ts solo lo anima. Sin JS o con movimiento reducido se ve
+// la vista estática: todas las piezas y la traza completa.
+import { construirArquitectura } from '../../lib/harness/arquitectura';
+import { CHIPS, INSIGNIAS, LINEAS_TRAZA, NODOS, TAREA } from '../../lib/harness/plano';
+import { FAM } from '../../lib/harness/paleta';
+import { FUENTES_GUARDRAILS, GUARDRAILS, PIE_DIAGRAMA } from '../../lib/harness/datos/portada';
+import Fuentes from './Fuentes.astro';
+
+const A = construirArquitectura({ S: 36, interactivo: true });
+const insignia = Object.fromEntries(INSIGNIAS.flatMap(([n, , , ks]) => ks.map((k) => [k, n])));
+const PIE_ESTATICO = 'Una tarea recorre el harness en el orden de los números. La traza lista cada paso.';
+const DESCRIPCION = 'Arquitectura de referencia de un harness. Una tarea entra por el hook de entrada, pasa al contexto y al modelo; si el modelo pide una herramienta, la llamada atraviesa PreToolUse, las reglas de permisos y el sandbox, vuelve por PostToolUse al contexto y el bucle se repite. Al terminar, un Stop hook verifica, el estado se guarda y la respuesta vuelve al usuario. Cada pieza abre su ficha en la anatomía.';
+---
+<div class="hz-escena" data-hero data-arq={JSON.stringify(A.datos)}>
+  <div class="hz-e4">
+    <div class="hz-marco" data-marco tabindex="0" role="region" aria-label="Diagrama de la arquitectura (se desplaza en horizontal en pantallas pequeñas)" data-pagefind-ignore>
+      <p id="hz-iso-desc" class="sr-only">{DESCRIPCION}</p>
+      <svg class="hz-iso hz-interactivo" viewBox={A.viewBox} role="group" aria-label="Arquitectura de referencia de un harness" aria-describedby="hz-iso-desc" set:html={A.contenido} />
+    </div>
+    <aside class="hz-traza" aria-label="Traza simulada de la tarea" data-pagefind-ignore>
+      <div class="traza-h"><span>traza · simulada</span><span data-estado>terminado</span></div>
+      <div class="traza-tarea">tarea: <b>«{TAREA}»</b></div>
+      <div class="traza-met"><span>vuelta <b data-v>6</b></span><span>herramientas <b data-h>4</b></span></div>
+      <div class="traza-log" role="log" aria-live="polite" aria-label="Pasos de la traza">
+        <ol data-log>
+          {LINEAS_TRAZA.map((l) => (
+            <li><b>{insignia[l.k] ?? '·'}</b><i style={`background:${FAM[NODOS[l.destino].f].css}`}></i><span><em>{NODOS[l.destino].n}</em> {l.texto}</span></li>
+          ))}
+        </ol>
+      </div>
+    </aside>
+  </div>
+  <div class="hz-ctrl">
+    <span class="hz-num" data-num aria-hidden="true">·</span>
+    <p class="hz-pie" data-pie aria-live="polite">{PIE_ESTATICO}</p>
+    <div class="bt" data-controles hidden>
+      <button type="button" data-b="rei" aria-label="Reiniciar la animación" title="Reiniciar">⟲</button>
+      <button type="button" data-b="pausa" aria-pressed="false">❚❚ Pausar</button>
+      <button type="button" data-b="paso" aria-label="Avanzar un paso" title="Avanzar un paso">▶|</button>
+      <button type="button" data-b="vel" aria-label="Velocidad: 1×" title="Velocidad">1×</button>
+    </div>
+  </div>
+</div>
+
+<div class="hz-comps" role="group" aria-label="Piezas del diagrama: abre su ficha">
+  {CHIPS.map(([id, n]) => (
+    <button type="button" data-comp={id} data-ficha={NODOS[id].ficha}><i style={`background:${FAM[NODOS[id].f].css}`} aria-hidden="true"></i>{n}</button>
+  ))}
+</div>
+
+<div class="hz-lee">
+  <div class="card">
+    <h3>Orden de los guardrails</h3>
+    <ol class="hz-gr">
+      {GUARDRAILS.map((g) => <li class:list={{ ok: g.ok }}><b>{g.g}</b><span><em>{g.n}</em>. {g.t}</span></li>)}
+    </ol>
+    <Fuentes lista={FUENTES_GUARDRAILS} />
+  </div>
+  <div class="card">
+    <h3>Cómo leer el diagrama</h3>
+    <ul class="hz-ley">
+      <li><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M2,7 H40" class="e4 vivo" /></svg><span>Camino de la tarea. Al pasar, se enciende el número de su paso: 1 → 12, con el bucle 3 → 9 repitiéndose.</span></li>
+      <li><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M2,7 H40" class="e4 lee" style="opacity:1" /></svg><span><b class="c">0</b> · lectura del estado al iniciar: CLAUDE.md, skills, progreso.</span></li>
+      <li><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M2,7 H40" class="e4 den" style="opacity:1" /></svg><span><b class="r">✕</b> · denegado: vuelve al modelo como error, sin ejecutarse.</span></li>
+      <li><svg viewBox="0 0 46 14" aria-hidden="true"><path d="M2,7 H40" class="e4 falla" style="opacity:1" /></svg><span><b>↺</b> · la verificación falla y el bucle sigue.</span></li>
+      <li><svg viewBox="0 0 46 14" aria-hidden="true"><circle cx="8" cy="7" r="3.5" style="fill:var(--ag)" /><circle cx="20" cy="7" r="3.5" style="fill:var(--cx)" /><circle cx="32" cy="7" r="3.5" style="fill:var(--ct)" /><circle cx="44" cy="7" r="3.5" style="fill:var(--ok)" /></svg><span>La bola es la tarea: amarilla, petición o llamada; cian, resultado; roja, denegada; verde, verificada.</span></li>
+    </ul>
+    <p class="hz-fuente">{PIE_DIAGRAMA}</p>
+  </div>
+</div>

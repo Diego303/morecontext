@@ -1,0 +1,10 @@
+---
+// Fuentes de un bloque: enlaces externos en pequeño, separados por puntos.
+import type { Fuente } from '../../lib/harness/datos/fuentes';
+interface Props { lista: Fuente[]; prefijo?: string; class?: string }
+const { lista, prefijo, class: cls } = Astro.props;
+---
+<p class:list={['hz-fuente', cls]}>
+  {prefijo && <span>{prefijo} </span>}
+  {lista.map((f, i) => (<>{i > 0 && ' · '}<a class="ext" href={f.url} rel="noopener noreferrer">{f.titulo}</a></>))}
+</p>

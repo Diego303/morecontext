@@ -52,7 +52,7 @@ export const NAV = [
 /** Nombre visible de cada sección (para migas, filtros de búsqueda y etiquetas). */
 export const NOMBRE_SECCION: Record<string, string> = {
   roadmap: 'Roadmap', cursos: 'Cursos', docs: 'Docs', modelos: 'Guía de modelos', sistemas: 'Sistemas', patrones: 'Patrones',
-  disciplinas: 'Disciplinas', recetas: 'Recetas', glosario: 'Glosario', radar: 'Radar', blog: 'Blog', boletin: 'Boletín', '': 'Páginas',
+  disciplinas: 'Disciplinas', harness: 'Harness engineering', recetas: 'Recetas', glosario: 'Glosario', radar: 'Radar', blog: 'Blog', boletin: 'Boletín', '': 'Páginas',
   problemas: 'Problemas frecuentes', plantillas: 'Plantillas', biblioteca: 'Biblioteca', herramientas: 'Herramientas', comunidad: 'Comunidad',
   laboratorio: 'Laboratorio', mapa: 'Mapa',
 };

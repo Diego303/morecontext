@@ -1,0 +1,61 @@
+---
+// Anatomía: catorce piezas agrupadas por familia. Todas las fichas van en el HTML (se indexan);
+// el script muestra una cada vez. Sin JS se ven todas, una debajo de otra.
+import { Code } from 'astro:components';
+import tema from '../../styles/shiki-morecontext.json';
+import { GRUPOS_ANATOMIA, ORDEN_PIEZAS, PIEZAS } from '../../lib/harness/datos/portada';
+import { FAM, mezcla, T } from '../../lib/harness/paleta';
+import { FAMILIA_DE, objetoSolo } from '../../lib/harness/objetos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const INICIAL = 'bucle';
+const temaShiki = tema as unknown as Parameters<typeof Code>[0]['theme'];
+---
+<Seccion mas="anatomia" n="03" titulo="Anatomía: pieza a pieza" lead="Qué es cada pieza, la regla que más repiten las fuentes, una cifra con su fuente y el error típico. También se abre pulsando una pieza del diagrama.">
+  <div class="hz-anat" data-anatomia>
+    <div class="hz-anat-lista" role="group" aria-label="Piezas del harness">
+      {GRUPOS_ANATOMIA.map(([f, ids]) => (
+        <>
+          <span class="fam" style={`color:${FAM[f].css}`}>{FAM[f].n}</span>
+          {ids.map((id) => (
+            <button type="button" data-k={id} aria-controls={`ficha-${id}`} aria-pressed={(id === INICIAL) ? 'true' : 'false'} style={`--fc:${FAM[f].css}`}>
+              <i style={`background:${mezcla(FAM[f].c, T.border, .45)}`} aria-hidden="true"></i>{PIEZAS[id].n}
+            </button>
+          ))}
+        </>
+      ))}
+    </div>
+    <div class="hz-fichas">
+      {ORDEN_PIEZAS.map((id) => {
+        const p = PIEZAS[id], f = FAM[FAMILIA_DE[id]], o = objetoSolo(id);
+        const cifraColor = FAMILIA_DE[id] === 'ex' || FAMILIA_DE[id] === 'cap' ? 'var(--accent-yellow)' : f.css;
+        return (
+          <article class:list={['hz-ficha', { on: id === INICIAL }]} id={`ficha-${id}`} data-ficha={id} style={`--fc:${f.css}`}>
+            <div class="ficha-top">
+              <div>
+                <span class="capa">{f.n} · {p.capa}</span>
+                <h3>{p.n}</h3>
+                <p class="que">{p.que}</p>
+              </div>
+              <div class="ficha-obj" data-pagefind-ignore>
+                <svg viewBox={o.viewBox} aria-hidden="true" focusable="false" set:html={o.contenido} />
+                <span class="forma">{p.forma}</span>
+              </div>
+            </div>
+            <div class="rejilla">
+              <div class="caja"><h4>Regla clave</h4><p>{p.regla}</p></div>
+              {p.cifra && (
+                <div class="caja"><h4>Cifra</h4><span class="cifra" style={`color:${cifraColor}`}>{p.cifra.valor}</span><p>{p.cifra.texto}</p>
+                  <Fuentes lista={[p.cifra.fuente]} /></div>
+              )}
+            </div>
+            <div class="hz-ejemplo"><Code code={p.ejemplo.codigo} lang={p.ejemplo.lang as never} theme={temaShiki} /></div>
+            <div class="anti"><b>antipatrón</b>{p.anti}</div>
+            <Fuentes lista={p.fuentes} prefijo="fuentes:" class="pie" />
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</Seccion>

@@ -1,0 +1,10 @@
+---
+import { REGLAS } from '../../lib/harness/datos/portada';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion mas="patrones" n="07" titulo="Diez reglas de oro" lead="Las que más se repiten entre las fuentes.">
+  <ol class="hz-reglas">
+    {REGLAS.map(([r, f]) => <li>{r}<Fuentes lista={[f]} /></li>)}
+  </ol>
+</Seccion>
