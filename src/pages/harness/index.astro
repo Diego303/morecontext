@@ -1,0 +1,62 @@
+---
+// Portada visual de /harness/ (docs/referencia/maqueta-harness-v6.html). Los textos y cifras viven en
+// src/lib/harness/datos/ con su fuente; contenido/harness/index.md es su versión en texto (llms.txt, .md, embeddings).
+import { getEntry } from 'astro:content';
+import PaginaLayout from '../../layouts/PaginaLayout.astro';
+import { ldColeccion } from '../../lib/jsonld';
+import { formulaSVG } from '../../lib/harness/glifos';
+import { FORMULA } from '../../lib/harness/datos/portada';
+import HarnessDefs from '../../components/harness/HarnessDefs.astro';
+import Hero from '../../components/harness/Hero.astro';
+import TresFrases from '../../components/harness/TresFrases.astro';
+import MapaSeccion from '../../components/harness/MapaSeccion.astro';
+import Anatomia from '../../components/harness/Anatomia.astro';
+import Escalera from '../../components/harness/Escalera.astro';
+import Caminos from '../../components/harness/Caminos.astro';
+import Galeria from '../../components/harness/Galeria.astro';
+import Reglas from '../../components/harness/Reglas.astro';
+import Patrones from '../../components/harness/Patrones.astro';
+import Costes from '../../components/harness/Costes.astro';
+import Cifras from '../../components/harness/Cifras.astro';
+import Caduca from '../../components/harness/Caduca.astro';
+import Debate from '../../components/harness/Debate.astro';
+import Lecturas from '../../components/harness/Lecturas.astro';
+import '../../styles/harness-diagrama.css';
+import '../../styles/harness-portada.css';
+
+const s = (await getEntry('secciones', 'harness'))!;
+const { titulo, descripcion } = s.data;
+---
+<PaginaLayout entrada={s} titulo={titulo} descripcion={descripcion} ancho="completo" seccion="harness"
+  lead="El harness es todo lo que rodea al modelo y lo convierte en agente: el bucle, las instrucciones, las herramientas, el contexto, la memoria, los permisos y la verificación. Aquí está entero, pieza a pieza, con lo que dicen Anthropic y el ecosistema."
+  migas={[{ href: '/', texto: 'Inicio' }, { href: '/disciplinas/', texto: 'Disciplinas' }, { texto: titulo }]}
+  jsonld={ldColeccion(titulo, descripcion, '/harness/')}>
+  <div slot="cabecera" class="hz-formula">
+    <Fragment set:html={formulaSVG()} />
+    agente = <span>modelo</span> + harness
+    <small>{FORMULA.nota} <a class="ext" href={FORMULA.fuente.url} rel="noopener noreferrer">{FORMULA.fuente.titulo}</a></small>
+  </div>
+  <div slot="antes" class="wrap hz" data-pagefind-body>
+    <HarnessDefs />
+    <Hero />
+    <TresFrases />
+    <MapaSeccion />
+    <Anatomia />
+    <Escalera />
+    <Caminos />
+    <Galeria />
+    <Reglas />
+    <Patrones />
+    <Costes />
+    <Cifras />
+    <Caduca />
+    <Debate />
+    <Lecturas />
+  </div>
+</PaginaLayout>
+
+<script>
+  import '../../scripts/harness-hero';
+  import '../../scripts/harness-portada';
+  import '../../scripts/filtros';
+</script>

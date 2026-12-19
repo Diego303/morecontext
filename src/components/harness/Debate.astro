@@ -1,0 +1,16 @@
+---
+import { DEBATE } from '../../lib/harness/datos/portada';
+import { balanzaSVG } from '../../lib/harness/glifos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion mas="el-harness-caduca" ancla="más-harness-o-menos" masTexto="El debate completo, en «El harness caduca»" n="12" titulo="¿Más harness o menos?" lead="El debate abierto de 2026. Los datos dicen que depende del modelo.">
+  <div class="hz-debate">
+    <div class="card"><h3>Menos harness</h3><ul>{DEBATE.menos.map((t) => <li>{t}</li>)}</ul></div>
+    <div class="vs" data-pagefind-ignore set:html={balanzaSVG()} />
+    <div class="card"><h3>Más harness</h3><ul>{DEBATE.mas.map((t) => <li>{t}</li>)}</ul></div>
+  </div>
+  <div class="hz-veredicto"><span class="nota">resumen:</span> {DEBATE.resumen}
+    <Fuentes lista={DEBATE.fuentes} />
+  </div>
+</Seccion>

@@ -1,0 +1,24 @@
+---
+// Definiciones compartidas por todos los SVG de la página: puntas de flecha y halos de la bola.
+// Colores leídos de tokens.css (paleta.ts). Va una vez por página, antes de cualquier diagrama.
+import { T } from '../../lib/harness/paleta';
+
+const FLECHAS: [string, string][] = [['n', T.ghost], ['c', T.cyan], ['r', T.red], ['g', T.green], ['y', T.yellow], ['p', T.pink]];
+const HALOS: [string, string][] = [['y', T.yellow], ['c', T.cyan], ['r', T.red], ['g', T.green]];
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    {FLECHAS.map(([k, c]) => (
+      <marker id={`fl-${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill={c} />
+      </marker>
+    ))}
+    {HALOS.map(([k, c]) => (
+      <radialGradient id={`halo-${k}`}>
+        <stop offset="0" stop-color={c} stop-opacity=".55" />
+        <stop offset=".45" stop-color={c} stop-opacity=".16" />
+        <stop offset="1" stop-color={c} stop-opacity="0" />
+      </radialGradient>
+    ))}
+  </defs>
+</svg>

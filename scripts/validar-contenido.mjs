@@ -13,7 +13,7 @@ const errores = [], avisos = [];
 const err = (f, m) => errores.push(`✗ ${f}: ${m}`);
 const avi = (f, m) => avisos.push(`! ${f}: ${m}`);
 
-const SECCIONES = ['roadmap', 'cursos', 'docs', 'modelos', 'sistemas', 'patrones', 'disciplinas',
+const SECCIONES = ['roadmap', 'cursos', 'docs', 'modelos', 'sistemas', 'patrones', 'disciplinas', 'harness',
   'recetas', 'glosario', 'radar', 'blog', 'boletin', 'paginas',
   'problemas', 'plantillas', 'biblioteca', 'herramientas', 'comunidad'];
 const RE_WIKI = /(!?)\[\[([^\]|#\\]+)(?:#[^\]|\\]+)?\\?(?:\|[^\]]+)?\]\]/g; // admite \| dentro de tablas

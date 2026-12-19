@@ -1,0 +1,165 @@
+/* Sección /harness/ y tarjeta de /disciplinas/: vocabulario visual del diagrama y de los glifos 2D.
+   Puerto de docs/referencia/maqueta-harness-v6.html con su aspecto final (capas V3–V6); cada color de la maqueta
+   se ha llevado al token más cercano (gana el token). Excepción aprobada: las siete familias usan sus acentos
+   dentro del diagrama y su leyenda. Las importan src/pages/harness/* y src/pages/disciplinas/index.astro. */
+:root {
+  --ag: var(--accent-yellow);
+  --cx: var(--accent-cyan);
+  --cap: var(--text-2);
+  --ct: var(--accent-red);
+  --ok: var(--accent-green);
+  --hu: var(--accent-pink);
+  --ex: var(--text-faint);
+  /* fondos del diagrama: mezclas de tokens, no colores nuevos */
+  --hz-hondo: color-mix(in srgb, var(--bg-surface) 25%, var(--bg-void));
+  --hz-escena: color-mix(in srgb, var(--code-bg) 55%, var(--bg-void));
+  --hz-traza: color-mix(in srgb, var(--code-bg) 75%, var(--bg-void));
+  --hz-red: color-mix(in srgb, var(--border) 35%, var(--bg-void));
+  --hz-arista: color-mix(in srgb, var(--border-2) 55%, var(--bg-void));
+}
+
+/* ---------- Glifos 2D: contorno fino, sin rellenos ---------- */
+.gsvg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gsvg * { stroke-width: 1; stroke-linejoin: round; }
+.g-ag, .g-cx, .g-cap, .g-ct, .g-ok, .g-hu, .g-ex { fill: var(--hz-hondo); }
+.g-ag { stroke: var(--ag); } .g-cx { stroke: var(--cx); } .g-cap { stroke: var(--text-faint); }
+.g-ct { stroke: var(--ct); } .g-ok { stroke: var(--ok); } .g-hu { stroke: var(--hu); } .g-ex { stroke: var(--border-2); }
+.gs-ag { stroke: var(--ag); fill: none; } .gs-cx { stroke: var(--cx); fill: none; } .gs-cap { stroke: var(--text-muted); fill: none; }
+.gs-ct { stroke: var(--ct); fill: none; } .gs-ok { stroke: var(--ok); fill: none; } .gs-ex { stroke: var(--text-ghost); fill: none; }
+.gsvg .grueso { stroke-width: 1.4; stroke-linecap: round; }
+.discont { stroke-dasharray: 3 3; }
+.g-dato { fill: var(--cx); }
+.g-zona { fill: none; stroke-dasharray: 2 4; }
+.z-ct { stroke: var(--ct); } .z-cx { stroke: var(--cx); } .z-ex { stroke: var(--text-ghost); } .z-hu { stroke: var(--hu); }
+.z-ctt { fill: var(--ct); stroke: none; } .z-cxt { fill: var(--cx); stroke: none; } .z-ext { fill: var(--text-faint); stroke: none; } .z-hut { fill: var(--hu); stroke: none; }
+.g-tanque { fill: none; stroke: var(--cx); }
+.g-liquido { fill: color-mix(in srgb, var(--cx) 14%, var(--bg-void)); stroke: none; }
+.g-rojo { fill: none; stroke: var(--ct); stroke-dasharray: 2 2; }
+.g-modelo { fill: var(--hz-hondo); stroke: var(--text-faint); }
+.g-neurona { fill: var(--text-faint); }
+.g-op { font: 700 20px var(--font-mono); fill: var(--text-faint); }
+.gl { fill: none; stroke: var(--border-2); stroke-width: 1.2; }
+.l-y, .l-p, .l-g { stroke: var(--text-ghost); }
+.l-c { stroke: var(--cx); stroke-opacity: .7; }
+.l-r { stroke: var(--ct); }
+.gt { font: 7px var(--font-mono); fill: var(--text-faint); stroke: none; }
+.gsvg.libre .gt { font-size: 7.5px; }
+.gt.b { fill: var(--text); } .gt.y { fill: var(--ag); } .gt.g { fill: var(--ok); } .gt.r { fill: var(--ct); } .gt.c { fill: var(--cx); } .gt.p { fill: var(--hu); }
+.gk { font-family: var(--font-mono); font-weight: 500; fill: var(--text-muted); stroke: none; }
+.gn { font-family: var(--font-hand); fill: var(--hu); stroke: none; opacity: .85; }
+.gx { stroke: var(--ct); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+
+/* ---------- Isométrico: piezas sueltas (ficha de anatomía) ---------- */
+.iso-red { stroke: var(--hz-red); stroke-width: 1; fill: none; }
+.iso-obj { transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s; }
+.iso-cerebro { fill: var(--ag); opacity: .9; animation: hz-latido 2.2s ease-in-out infinite; }
+@keyframes hz-latido { 50% { opacity: .25; } }
+.iso-lampara { fill: var(--hz-hondo); stroke: var(--ct); }
+.iso-led { fill: var(--border-2); }
+.iso-led.vivo { fill: var(--ok); animation: hz-parpadeo 1.6s steps(2) infinite; }
+@keyframes hz-parpadeo { 50% { opacity: .3; } }
+.iso-carta.clave { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.iso-carta.clave.sube { transform: translateY(-15px); }
+
+/* ---------- Arquitectura de referencia (hero y miniatura) ---------- */
+.rej4 polyline { stroke: var(--hz-red); stroke-width: 1; }
+.zona4 { fill: none; stroke-width: 1; stroke-dasharray: 3 5; }
+.zona4.h { stroke: var(--border); } .zona4.sb { stroke: var(--ct); stroke-opacity: .45; } .zona4.api { stroke: var(--ag); stroke-opacity: .28; }
+.zt4 { font: 10px var(--font-mono); letter-spacing: .04em; }
+.zt4.h { fill: var(--text-ghost); } .zt4.sb { fill: var(--ct); } .zt4.api { fill: var(--ag); fill-opacity: .75; }
+.e4 { fill: none; stroke: var(--hz-arista); stroke-width: 1.1; transition: stroke .25s, opacity .25s; }
+.e4.lee { stroke: var(--cx); stroke-dasharray: 3 4; }
+.e4.den { stroke: var(--ct); stroke-dasharray: 3 4; }
+.e4.ret { stroke: var(--ct); stroke-dasharray: 3 4; }
+.e4.falla { stroke: var(--text-ghost); stroke-dasharray: 3 4; }
+.e4.lee, .e4.den, .e4.ret, .e4.falla, .e4g .e4 { opacity: .28; }
+.e4.vivo, .e4g.vivo .e4 { opacity: 1; stroke: var(--cx); }
+.e4.den.vivo, .e4g.vivo .e4 { stroke: var(--ct); }
+.b4 { opacity: 0; transition: opacity .25s; }
+.b4.on { opacity: 1; }
+.b4 circle { fill: var(--hz-escena); stroke: var(--border-2); }
+.b4 text { font: 600 9px var(--font-mono); fill: var(--text-muted); }
+.b4.den text { fill: var(--ct); }
+.b4.on circle { stroke: var(--ag); } .b4.on text { fill: var(--ag); }
+.n4 polygon, .n4 path, .n4 ellipse { transition: stroke .25s; }
+.n4.proc polygon, .n4.proc path, .n4.proc ellipse, .n4.sel polygon, .n4.sel path, .n4.sel ellipse { stroke: var(--gl); }
+.hz-interactivo .n4 { cursor: pointer; }
+.hz-interactivo .n4:focus { outline: none; }
+.hz-interactivo .n4:focus-visible .anillo4 { opacity: 1; stroke: var(--accent-yellow) !important; stroke-dasharray: none; }
+.anillo4 { fill: none; stroke: var(--gl) !important; stroke-width: 1.2; stroke-dasharray: 5 7; opacity: 0; transition: opacity .2s; }
+.n4.proc .anillo4 { opacity: 1; animation: hz-gira 1s linear infinite; }
+@keyframes hz-gira { to { stroke-dashoffset: -24; } }
+.luz4 { fill: var(--hz-hondo); stroke-width: 1.1; stroke-opacity: .6; }
+.luz4.deny { stroke: var(--ct); } .luz4.ask { stroke: var(--hu); } .luz4.allow { stroke: var(--ok); }
+.luz4.on { stroke-opacity: 1; }
+.luz4.on.deny { fill: var(--ct); } .luz4.on.ask { fill: var(--hu); } .luz4.on.allow { fill: var(--ok); }
+.ico4 * { stroke-width: 1.1; }
+.r4 { pointer-events: none; }
+.r4 .nm { font: 500 10px var(--font-mono); fill: var(--text-muted); }
+.estela4 { fill: var(--bc, var(--ag)); }
+.bola-n { fill: var(--text); }
+.ask4 { fill: none; stroke: var(--hu); stroke-dasharray: 3 4; opacity: 0; transition: opacity .3s; }
+.ask4.on { opacity: .85; }
+.bub4 { opacity: 0; transition: opacity .3s; }
+.bub4.on { opacity: 1; }
+.bub4 rect { fill: var(--bg-void); stroke: var(--border-2); }
+.bub4-cola { stroke: var(--border-2); fill: none; }
+.bub4 text { font: 15px var(--font-hand); fill: var(--hu); }
+/* piezas con su forma */
+.cer-c { fill: var(--hz-hondo); stroke: var(--ag); stroke-width: 1.3; stroke-linejoin: round; }
+.cer-c.tallo { fill: none; }
+.cer-s { fill: none; stroke: var(--ag); stroke-opacity: .5; stroke-width: 1.1; stroke-linecap: round; }
+.cer-n { fill: var(--ag); opacity: 0; }
+.n4.proc .cer-c { stroke-width: 1.7; }
+.n4.proc .cer-n { animation: hz-neurona .7s steps(2) infinite; }
+.n4.proc .cer-n:nth-of-type(2) { animation-delay: .18s; } .n4.proc .cer-n:nth-of-type(3) { animation-delay: .35s; } .n4.proc .cer-n:nth-of-type(4) { animation-delay: .52s; }
+@keyframes hz-neurona { 0% { opacity: 0; } 50% { opacity: 1; } }
+.brazo-v { display: none; }
+.n4.proc .brazo-v { display: inline; } .n4.proc .brazo-h { display: none; }
+.sem-b { fill: var(--hz-hondo); stroke: var(--ct); stroke-opacity: .75; }
+.term-cur { opacity: .25; }
+.n4.proc .term-cur { opacity: 1; animation: hz-parpadeo .5s steps(2) infinite; }
+.term-t { font-family: var(--font-mono); font-weight: 600; }
+.cl-b { fill: var(--hz-hondo); stroke: var(--ok); }
+.cl-c { fill: var(--bg-surface); stroke: var(--ok); }
+.cl-x { fill: none; stroke: var(--text-ghost); }
+.cl-l { stroke: var(--border-2); }
+.cl-t { fill: none; stroke: var(--ok); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.n4.proc .cl-t, .n4.hecho .cl-t { transition: stroke-dashoffset .35s ease; stroke-dashoffset: 0; }
+.n4.proc .cl-t:nth-of-type(2), .n4.hecho .cl-t:nth-of-type(2) { transition-delay: .3s; }
+.n4.proc .cl-t:nth-of-type(3), .n4.hecho .cl-t:nth-of-type(3) { transition-delay: .6s; }
+.med-f { fill: var(--hz-red); }
+.med-v { fill: var(--cx); transition: width .6s; }
+.med-v.lleno { fill: var(--ct); }
+.med-l { stroke: var(--ct); stroke-opacity: .7; }
+.med-t { font: 9px var(--font-mono); fill: var(--text-ghost); }
+.arco { fill: var(--hz-hondo); stroke: var(--gl); stroke-width: 1.2; }
+.escan6 { stroke: var(--gl); stroke-width: 1.4; opacity: 0; }
+.n4.proc .escan6 { animation: hz-escan .9s ease-in-out 2; }
+@keyframes hz-escan { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
+
+/* ---------- Escalera y torre ---------- */
+.esc-svg { width: 100%; height: auto; display: block; }
+.esc-suelo { stroke: var(--border); stroke-width: 1; }
+.esc-col { cursor: pointer; transition: opacity .3s; }
+.esc-col .v-sel, .esc-col.sel .v-norm { display: none; }
+.esc-col.sel .v-sel { display: inline; }
+.esc-col.sel .esc-bloque.nuevo { animation: hz-cae .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hz-cae { from { opacity: 0; transform: translateY(-16px); } }
+.esc-mas { font: 500 13px var(--font-mono); fill: var(--text-ghost); opacity: 0; }
+.esc-col.sel .esc-mas { opacity: 1; fill: var(--text-2); }
+.esc-col:hover { filter: brightness(1.35); }
+.torre-t { font: 500 9.5px var(--font-mono); }
+.torre-tu { font: 13px var(--font-hand); }
+[data-capa] .tuya, [data-capa].es-dada .dada { display: inline; }
+[data-capa] .dada, [data-capa].es-dada .tuya { display: none; }
+[data-capa].es-dada .dada { animation: hz-cae .45s cubic-bezier(.2, .8, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-cerebro, .iso-led.vivo, .n4.proc .anillo4, .n4.proc .cer-n, .n4.proc .term-cur, .n4.proc .escan6,
+  .esc-col.sel .esc-bloque.nuevo, [data-capa].es-dada .dada { animation: none; }
+  .iso-carta.clave, .e4, .b4, .ask4, .bub4, .med-v, .n4.proc .cl-t, .n4.hecho .cl-t { transition: none; }
+}
+
+/* Sin animación (sin JS o con movimiento reducido): todos los números de paso a la vista */
+.hz-escena:not([data-animando]) .b4 { opacity: 1; }

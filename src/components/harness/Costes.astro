@@ -1,0 +1,33 @@
+---
+import { APP, CIFRAS_COSTE, SOBRANTE } from '../../lib/harness/datos/portada';
+import { ico } from '../../lib/harness/glifos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const maxApp = Math.max(...APP.barras.map((b) => b[1]));
+---
+<Seccion mas="costes" n="09" titulo="Costes: lo decide el diseño" lead="El mismo precio por token da costes por tarea muy distintos. Turnos, caché, tokens de salida y modelo pesan más que la tarifa.">
+  <ul class="hz-stats">
+    {CIFRAS_COSTE.map((c) => (
+      <li class="card stat"><span class="ico" set:html={ico(c.icono)} /><span class="v">{c.valor}</span><p>{c.texto}</p><Fuentes lista={[c.fuente]} /></li>
+    ))}
+  </ul>
+  <div class="hz-barras">
+    <figure class="card">
+      <figcaption><h3>{SOBRANTE.titulo}</h3></figcaption>
+      {SOBRANTE.barras.map(([n, v]) => (
+        <div class="bar r"><span class="lab">{n}</span><span class="tr" aria-hidden="true"><i style={`width:${v}%`}></i></span><span class="val">+{v} %</span></div>
+      ))}
+      <p class="nota">{SOBRANTE.nota}</p>
+      <Fuentes lista={[SOBRANTE.fuente]} />
+    </figure>
+    <figure class="card">
+      <figcaption><h3>{APP.titulo}</h3></figcaption>
+      {APP.barras.map(([n, v, t, c]) => (
+        <div class:list={['bar', c]}><span class="lab">{n}</span><span class="tr" aria-hidden="true"><i style={`width:${(v / maxApp * 100).toFixed(1)}%`}></i></span><span class="val">{t}</span></div>
+      ))}
+      <p class="nota">{APP.nota}</p>
+      <Fuentes lista={[APP.fuente]} />
+    </figure>
+  </div>
+</Seccion>

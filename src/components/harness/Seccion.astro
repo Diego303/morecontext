@@ -1,0 +1,17 @@
+---
+// Bloque numerado de la portada /harness/. El id coincide con el ancla del ## equivalente en
+// contenido/harness/index.md (lo comprueba verificar:semantica). `mas` es el id de la subpágina que
+// amplía el bloque: solo se enlaza si existe y está publicada.
+import GithubSlugger from 'github-slugger';
+import { publicados, urlDe } from '../../lib/contenido';
+interface Props { n: string; titulo: string; lead?: string; id?: string; mas?: string; ancla?: string; masTexto?: string }
+const { n, titulo, lead, mas, ancla, masTexto } = Astro.props;
+const id = Astro.props.id ?? new GithubSlugger().slug(titulo);
+const destino = mas ? (await publicados('harness')).find((e) => e.id === mas) : undefined;
+---
+<section class="hz-sec" aria-labelledby={id}>
+  <div class="hz-sec-h"><span class="n" aria-hidden="true">{n}</span><h2 id={id}>{titulo}</h2></div>
+  {lead && <p class="hz-lead">{lead}</p>}
+  <slot />
+  {destino && <p class="hz-mas" data-pagefind-ignore><a class="link" href={urlDe(destino) + (ancla ? `#${ancla}` : '')}>{masTexto ?? `Más en «${destino.data.titulo}»`}</a></p>}
+</section>

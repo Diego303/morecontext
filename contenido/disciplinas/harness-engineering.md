@@ -73,6 +73,7 @@ Cuando quieras ver un harness completo con estos principios aplicados pieza a pi
 
 ## Para seguir
 
+- [[harness/index|La sección Harness engineering]]: todo el harness, pieza a pieza y con fuentes.
 - [[roadmap/90-harness/02-las-piezas-de-un-harness]]
 - [[cursos/harness-engineering/04-patrones-y-principios]]
 - [[disciplinas/context-engineering]]
