@@ -23,6 +23,7 @@ El mismo modelo rinde muy distinto según su harness. Claude Code, Codex o Deep 
 
 ## Ver también
 
+- [[harness/index|La sección Harness engineering]]: todo el harness, pieza a pieza y con fuentes.
 - [[roadmap/90-harness/02-las-piezas-de-un-harness]]
 - [[cursos/harness-engineering/03-las-quince-piezas]]
 - [[sistemas/harness-sdd-claude-code]]
