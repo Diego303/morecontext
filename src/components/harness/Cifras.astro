@@ -1,0 +1,33 @@
+---
+import { CIFRAS_MUNDO, CORREA, MISMO_MODELO } from '../../lib/harness/datos/portada';
+import { ico } from '../../lib/harness/glifos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const fmt = (v: number) => v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+---
+<Seccion mas="benchmarks-y-adopcion" n="10" titulo="El harness en cifras" lead="Cuánto se usan los agentes, cuánto mueve el harness una nota y a qué ritmo mejoran los modelos, que es lo que hace caducar las piezas.">
+  <ul class="hz-stats">
+    {CIFRAS_MUNDO.map((c) => (
+      <li class="card stat"><span class="ico" set:html={ico(c.icono)} /><span class="v">{c.valor}</span><p>{c.texto}</p><Fuentes lista={[c.fuente]} /></li>
+    ))}
+  </ul>
+  <div class="hz-barras">
+    <figure class="card">
+      <figcaption><h3>{MISMO_MODELO.titulo}</h3></figcaption>
+      {MISMO_MODELO.barras.map(([n, v]) => (
+        <div class="bar"><span class="lab">{n}</span><span class="tr" aria-hidden="true"><i style={`width:${v}%`}></i></span><span class="val">{fmt(v)} %</span></div>
+      ))}
+      <p class="nota">{MISMO_MODELO.nota}</p>
+      <Fuentes lista={[MISMO_MODELO.fuente]} />
+    </figure>
+    <figure class="card">
+      <figcaption><h3>{CORREA.titulo}</h3></figcaption>
+      {CORREA.barras.map(([n, v]) => (
+        <div class="bar g"><span class="lab">{n}</span><span class="tr" aria-hidden="true"><i style={`width:${v}%`}></i></span><span class="val">{v} %</span></div>
+      ))}
+      <p class="nota">{CORREA.nota}</p>
+      <Fuentes lista={[CORREA.fuente]} />
+    </figure>
+  </div>
+</Seccion>

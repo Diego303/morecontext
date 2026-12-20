@@ -1,0 +1,22 @@
+---
+// Mapa de la sección: una tarjeta por subpágina. Solo enlaza si la página existe y está publicada.
+import { publicados, urlDe } from '../../lib/contenido';
+import { MAPA } from '../../lib/harness/datos/mapa';
+import { ico } from '../../lib/harness/glifos';
+import Seccion from './Seccion.astro';
+
+const paginas = new Map((await publicados('harness')).map((e) => [e.id, e]));
+const n = paginas.size;
+const lead = n === MAPA.length
+  ? `${n} páginas. Puedes leerlas en orden o saltar a la pieza que te interesa.`
+  : `${MAPA.length} páginas previstas; ${n === 1 ? 'hay 1 publicada' : `hay ${n} publicadas`}. Las tarjetas sin enlace aún no tienen página.`;
+---
+<Seccion n="02" titulo="Mapa de la sección" lead={lead}>
+  <ol class="hz-mapa">
+    {MAPA.map((m, i) => {
+      const e = paginas.get(m.slug);
+      const cuerpo = (<><span class="ico" set:html={ico(m.icono)} /><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{e?.data.titulo ?? m.titulo}</h3><p>{m.frase}</p></>);
+      return <li>{e ? <a class="card" href={urlDe(e)}>{cuerpo}<span class="ruta">{urlDe(e)}</span></a> : <div class="card pendiente">{cuerpo}</div>}</li>;
+    })}
+  </ol>
+</Seccion>

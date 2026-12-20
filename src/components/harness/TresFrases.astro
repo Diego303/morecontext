@@ -1,0 +1,12 @@
+---
+import { TRES_FRASES } from '../../lib/harness/datos/portada';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion mas="que-es" n="01" titulo="La idea en tres frases">
+  <ol class="hz-tres">
+    {TRES_FRASES.map((f, i) => (
+      <li class="card"><b class="k" aria-hidden="true">{i + 1}</b><h3>{f.h}</h3><p>{f.p}</p><Fuentes lista={f.fuentes} prefijo="fuente:" /></li>
+    ))}
+  </ol>
+</Seccion>

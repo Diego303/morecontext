@@ -25,6 +25,8 @@ Al terminar tendrás el harness instalado en un repositorio tuyo y adaptado a su
 
 La ficha completa del sistema está en [[sistemas/harness-sdd-claude-code]]; la variante para trabajar varias features a la vez, en [[sistemas/harness-sdd-olas]].
 
+La teoría general, con otros harnesses y sus fuentes, está en la sección [[harness/index|Harness engineering]].
+
 ## Para quién
 
 Para desarrolladores que ya usan Claude Code (o cualquier [[glosario/agente|agente]] de código) en proyectos reales y han visto sus límites: sesiones que se degradan, «hecho» sin pruebas, cambios fuera de alcance, gasto que nadie controla. Si nunca has escrito un subagente o un hook, empieza por [[docs/claude-code/index]].

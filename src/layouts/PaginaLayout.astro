@@ -19,8 +19,10 @@ interface Props extends BaseProps {
   indexar?: boolean;
   /** Entrada de contenido de la página: añade el pie común (relacionados, enlazado desde, editar en GitHub) */
   entrada?: CollectionEntry<CollectionKey>;
+  /** Texto del h1 si debe ser distinto del título (<title>, migas y búsqueda siguen usando `titulo`) */
+  h1?: string;
 }
-const { migas, lead, ancho = 'lectura', indexar = true, entrada, ...base } = Astro.props;
+const { migas, lead, ancho = 'lectura', indexar = true, entrada, h1, ...base } = Astro.props;
 const estrecho = ancho === 'lectura';
 const nombreSeccion = base.seccion !== undefined ? NOMBRE_SECCION[base.seccion] : undefined;
 ---
@@ -29,7 +31,7 @@ const nombreSeccion = base.seccion !== undefined ? NOMBRE_SECCION[base.seccion] 
     <header class="page-head grid-bg" data-pagefind-body={indexar ? '' : undefined}>
       <div class:list={['wrap', { narrow: estrecho }]}>
         {migas && <Migas items={migas} />}
-        <h1 class="display" data-pagefind-meta="title">{base.titulo}</h1>
+        <h1 class="display" data-pagefind-meta={h1 ? `title:${base.titulo}` : 'title'}>{h1 ?? base.titulo}</h1>
         {lead && <p class="lead">{lead}</p>}
         <slot name="cabecera" />
         {entrada && <AvisoRevision estado={entrada.data.estado} />}

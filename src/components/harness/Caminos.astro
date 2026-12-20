@@ -1,0 +1,36 @@
+---
+import { CAMINOS } from '../../lib/harness/datos/portada';
+import { CAPAS_TORRE, torreSVG } from '../../lib/harness/objetos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const INICIAL = 0;
+const torre = torreSVG(CAMINOS[INICIAL].dadas);
+const total = CAPAS_TORRE.length;
+---
+<Seccion mas="construir" n="05" titulo="Elige cómo construirlo" lead={`${CAMINOS.length} caminos, de configurar uno existente a escribirlo desde cero. La torre muestra qué capas te dan hechas y cuáles pones tú.`}>
+  <div class="hz-caminos" data-caminos>
+    <div class="chips" role="group" aria-label="Caminos">
+      {CAMINOS.map((c, i) => <button type="button" class="chip" data-i={i} data-dadas={c.dadas.join(' ')} aria-controls={`camino-${i}`} aria-pressed={(i === INICIAL) ? 'true' : 'false'}>{c.n}</button>)}
+    </div>
+    <div class="card hz-camino">
+      <div class="hz-camino-txt">
+        {CAMINOS.map((c, i) => (
+          <div id={`camino-${i}`} data-camino={i} class:list={{ on: i === INICIAL }}>
+            <h3>{c.n}</h3>
+            <p class="para">{c.para}</p>
+            <dl>
+              <dt>Te da hecho</dt><dd>{c.dan}</dd>
+              <dt>Pones tú</dt><dd>{c.pones}</dd>
+            </dl>
+            <p class="cuenta">Capas hechas: <b>{c.dadas.length} de {total}</b> · <em>tú pones {total - c.dadas.length}</em></p>
+            <Fuentes lista={[c.fuente]} />
+          </div>
+        ))}
+      </div>
+      <div class="torre" data-pagefind-ignore>
+        <svg viewBox={torre.viewBox} aria-hidden="true" focusable="false" set:html={torre.contenido} />
+      </div>
+    </div>
+  </div>
+</Seccion>

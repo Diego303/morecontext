@@ -52,3 +52,5 @@ Permisos declarativos en `.claude/settings.json`, un hook `PreToolUse` que bloqu
 ## Después de este nivel
 
 Con el harness mínimo funcionando, [[roadmap/100-produccion/index]] te lleva a desplegar agentes con observabilidad y control de costes. Para crecer hacia un harness completo, sigue [[cursos/harness-engineering/index]] o estudia [[sistemas/harness-sdd-claude-code]] y su variante en paralelo, [[sistemas/harness-sdd-olas]].
+
+La referencia completa del harness, pieza a pieza y con fuentes, está en la sección [[harness/index|Harness engineering]].

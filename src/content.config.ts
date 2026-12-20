@@ -109,6 +109,13 @@ const disciplinas = plana('disciplinas', base.extend({
   orden: z.number().int(),
   tipo: z.enum(['disciplina', 'forma-de-trabajar']),
 }));
+// Sección /harness/: portada visual (src/pages/harness/index.astro) y subpáginas de lectura.
+const harness = plana('harness', base.extend({
+  orden: z.number().int().positive(),
+  glifo: z.enum(['agente', 'piezas', 'construir', 'tanque', 'tecla', 'subagentes', 'disco', 'podio', 'escudo', 'monitor', 'reloj', 'barras', 'estandar', 'pares', 'rejilla', 'hoja']),
+  consultas,
+  revisado: z.coerce.date().optional(),     // última comprobación de las fuentes
+}));
 const recetas = plana('recetas', base.extend({
   nivel: nivelDificultad,
   minutos: z.number().int().positive(),
@@ -171,6 +178,6 @@ const comunidad = plana('comunidad', base.extend({
 
 export const collections = {
   secciones, niveles, lecciones, cursos, leccionesCurso, docsGrupos, docs,
-  modelos, sistemas, patrones, disciplinas, recetas, glosario, radar, blog, boletin, paginas,
+  modelos, sistemas, patrones, disciplinas, harness, recetas, glosario, radar, blog, boletin, paginas,
   problemas, plantillas, biblioteca, herramientas, comunidad,
 };

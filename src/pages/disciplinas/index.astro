@@ -1,39 +1,163 @@
 ---
+// /disciplinas/ con tarjetas (docs/referencia/maqueta-harness-v6.html, vista 1). Bloque A: disciplinas, con
+// harness engineering destacada (lleva a su sección /harness/) y el roadmap; bloque B: formas de trabajar.
+// Frases de las tarjetas: la descripción de cada página. Cifras: con su fuente (datos/disciplinas.ts).
 import { getEntry, render } from 'astro:content';
 import PaginaLayout from '../../layouts/PaginaLayout.astro';
-import { minutosLectura, porOrden, publicados, urlDe } from '../../lib/contenido';
+import HarnessDefs from '../../components/harness/HarnessDefs.astro';
+import { porOrden, publicados, urlDe } from '../../lib/contenido';
 import { ldColeccion } from '../../lib/jsonld';
+import { construirArquitectura } from '../../lib/harness/arquitectura';
+import { ico } from '../../lib/harness/glifos';
+import { DATOS_DISCIPLINA } from '../../lib/harness/datos/disciplinas';
+import { ANTIPATRONES, GALERIA, PATRONES } from '../../lib/harness/datos/portada';
+import '../../styles/harness-diagrama.css';
 
 const s = (await getEntry('secciones', 'disciplinas'))!;
+const roadmap = await getEntry('secciones', 'roadmap');
+const harness = await getEntry('secciones', 'harness');
 const { Content } = await render(s);
 const todas = (await publicados('disciplinas')).sort(porOrden);
-const COLUMNAS = [
-  { tipo: 'disciplina', titulo: 'Disciplinas' },
-  { tipo: 'forma-de-trabajar', titulo: 'Formas de trabajar' },
-] as const;
+const disciplinas = todas.filter((e) => e.data.tipo === 'disciplina' && e.id !== 'harness-engineering');
+const formas = todas.filter((e) => e.data.tipo === 'forma-de-trabajar');
+const nDisciplinas = todas.filter((e) => e.data.tipo === 'disciplina').length;
+const paginasHarness = harness && harness.data.estado !== 'borrador' ? 1 + (await publicados('harness')).length : 0;
+const mini = construirArquitectura({ S: 14, rotulos: false });
+const NUMEROS = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+const enLetra = (n: number) => NUMEROS[n] ?? String(n);
+const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).slice(1)} disciplinas técnicas y ${enLetra(formas.length)} formas de trabajar. Cada tarjeta lleva a su página${paginasHarness ? '; harness engineering tiene sección propia' : ''}.`;
 ---
-<PaginaLayout entrada={s} titulo={s.data.titulo} descripcion={s.data.descripcion} lead={s.data.descripcion} seccion="disciplinas"
-  migas={[{ href: '/', texto: 'Inicio' }, { texto: s.data.titulo }]} jsonld={ldColeccion(s.data.titulo, s.data.descripcion, '/disciplinas/')}>
-  <Content />
-  <div slot="despues" class="wrap listado">
-    <div class="grid-2" style="gap:48px">
-      {COLUMNAS.map(({ tipo, titulo }) => {
-        const lista = todas.filter((e) => e.data.tipo === tipo);
-        return (
-          <section aria-labelledby={`h-${tipo}`}>
-            <div class="listado-cab"><h2 id={`h-${tipo}`}>{titulo}</h2><span class="mono">{lista.length}</span></div>
-            <ol class="entradas">
-              {lista.map((e) => (
-                <li>
-                  <h3><a href={urlDe(e)}>{e.data.titulo}</a></h3>
-                  <p>{e.data.descripcion}</p>
-                  <div class="meta" style="margin-top:6px"><span>{minutosLectura(e.body)} min</span></div>
-                </li>
-              ))}
-            </ol>
-          </section>
-        );
-      })}
-    </div>
+<PaginaLayout entrada={s} titulo={s.data.titulo} h1="Lo que hay que dominar para que un agente funcione" descripcion={s.data.descripcion} lead={lead} seccion="disciplinas" ancho="completo"
+  migas={[{ href: '/', texto: 'Inicio' }, { texto: 'Disciplinas' }]} jsonld={ldColeccion(s.data.titulo, s.data.descripcion, '/disciplinas/')}>
+  <div slot="antes" class="wrap disc">
+    <HarnessDefs />
+    <section class="disc-bloque" aria-labelledby="h-disciplina">
+      <div class="disc-h"><span class="n" aria-hidden="true">A</span><h2 id="h-disciplina">Disciplinas</h2></div>
+      <ul class="d-grid">
+        {paginasHarness > 0 && harness && (
+          <li class="d-dest-li">
+            <a class="card d-dest" href={urlDe(harness)}>
+              <div>
+                <span class="eti">sección completa · {paginasHarness} {paginasHarness === 1 ? 'página' : 'páginas'}</span>
+                <h3>Harness engineering</h3>
+                <p class="dest-p">{harness.data.descripcion}</p>
+                <ul>
+                  <li>Arquitectura de referencia con el recorrido de una tarea</li>
+                  <li>{GALERIA.length} harnesses reales explicados</li>
+                  <li>{PATRONES.length} patrones y {ANTIPATRONES.length} antipatrones, cada uno con su fuente</li>
+                </ul>
+                <span class="ir">Abrir la sección →</span>
+              </div>
+              <svg class="mini-iso" viewBox={mini.viewBox} aria-hidden="true" focusable="false" data-mini-iso data-rutas={JSON.stringify(mini.datos.rutas)} set:html={mini.contenido} />
+            </a>
+          </li>
+        )}
+        {disciplinas.map((e, i) => {
+          const d = DATOS_DISCIPLINA[e.id];
+          return (
+            <li class="card d-card">
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {d && <span class="ic" set:html={ico(d.icono)} />}
+              <h3><a class="estirado" href={urlDe(e)}>{e.data.titulo}</a></h3>
+              <p>{e.data.descripcion}</p>
+              {d?.dato && <p class="dato"><span set:html={d.dato.html} /> <a class="fu" href={d.dato.fuente.url} rel="noopener noreferrer" aria-label={`Fuente: ${d.dato.fuente.titulo}`}>fuente</a></p>}
+            </li>
+          );
+        })}
+        {roadmap && (
+          <li class="d-ruta-li">
+            <a class="card d-ruta" href={urlDe(roadmap)}>
+              <span class="label">¿Por dónde empiezo?</span>
+              <h3>{roadmap.data.titulo}</h3>
+              <p>{roadmap.data.descripcion}</p>
+            </a>
+          </li>
+        )}
+      </ul>
+    </section>
+
+    <section class="disc-bloque" aria-labelledby="h-forma-de-trabajar">
+      <div class="disc-h"><span class="n" aria-hidden="true">B</span><h2 id="h-forma-de-trabajar">Formas de trabajar</h2></div>
+      <p class="disc-lead">Cómo se usan las disciplinas en el día a día con un agente.</p>
+      <ul class="f-grid">
+        {formas.map((e, i) => (
+          <li><a class="card f-card" href={urlDe(e)}><span class="paso">forma {String(i + 1).padStart(2, '0')}</span><h3>{e.data.titulo}</h3><p>{e.data.descripcion}</p></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <div slot="despues" class="wrap narrow pagina-cuerpo disc-prosa">
+    <div class="prosa" data-pagefind-body><Content /></div>
   </div>
 </PaginaLayout>
+
+<style is:global>
+  .disc { padding-top: var(--s7); }
+  .disc-prosa { padding-top: var(--s9); }
+  .disc ul { list-style: none; margin: 0; padding: 0; }
+  .disc-bloque + .disc-bloque { margin-top: var(--s9); }
+  .disc-h { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+  .disc-h .n { font: 700 13px var(--font-mono); color: var(--text-ghost); }
+  .disc-h h2 { font-family: var(--font-mono); font-size: clamp(20px, 2.4vw, 24px); font-weight: 600; }
+  .disc-lead { color: var(--text-muted); margin: 0 0 18px; }
+  .disc .card { padding: 18px; border-radius: var(--radius-sm); }
+  .disc h3 { font-family: var(--font-mono); }
+
+  .d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .d-grid > li { display: flex; min-width: 0; }
+  .d-card { display: flex; flex-direction: column; flex: 1; min-height: 170px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  .d-card:hover, .d-card:focus-within { transform: translate(-2px, -2px); box-shadow: var(--shadow-md); border-color: var(--border-2); }
+  .d-card:focus-within { outline: 2px solid var(--accent-yellow); outline-offset: 2px; }
+  .d-card a.estirado { color: var(--text); text-decoration: none; }
+  .d-card a.estirado::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+  .d-card a.estirado:focus-visible { outline: none; }
+  .d-card .ic { width: 34px; height: 34px; display: block; margin-bottom: 12px; }
+  .d-card h3 { font-size: 16px; margin-bottom: 6px; padding-right: 28px; }
+  .d-card p { font-size: 14px; }
+  .d-card .num { position: absolute; top: 14px; right: 16px; font: 12px var(--font-mono); color: var(--text-ghost); }
+  .d-card .dato { margin-top: auto; padding-top: 12px; font: 12px/1.5 var(--font-mono); color: var(--text-2); border-top: 1px dashed var(--border); }
+  .d-card p + .dato { margin-top: auto; }
+  .d-card .dato b { color: var(--accent-yellow); font-weight: 600; }
+  .d-card .fu { position: relative; z-index: 1; color: var(--text-faint); text-decoration: underline dotted; }
+  .d-card .fu:hover { color: var(--accent-cyan); }
+
+  .d-dest-li { grid-column: span 2; grid-row: span 2; }
+  .d-dest { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 10px; align-items: center; min-height: 360px;
+    border-color: color-mix(in srgb, var(--accent-yellow) 35%, var(--border));
+    background: linear-gradient(160deg, color-mix(in srgb, var(--accent-yellow) 5%, var(--bg-surface)), var(--bg-surface) 55%); }
+  .d-dest:hover { border-color: var(--accent-yellow); }
+  .d-dest h3 { font-size: 24px; margin: 0 0 8px; }
+  .d-dest .eti { display: inline-block; font: 600 11px var(--font-mono); color: var(--ink); background: var(--accent-yellow); padding: 2px 7px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+  .d-dest .dest-p { color: var(--text-2); font-size: 14.5px; }
+  .d-dest ul { list-style: disc; padding-left: 18px; color: var(--text-muted); font-size: 14px; margin: 12px 0; }
+  .d-dest .ir { font: 600 13px var(--font-mono); color: var(--accent-yellow); }
+  .mini-iso { width: 100%; height: auto; max-height: 300px; display: block; }
+
+  .d-ruta-li { grid-column: span 2; }
+  .d-ruta { flex: 1; border-style: dashed; display: flex; flex-direction: column; justify-content: center; }
+  .d-ruta .label { color: var(--accent-cyan); }
+  .d-ruta h3 { font-size: 16px; margin: 8px 0 6px; }
+
+  .f-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .f-grid > li { display: flex; min-width: 0; }
+  .f-card { flex: 1; }
+  .f-card .paso { font: 11px var(--font-mono); color: var(--accent-cyan); display: block; margin-bottom: 8px; }
+  .f-card h3 { font-size: 14px; margin-bottom: 4px; }
+  .f-card p { font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .d-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .d-dest { grid-template-columns: 1fr; }
+    .f-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .d-grid, .f-grid { grid-template-columns: 1fr; }
+    .d-dest-li, .d-ruta-li { grid-column: auto; grid-row: auto; }
+    .d-dest { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .d-card { transition: none; } }
+</style>
+
+<script>
+  import '../../scripts/harness-mini.ts';
+</script>
