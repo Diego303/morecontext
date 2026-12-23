@@ -2,9 +2,66 @@
 
 > Árbol canónico de `contenido/`: cada línea es un archivo `.md` y una página de la web.
 > Usa estas rutas para enlazar con `[[ruta]]`. Si añades contenido, añádelo aquí también.
-> Columna «Estado»: `nuevo` (paquete v2), `renombrado`, o vacío (existente, revisado en v2).
+> Columna «Estado»: `nuevo` (paquete v2), `renombrado`, `borrador` (está en `contenido/` pero no se publica) o vacío (existente, revisado en v2).
 
-**692 archivos** en 17 carpetas.
+**835 archivos** en 20 carpetas.
+
+## Secciones de referencia
+
+Secciones con portada visual propia: `/rag/` (RAG e ingeniería de recuperación) y `/harness/`.
+
+### rag/  ·  26 archivos
+
+| Ruta | Título | Estado |
+|---|---|---|
+| `rag/agentico` | RAG agéntico | nuevo |
+| `rag/anatomia` | Anatomía de un sistema RAG | nuevo |
+| `rag/chunking` | Chunking | nuevo |
+| `rag/confianza` | Alucinaciones y confianza | nuevo |
+| `rag/conocimiento` | Gestión del conocimiento | nuevo |
+| `rag/consultas-y-routing` | Consultas y routing | nuevo |
+| `rag/decidir` | Cómo decidir | nuevo |
+| `rag/embeddings` | Modelos de embeddings | nuevo |
+| `rag/espanol-y-local` | Español, local y privacidad | nuevo |
+| `rag/evaluacion` | Evaluar un RAG | nuevo |
+| `rag/fronteras` | Fronteras de la recuperación | nuevo |
+| `rag/fuentes` | Fuentes de la sección RAG | nuevo |
+| `rag/generacion` | Generación, citas y abstención | nuevo |
+| `rag/grafos-y-datos` | Grafos y datos estructurados | nuevo |
+| `rag/index` | RAG e ingeniería de recuperación | nuevo |
+| `rag/indices` | Índices y bases vectoriales | nuevo |
+| `rag/ingesta` | Ingesta y parsing | nuevo |
+| `rag/multimodal` | RAG multimodal | nuevo |
+| `rag/paradigmas-avanzados` | Paradigmas avanzados | nuevo |
+| `rag/produccion` | RAG en producción | nuevo |
+| `rag/producto` | Producto, equipo y negocio | nuevo |
+| `rag/que-es` | Qué es RAG | nuevo |
+| `rag/recuperacion` | Recuperación híbrida | nuevo |
+| `rag/reranking-y-contexto` | Reranking y contexto | nuevo |
+| `rag/sectores` | RAG por sectores | nuevo |
+| `rag/seguridad` | Seguridad en RAG | nuevo |
+
+### harness/  ·  17 archivos
+
+| Ruta | Título | Estado |
+|---|---|---|
+| `harness/anatomia` | Anatomía de un harness: las catorce piezas | nuevo |
+| `harness/benchmarks-y-adopcion` | Benchmarks y adopción | nuevo |
+| `harness/construir` | Cómo construir un harness | nuevo |
+| `harness/contexto-y-memoria` | Contexto y memoria en el harness | nuevo |
+| `harness/costes` | Costes del harness | nuevo |
+| `harness/el-harness-caduca` | El harness caduca | nuevo |
+| `harness/estandares-abiertos` | Estándares abiertos del harness | nuevo |
+| `harness/fuentes` | Fuentes de la sección Harness engineering | nuevo |
+| `harness/galeria` | Galería de harnesses | nuevo |
+| `harness/herramientas-mcp-skills` | Herramientas, MCP y skills | nuevo |
+| `harness/index` | Harness engineering | nuevo |
+| `harness/patrones` | Patrones y antipatrones del harness | nuevo |
+| `harness/que-es` | Qué es un harness | nuevo |
+| `harness/seguridad` | Seguridad del harness | nuevo |
+| `harness/subagentes-y-multiagente` | Subagentes y multiagente | nuevo |
+| `harness/tareas-largas` | Tareas largas | nuevo |
+| `harness/verificacion-y-evals` | Verificación y evals en el harness | nuevo |
 
 ## paginas/  ·  6 archivos
 
@@ -318,7 +375,7 @@
 | `modelos/12-inferencia-local` | Inferencia local: memoria, cuantización y contexto | nuevo |
 | `modelos/index` | Guía de modelos |  |
 
-## sistemas/  ·  12 archivos
+## sistemas/  ·  14 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
@@ -327,6 +384,8 @@
 | `sistemas/agente-de-voz` | Agente de voz |  |
 | `sistemas/asistente-100-local` | Asistente 100 % local | nuevo |
 | `sistemas/asistente-de-datos-con-mcp` | Asistente sobre tu base de datos con MCP |  |
+| `sistemas/asistente-legal-con-citas` | Asistente legal con citas | nuevo |
+| `sistemas/buscador-interno-con-permisos` | Buscador interno con permisos | nuevo |
 | `sistemas/extraccion-documental` | Extracción documental a JSON |  |
 | `sistemas/harness-sdd-claude-code` | Harness SDD multiagente para Claude Code | nuevo |
 | `sistemas/harness-sdd-olas` | Harness SDD con olas: features en paralelo | nuevo |
@@ -375,7 +434,7 @@
 | `disciplinas/ux-de-agentes` | UX de agentes |  |
 | `disciplinas/verificar-antes-de-dar-por-hecho` | Verificar antes de dar por hecho | nuevo |
 
-## recetas/  ·  52 archivos
+## recetas/  ·  56 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
@@ -405,10 +464,12 @@
 | `recetas/fallback-ante-rechazos` | Qué hacer cuando el modelo rechaza | nuevo |
 | `recetas/features-en-paralelo-con-worktrees` | Features en paralelo con git worktrees | nuevo |
 | `recetas/fusionar-rankings-con-rrf` | Fusionar rankings con Reciprocal Rank Fusion | nuevo |
+| `recetas/herramienta-de-busqueda-con-permisos` | Herramienta de búsqueda con permisos para un agente | nuevo |
 | `recetas/herramientas-mcp-en-un-agente-langchain` | Herramientas MCP en un agente de LangChain | nuevo |
 | `recetas/hook-que-bloquea-comandos-peligrosos` | Un hook que bloquea comandos peligrosos | nuevo |
 | `recetas/index` | Recetas |  |
 | `recetas/integrar-features-en-paralelo` | Integrar features en paralelo sin romper nada | nuevo |
+| `recetas/juez-de-contexto-suficiente` | Juez de contexto suficiente antes de responder | borrador |
 | `recetas/map-reduce-con-send` | Map-reduce en paralelo con Send de LangGraph | nuevo |
 | `recetas/maquina-de-estados-con-guards` | Una máquina de estados con guards para tu agente | nuevo |
 | `recetas/modelo-juez-con-rubrica` | Modelo juez con rúbrica |  |
@@ -423,6 +484,7 @@
 | `recetas/reindexado-incremental` | Reindexado incremental sin duplicados | nuevo |
 | `recetas/reintentos-y-limites-de-tasa` | Reintentos y límites de tasa |  |
 | `recetas/resumen-de-reuniones-con-acciones` | Resumen de reuniones con acciones y responsables |  |
+| `recetas/router-entre-pipeline-y-agente` | Router entre un pipeline rápido y un agente | borrador |
 | `recetas/servidor-mcp-de-solo-lectura` | Servidor MCP de solo lectura |  |
 | `recetas/servidor-mcp-sin-estado-con-handles` | Servidor MCP sin estado con handles | nuevo |
 | `recetas/servir-un-modelo-con-vllm` | Servir un modelo abierto con vLLM | nuevo |
@@ -431,14 +493,16 @@
 | `recetas/trocear-documentos` | Trocear documentos con solapamiento |  |
 | `recetas/un-verify-para-toda-la-regresion` | Un solo verify.sh para toda la regresión | nuevo |
 | `recetas/validar-un-modelo-juez` | Validar un modelo juez con TPR y TNR | nuevo |
+| `recetas/verificar-fidelidad-con-nli` | Verificar la fidelidad con un modelo NLI pequeño | nuevo |
 
-## plantillas/  ·  15 archivos
+## plantillas/  ·  18 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
 | `plantillas/agents-md` | AGENTS.md para un proyecto con agentes | nuevo |
 | `plantillas/checklist-de-rag` | Checklist para construir un RAG | nuevo |
 | `plantillas/claude-md` | CLAUDE.md mínimo que importa tus reglas | nuevo |
+| `plantillas/conjunto-de-evaluacion-rag` | Conjunto de evaluación para un RAG | nuevo |
 | `plantillas/criterios-de-aceptacion` | acceptance.yaml: criterios ejecutables | nuevo |
 | `plantillas/estado-de-feature` | Estado de una feature | nuevo |
 | `plantillas/index` | Plantillas | nuevo |
@@ -447,18 +511,22 @@
 | `plantillas/prompt-apuntes-de-video` | Prompt: apuntes de vídeo para Obsidian | nuevo |
 | `plantillas/prompt-de-sistema-de-agente` | Prompt de sistema para un agente con herramientas | nuevo |
 | `plantillas/prompt-plan-de-implementacion` | Prompt: plan de implementación y harness especializado | nuevo |
+| `plantillas/prompt-rag-con-citas` | Prompt de RAG con citas y abstención | nuevo |
+| `plantillas/prompt-reescritura-de-consultas` | Prompt de reescritura de consultas | nuevo |
 | `plantillas/skill` | Skill con procedimiento y recursos | nuevo |
 | `plantillas/spec-con-ears` | Especificación con requisitos EARS | nuevo |
 | `plantillas/subagente` | Subagente con contrato | nuevo |
 | `plantillas/veredicto-de-revision` | Veredicto de revisión estructurado | nuevo |
 
-## herramientas/  ·  43 archivos
+## herramientas/  ·  63 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
 | `herramientas/aider` | Aider | nuevo |
 | `herramientas/anthropic-sdk` | SDK de Anthropic | nuevo |
+| `herramientas/ares` | ARES | nuevo |
 | `herramientas/arize-phoenix` | Arize Phoenix | nuevo |
+| `herramientas/byaldi` | Byaldi | nuevo |
 | `herramientas/chroma` | Chroma | nuevo |
 | `herramientas/claude-agent-sdk` | Claude Agent SDK | nuevo |
 | `herramientas/claude-code` | Claude Code | nuevo |
@@ -468,6 +536,8 @@
 | `herramientas/deepeval` | DeepEval | nuevo |
 | `herramientas/docling` | Docling | nuevo |
 | `herramientas/dspy` | DSPy | nuevo |
+| `herramientas/elasticsearch` | Elasticsearch | nuevo |
+| `herramientas/faiss` | FAISS | nuevo |
 | `herramientas/google-adk` | Google ADK | nuevo |
 | `herramientas/goose` | goose | nuevo |
 | `herramientas/haystack` | Haystack | nuevo |
@@ -477,89 +547,128 @@
 | `herramientas/langchain` | LangChain | nuevo |
 | `herramientas/langfuse` | Langfuse | nuevo |
 | `herramientas/langgraph` | LangGraph | nuevo |
+| `herramientas/lightrag` | LightRAG | nuevo |
 | `herramientas/litellm` | LiteLLM | nuevo |
 | `herramientas/llama-cpp` | llama.cpp | nuevo |
 | `herramientas/llama-guard` | Llama Guard | nuevo |
 | `herramientas/llamaindex` | LlamaIndex | nuevo |
+| `herramientas/llamaparse` | LlamaParse | nuevo |
 | `herramientas/lm-studio` | LM Studio | nuevo |
+| `herramientas/marker` | marker | nuevo |
+| `herramientas/markitdown` | MarkItDown | nuevo |
 | `herramientas/mastra` | Mastra | nuevo |
 | `herramientas/mcp-sdks` | SDK de MCP | nuevo |
 | `herramientas/microsoft-agent-framework` | Microsoft Agent Framework | nuevo |
+| `herramientas/microsoft-graphrag` | GraphRAG de Microsoft | nuevo |
+| `herramientas/milvus` | Milvus | nuevo |
+| `herramientas/mineru` | MinerU | nuevo |
+| `herramientas/neo4j` | Neo4j | nuevo |
 | `herramientas/ollama` | Ollama | nuevo |
 | `herramientas/open-webui` | Open WebUI | nuevo |
 | `herramientas/openai-agents-sdk` | OpenAI Agents SDK | nuevo |
 | `herramientas/opencode` | OpenCode | nuevo |
 | `herramientas/openhands` | OpenHands | nuevo |
+| `herramientas/opensearch` | OpenSearch | nuevo |
 | `herramientas/pgvector` | pgvector | nuevo |
 | `herramientas/promptfoo` | promptfoo | nuevo |
 | `herramientas/pydantic-ai` | Pydantic AI | nuevo |
 | `herramientas/qdrant` | Qdrant | nuevo |
 | `herramientas/ragas` | Ragas | nuevo |
+| `herramientas/ranx` | ranx | nuevo |
+| `herramientas/semantic-router` | semantic-router | nuevo |
 | `herramientas/smolagents` | smolagents | nuevo |
 | `herramientas/strands-agents` | Strands Agents | nuevo |
+| `herramientas/trulens` | TruLens | nuevo |
+| `herramientas/turbopuffer` | turbopuffer | nuevo |
+| `herramientas/unstructured` | Unstructured | nuevo |
 | `herramientas/vercel-ai-sdk` | AI SDK de Vercel | nuevo |
+| `herramientas/vespa` | Vespa | nuevo |
 | `herramientas/vllm` | vLLM | nuevo |
+| `herramientas/weaviate` | Weaviate | nuevo |
 
-## biblioteca/  ·  28 archivos
+## biblioteca/  ·  45 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
+| `biblioteca/alucinaciones-en-herramientas-juridicas` | ¿Sin alucinaciones? Herramientas jurídicas con RAG (Magesh et al., 2024) | nuevo |
 | `biblioteca/atencion-bahdanau` | La atención en traducción automática (Bahdanau, Cho y Bengio, 2014) | nuevo |
 | `biblioteca/attention-is-all-you-need` | Attention Is All You Need (Vaswani et al., 2017) | nuevo |
 | `biblioteca/backpropagation` | Aprender representaciones con backpropagation (Rumelhart, Hinton y Williams, 1986) | nuevo |
+| `biblioteca/bright` | BRIGHT (Su et al., 2024) | nuevo |
+| `biblioteca/browsecomp-plus` | BrowseComp-Plus (Chen et al., 2025) | nuevo |
 | `biblioteca/building-effective-agents` | Building effective agents (Anthropic, 2024) | nuevo |
 | `biblioteca/camel` | CaMeL: derrotar la inyección por diseño (Debenedetti et al., 2025) | nuevo |
 | `biblioteca/chain-of-thought` | Chain-of-thought prompting (Wei et al., 2022) | nuevo |
+| `biblioteca/clasheval` | ClashEval (Wu, Wu y Zou, 2024) | nuevo |
+| `biblioteca/colpali` | ColPali (Faysse et al., 2024) | nuevo |
 | `biblioteca/constitutional-ai` | Constitutional AI (Bai et al., 2022) | nuevo |
 | `biblioteca/context-engineering-anthropic` | Effective context engineering for AI agents (Anthropic, 2025) | nuevo |
 | `biblioteca/context-rot` | Context rot (Chroma, 2025) | nuevo |
+| `biblioteca/contexto-suficiente` | Sufficient Context (Joren et al., 2024) | nuevo |
+| `biblioteca/contextual-retrieval` | Introducing Contextual Retrieval (Anthropic, 2024) | nuevo |
+| `biblioteca/corrective-rag` | Corrective RAG (Yan et al., 2024) | nuevo |
 | `biblioteca/deepseek-r1` | DeepSeek-R1: razonamiento con aprendizaje por refuerzo (2025) | nuevo |
 | `biblioteca/demystifying-evals` | Demystifying evals for AI agents (Anthropic, 2026) | nuevo |
 | `biblioteca/ears` | EARS: requisitos sin ambigüedad (Mavin et al., 2009) | nuevo |
 | `biblioteca/effective-harnesses` | Effective harnesses for long-running agents (Anthropic, 2025) | nuevo |
 | `biblioteca/el-perceptron` | El perceptrón (Rosenblatt, 1958) | nuevo |
 | `biblioteca/gpt-3-few-shot` | Los modelos de lenguaje aprenden con pocos ejemplos (GPT-3, 2020) | nuevo |
+| `biblioteca/graphrag-local-a-global` | From Local to Global, GraphRAG (Edge et al., 2024) | nuevo |
 | `biblioteca/harness-engineering-openai` | Harness engineering (OpenAI, 2026) | nuevo |
 | `biblioteca/index` | Biblioteca | nuevo |
 | `biblioteca/instructgpt` | InstructGPT: seguir instrucciones con feedback humano (Ouyang et al., 2022) | nuevo |
 | `biblioteca/inyeccion-indirecta-greshake` | Not what you've signed up for: inyección indirecta (Greshake et al., 2023) | nuevo |
 | `biblioteca/leyes-de-escalado-y-chinchilla` | Leyes de escalado y Chinchilla (Kaplan 2020, Hoffmann 2022) | nuevo |
+| `biblioteca/limites-de-los-embeddings` | Los límites teóricos de los embeddings (Weller et al., 2025) | nuevo |
 | `biblioteca/llm-as-a-judge` | Judging LLM-as-a-Judge (Zheng et al., 2023) | nuevo |
 | `biblioteca/lost-in-the-middle` | Lost in the Middle (Liu et al., 2023) | nuevo |
 | `biblioteca/lstm` | Long Short-Term Memory (Hochreiter y Schmidhuber, 1997) | nuevo |
 | `biblioteca/multi-agent-research-system` | Cómo construyó Anthropic su sistema multiagente de investigación (2025) | nuevo |
 | `biblioteca/patrones-contra-inyeccion` | Patrones de diseño para agentes seguros (Beurer-Kellner et al., 2025) | nuevo |
+| `biblioteca/rag-frente-a-fine-tuning` | ¿Ajuste fino o recuperación? (Ovadia et al., 2024) | nuevo |
 | `biblioteca/rag-lewis-2020` | Retrieval-Augmented Generation (Lewis et al., 2020) | nuevo |
+| `biblioteca/raptor` | RAPTOR (Sarthi et al., 2024) | nuevo |
 | `biblioteca/react` | ReAct: razonar y actuar (Yao et al., 2022) | nuevo |
+| `biblioteca/reciprocal-rank-fusion` | Reciprocal Rank Fusion (Cormack, Clarke y Büttcher, 2009) | nuevo |
+| `biblioteca/search-r1` | Search-R1 (Jin et al., 2025) | nuevo |
+| `biblioteca/self-rag` | Self-RAG (Asai et al., 2023) | nuevo |
+| `biblioteca/seven-failure-points` | Seven Failure Points (Barnett et al., 2024) | nuevo |
+| `biblioteca/survey-rag-gao` | RAG for Large Language Models, el survey (Gao et al., 2023) | nuevo |
 | `biblioteca/toolformer` | Toolformer (Schick et al., 2023) | nuevo |
 
-## problemas/  ·  17 archivos
+## problemas/  ·  22 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
 | `problemas/conflictos-al-integrar-en-paralelo` | Conflictos al integrar features hechas en paralelo | nuevo |
 | `problemas/contexto-saturado-en-sesiones-largas` | Sesiones largas: el agente olvida y se contradice | nuevo |
+| `problemas/el-agente-de-busqueda-se-conforma-pronto` | El agente de búsqueda se conforma pronto | nuevo |
 | `problemas/el-agente-no-para` | El agente no para nunca | nuevo |
 | `problemas/el-agente-repite-la-misma-herramienta` | El agente repite la misma herramienta en bucle | nuevo |
 | `problemas/el-hook-bloquea-todo` | Mi hook bloquea todo (o nada) | nuevo |
 | `problemas/el-modelo-ignora-instrucciones` | El modelo ignora mis instrucciones | nuevo |
 | `problemas/el-rag-encuentra-pero-responde-mal` | El RAG recupera bien pero responde mal | nuevo |
+| `problemas/el-rag-falla-con-codigos-y-siglas` | El RAG falla con códigos y siglas | nuevo |
+| `problemas/el-rag-mezcla-fuentes-contradictorias` | El RAG mezcla fuentes contradictorias | nuevo |
 | `problemas/el-rag-no-encuentra-el-documento` | El RAG no encuentra el documento que existe | nuevo |
+| `problemas/el-rag-responde-con-informacion-obsoleta` | El RAG responde con información obsoleta | nuevo |
 | `problemas/error-429-limite-de-tasa` | Error 429: demasiadas peticiones | nuevo |
 | `problemas/index` | Problemas frecuentes | nuevo |
 | `problemas/json-invalido-del-modelo` | El modelo devuelve JSON inválido | nuevo |
 | `problemas/la-cache-no-se-aprovecha` | El prompt caching no ahorra nada | nuevo |
 | `problemas/langgraph-no-reanuda-tras-interrupt` | LangGraph no reanuda tras un interrupt | nuevo |
+| `problemas/las-citas-no-respaldan-la-respuesta` | Las citas no respaldan la respuesta | nuevo |
 | `problemas/modelo-local-no-llama-herramientas` | Mi modelo local no llama a las herramientas | nuevo |
 | `problemas/respuesta-cortada-por-max-tokens` | La respuesta se corta a medias | nuevo |
 | `problemas/servidor-mcp-no-aparece` | El servidor MCP no aparece en el cliente | nuevo |
 | `problemas/tool-result-sin-tool-use` | Error 400: tool_result sin su tool_use | nuevo |
 
-## glosario/  ·  158 archivos
+## glosario/  ·  202 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
 | `glosario/a2a` | A2A | nuevo |
+| `glosario/abstencion` | Abstención | nuevo |
 | `glosario/aceptacion-ejecutable` | Aceptación ejecutable | nuevo |
 | `glosario/agent-card` | Agent Card | nuevo |
 | `glosario/agente` | Agente |  |
@@ -578,30 +687,49 @@
 | `glosario/bm25` | BM25 |  |
 | `glosario/bucle-agentico` | Bucle agéntico |  |
 | `glosario/bucle-ralph` | Bucle Ralph | nuevo |
+| `glosario/busqueda-agentica` | Búsqueda agéntica | nuevo |
+| `glosario/busqueda-dispersa-aprendida` | Búsqueda dispersa aprendida | nuevo |
+| `glosario/busqueda-federada` | Búsqueda federada | nuevo |
 | `glosario/busqueda-hibrida` | Búsqueda híbrida |  |
+| `glosario/cache-semantica` | Caché semántica | nuevo |
 | `glosario/cadena-de-pensamiento` | Cadena de pensamiento |  |
+| `glosario/cag` | CAG (Cache-Augmented Generation) | nuevo |
 | `glosario/canario-de-contexto` | Canario de contexto | nuevo |
+| `glosario/capa-semantica` | Capa semántica | nuevo |
 | `glosario/carga-diferida-de-herramientas` | Carga diferida de herramientas | nuevo |
 | `glosario/checkpointer` | Checkpointer | nuevo |
 | `glosario/chunking` | Chunking |  |
+| `glosario/chunking-por-proposiciones` | Chunking por proposiciones | nuevo |
 | `glosario/claude-md` | CLAUDE.md | nuevo |
+| `glosario/colpali` | ColPali | nuevo |
 | `glosario/compactacion` | Compactación |  |
+| `glosario/compresion-de-contexto` | Compresión de contexto | nuevo |
+| `glosario/conflicto-de-conocimiento` | Conflicto de conocimiento | nuevo |
 | `glosario/conjunto-de-evaluacion` | Conjunto de evaluación |  |
 | `glosario/contaminacion-de-benchmark` | Contaminación de benchmark | nuevo |
 | `glosario/context-rot` | Context rot | nuevo |
 | `glosario/contexto-largo` | Contexto largo |  |
+| `glosario/contexto-suficiente` | Contexto suficiente | nuevo |
 | `glosario/convenciones-genai-otel` | Convenciones GenAI de OpenTelemetry | nuevo |
+| `glosario/crag` | CRAG | nuevo |
 | `glosario/cross-encoder` | Cross-encoder | nuevo |
 | `glosario/cuantizacion` | Cuantización | nuevo |
+| `glosario/cuantizacion-binaria` | Cuantización binaria | nuevo |
 | `glosario/cuantizacion-de-producto` | Cuantización de producto | nuevo |
 | `glosario/decodificacion-restringida` | Decodificación restringida | nuevo |
+| `glosario/deduplicacion` | Deduplicación | nuevo |
+| `glosario/deep-research` | Deep research | nuevo |
 | `glosario/descenso-del-gradiente` | Descenso del gradiente | nuevo |
 | `glosario/destilacion` | Destilación |  |
 | `glosario/deteccion-de-turno` | Detección de fin de turno | nuevo |
+| `glosario/diskann` | DiskANN | nuevo |
 | `glosario/divulgacion-progresiva` | Divulgación progresiva | nuevo |
+| `glosario/documento-padre` | Documento padre | nuevo |
 | `glosario/ears` | EARS | nuevo |
 | `glosario/ejecucion-duradera` | Ejecución duradera | nuevo |
 | `glosario/embeddings` | Embeddings |  |
+| `glosario/entropia-semantica` | Entropía semántica | nuevo |
+| `glosario/envenenamiento-de-corpus` | Envenenamiento del corpus | nuevo |
 | `glosario/envenenamiento-de-herramientas` | Envenenamiento de herramientas | nuevo |
 | `glosario/esfuerzo` | Esfuerzo (effort) |  |
 | `glosario/evals` | Evals |  |
@@ -615,6 +743,7 @@
 | `glosario/funcion-de-perdida` | Función de pérdida | nuevo |
 | `glosario/function-calling` | Function calling |  |
 | `glosario/gguf` | GGUF | nuevo |
+| `glosario/grafo-de-conocimiento` | Grafo de conocimiento | nuevo |
 | `glosario/grafo-de-estado` | Grafo de estado | nuevo |
 | `glosario/graphrag` | GraphRAG | nuevo |
 | `glosario/grounding` | Grounding |  |
@@ -630,6 +759,7 @@
 | `glosario/index` | Glosario |  |
 | `glosario/inferencia-local` | Inferencia local | nuevo |
 | `glosario/interaccion-tardia` | Interacción tardía | nuevo |
+| `glosario/inversion-de-embeddings` | Inversión de embeddings | nuevo |
 | `glosario/inyeccion-de-prompt` | Inyección de prompt |  |
 | `glosario/ivf` | IVF | nuevo |
 | `glosario/kv-cache` | KV cache | nuevo |
@@ -640,6 +770,7 @@
 | `glosario/llm` | LLM |  |
 | `glosario/lost-in-the-middle` | Lost in the middle | nuevo |
 | `glosario/managed-agents` | Managed Agents | nuevo |
+| `glosario/matryoshka` | Matryoshka (MRL) | nuevo |
 | `glosario/max-tokens` | max_tokens |  |
 | `glosario/mcp` | MCP |  |
 | `glosario/memoria` | Memoria |  |
@@ -648,55 +779,76 @@
 | `glosario/mezcla-de-expertos` | Mezcla de expertos | nuevo |
 | `glosario/middleware` | Middleware de agente | nuevo |
 | `glosario/minimo-privilegio` | Mínimo privilegio |  |
+| `glosario/mmr` | MMR | nuevo |
 | `glosario/modelo-de-razonamiento` | Modelo de razonamiento | nuevo |
 | `glosario/modelo-fundacional` | Modelo fundacional | nuevo |
 | `glosario/modelo-juez` | Modelo juez |  |
 | `glosario/modelo-simulado` | Modelo simulado | nuevo |
 | `glosario/mrr` | MRR | nuevo |
 | `glosario/mrtr` | MRTR | nuevo |
+| `glosario/mteb` | MTEB | nuevo |
 | `glosario/multi-hop` | Pregunta multi-hop | nuevo |
 | `glosario/multi-tenant` | Multi-tenant | nuevo |
+| `glosario/muvera` | MUVERA | nuevo |
+| `glosario/naive-rag` | RAG naive | nuevo |
 | `glosario/ndcg` | NDCG | nuevo |
+| `glosario/negativos-dificiles` | Negativos difíciles | nuevo |
 | `glosario/observabilidad` | Observabilidad |  |
+| `glosario/ocr` | OCR | nuevo |
 | `glosario/ola` | Ola | nuevo |
 | `glosario/open-source-ai` | Open source AI | nuevo |
 | `glosario/orquestador` | Orquestador |  |
 | `glosario/parametros` | Parámetros | nuevo |
+| `glosario/parsing` | Parsing de documentos | nuevo |
 | `glosario/pass-k` | pass@k y pass^k | nuevo |
 | `glosario/perceptron` | Perceptrón | nuevo |
 | `glosario/pesos-abiertos` | Pesos abiertos | nuevo |
 | `glosario/plantilla-de-chat` | Plantilla de chat | nuevo |
+| `glosario/precision-at-k` | Precision@K | nuevo |
 | `glosario/preentrenamiento` | Preentrenamiento | nuevo |
 | `glosario/presupuesto-de-tarea` | Presupuesto de tarea | nuevo |
 | `glosario/prompt` | Prompt |  |
 | `glosario/prompt-caching` | Prompt caching |  |
 | `glosario/prompt-de-sistema` | Prompt de sistema |  |
 | `glosario/puerta-humana` | Puerta humana | nuevo |
+| `glosario/rabitq` | RaBitQ | nuevo |
 | `glosario/rag` | RAG |  |
+| `glosario/rag-adaptativo` | RAG adaptativo | nuevo |
 | `glosario/rag-agentico` | RAG agéntico | nuevo |
+| `glosario/rag-fusion` | RAG-Fusion | nuevo |
+| `glosario/rag-modular` | RAG modular | nuevo |
+| `glosario/raptor` | RAPTOR | nuevo |
 | `glosario/razonamiento-extendido` | Razonamiento extendido |  |
 | `glosario/react` | ReAct |  |
 | `glosario/recall-at-k` | Recall@K | nuevo |
 | `glosario/rechazo` | Rechazo (refusal) | nuevo |
 | `glosario/recuperacion-contextual` | Recuperación contextual |  |
+| `glosario/recuperacion-generativa` | Recuperación generativa | nuevo |
 | `glosario/red-neuronal` | Red neuronal | nuevo |
 | `glosario/reescritura-de-consulta` | Reescritura de consulta | nuevo |
 | `glosario/regla-de-dos` | Regla de dos | nuevo |
 | `glosario/reranking` | Reranking |  |
 | `glosario/rlhf` | RLHF | nuevo |
+| `glosario/router-semantico` | Router semántico | nuevo |
 | `glosario/rrf` | RRF | nuevo |
 | `glosario/rug-pull` | Rug pull | nuevo |
 | `glosario/salida-estructurada` | Salida estructurada |  |
 | `glosario/sandbox` | Sandbox |  |
 | `glosario/sdd` | SDD | nuevo |
+| `glosario/self-query` | Self-query (auto-recuperación) | nuevo |
+| `glosario/self-rag` | Self-RAG | nuevo |
 | `glosario/servidor-mcp` | Servidor MCP |  |
 | `glosario/similitud-coseno` | Similitud coseno |  |
+| `glosario/sistema-multiagente` | Sistema multiagente | nuevo |
 | `glosario/skill` | Skill | nuevo |
 | `glosario/sobreajuste` | Sobreajuste | nuevo |
+| `glosario/spotlighting` | Spotlighting | nuevo |
+| `glosario/step-back` | Step-back prompting | nuevo |
 | `glosario/stop-reason` | Stop reason |  |
 | `glosario/streaming` | Streaming |  |
 | `glosario/subagente` | Subagente |  |
 | `glosario/temperatura` | Temperatura |  |
+| `glosario/text-to-sql` | Text-to-SQL | nuevo |
 | `glosario/tipos-de-memoria` | Memoria episódica, semántica y procedimental | nuevo |
 | `glosario/token` | Token |  |
 | `glosario/tokenizador` | Tokenizador |  |
@@ -718,20 +870,23 @@
 | `glosario/worktree` | Worktree | nuevo |
 | `glosario/zero-shot` | Zero-shot |  |
 
-## radar/  ·  27 archivos
+## radar/  ·  30 archivos
 
 | Ruta | Título | Estado |
 |---|---|---|
+| `radar/2026-05-05-gemini-file-search-multimodal` | File Search de Gemini busca en imágenes y cita la página | nuevo |
 | `radar/2026-07-02-uso-del-ordenador-en-sandbox` | Uso del ordenador: siempre en sandbox |  |
 | `radar/2026-07-14-subagentes-para-buscar` | Subagentes para buscar en paralelo |  |
 | `radar/2026-07-21-prompt-caching-palanca-de-coste` | El prompt caching es la primera palanca de coste |  |
 | `radar/2026-07-28-agentes-de-larga-duracion` | Agentes que trabajan horas: checkpoints y estado |  |
 | `radar/2026-08-11-salidas-estructuradas-garantizadas` | Salidas estructuradas garantizadas por esquema |  |
 | `radar/2026-08-25-razonamiento-adaptativo` | El razonamiento pasa a ser adaptativo |  |
+| `radar/2026-08-26-cierra-la-assistants-api` | Cierra la Assistants API de OpenAI: qué pasa con tu file search | nuevo |
 | `radar/2026-09-08-mcp-forma-estandar` | MCP se asienta como forma estándar de conectar herramientas |  |
 | `radar/2026-09-22-contexto-largo-no-sustituye-recuperacion` | Ventanas de contexto enormes: no sustituyen a la recuperación |  |
 | `radar/2026-10-06-evals-continuas-en-ci` | Las evals pasan del notebook al CI |  |
 | `radar/2026-10-20-inyeccion-por-herramientas` | La inyección de prompt llega por las herramientas |  |
+| `radar/2026-10-21-cohere-rerank-5` | Cohere Rerank 5: puntuaciones calibradas y solo los pasajes que importan | nuevo |
 | `radar/2026-10-22-arnes-de-codex-en-abierto` | El arnés de Codex se publica en abierto | nuevo |
 | `radar/2026-10-22-harness-engineering` | El arnés pasa a ser una disciplina | nuevo |
 | `radar/2026-10-23-api-2026-10-21-sin-temperatura` | La API de Claude estrena versión y se despide de temperature | nuevo |
@@ -782,3 +937,11 @@
 | `boletin/001` | Boletín n.º 1 · Bienvenida |  |
 | `boletin/002` | Boletín n.º 2 · Contexto justo |  |
 | `boletin/index` | Boletín |  |
+
+
+## comunidad/  ·  2 archivos
+
+| Ruta | Título | Estado |
+|---|---|---|
+| `comunidad/index` | Comunidad | borrador |
+| `comunidad/proyecto-de-ejemplo` | Proyecto de ejemplo | borrador |
