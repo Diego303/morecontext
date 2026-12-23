@@ -1,0 +1,34 @@
+---
+// Fichas de las 18 piezas del plano. Sin JS se leen todas en lista; con JS, los botones (y las piezas del diagrama)
+// abren una sola, que enlaza a su subpágina si está publicada.
+import { NODOS, type IdNodo } from '../../lib/rag/plano';
+import { FAM_RAG } from '../../lib/rag/familias';
+import { publicados, urlDe } from '../../lib/contenido';
+
+const paginas = new Map((await publicados('rag')).map((e) => [e.id, e]));
+const ids = Object.keys(NODOS) as IdNodo[];
+---
+<div class="hz-comps rg-comps" role="group" aria-label="Piezas del diagrama: abre su ficha" data-pagefind-ignore>
+  {ids.map((id) => (
+    <button type="button" data-comp={id} aria-controls={`pieza-${id}`} aria-expanded="false"><i style={`background:${FAM_RAG[NODOS[id].f].css}`} aria-hidden="true"></i>{NODOS[id].n}</button>
+  ))}
+</div>
+<div class="rg-piezas" data-piezas>
+  <h3 class="rg-piezas-h">Las piezas, una a una</h3>
+  <ul>
+    {ids.map((id) => {
+      const n = NODOS[id], e = paginas.get(n.pagina);
+      return (
+        <li class="rg-pieza" id={`pieza-${id}`} data-pieza={id} style={`--gl:${FAM_RAG[n.f].css}`}>
+          <div class="fr-h">
+            <i aria-hidden="true"></i><h4>{n.n}</h4>
+            <span class="fr-f">{FAM_RAG[n.f].n.toLowerCase()}</span>
+            <button type="button" class="fr-x" data-cerrar hidden aria-label={`Cerrar la ficha de ${n.n}`}>✕</button>
+          </div>
+          <p>{n.texto}</p>
+          {e && <a class="link fr-r" href={urlDe(e)}>Más en «{e.data.titulo}»</a>}
+        </li>
+      );
+    })}
+  </ul>
+</div>

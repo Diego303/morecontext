@@ -7,7 +7,14 @@ import { urlDeArchivo } from '../lib/rutas.mjs';
 
 const ES_PROD = process.env.NODE_ENV === 'production';
 const RE = /(!?)\[\[([^\]|#]+)(#[^\]|]+)?(?:\|([^\]]+))?\]\]/g;
+// Inicio de un wikilink con texto cuyo cierre «]]» está en otro nodo: «[[ruta|», «[[ruta#ancla|texto »…
+const RE_ABRE = /\[\[([^\]|#[]+)(#[^\]|[]+)?\|([^\][]*)$/;
 const anclaASlug = (a) => '#' + new GithubSlugger().slug(a.replace(/^#/, ''));
+/** Entrada de destino, o null si no existe (en producción, un enlace a un borrador se muestra como «aún no existe»). */
+function destinoDe(destino) {
+  const encontrado = resolverWikilink(destino);
+  return encontrado && !(ES_PROD && encontrado.estado === 'borrador') ? encontrado : null;
+}
 
 export default function remarkWikilinks() {
   return (tree, file) => {
@@ -22,7 +29,41 @@ export default function remarkWikilinks() {
       node.url = urlDeArchivo(rel) + (ancla ? anclaASlug(ancla) : '');
     });
 
-    // 2) Wikilinks dentro de texto (no dentro de enlaces ni código)
+    // 2) Wikilinks cuyo texto lleva formato: [[ruta|`código`]]. El código en línea parte el texto en varios nodos,
+    //    así que el inicio «[[ruta|» y el cierre «]]» quedan en hermanos distintos: se unen en un solo enlace.
+    visit(tree, (n) => Array.isArray(n.children) && n.type !== 'link', (padre) => {
+      const hijos = padre.children;
+      for (let i = 0; i < hijos.length; i++) {
+        const a = hijos[i];
+        const m = a.type === 'text' ? a.value.match(RE_ABRE) : null;
+        if (!m || a.value[m.index - 1] === '!') continue;
+        let j = i + 1, ok = false;
+        for (; j < hijos.length; j++) {
+          const h = hijos[j];
+          if (h.type === 'text') {
+            const k = h.value.indexOf(']]');
+            if (k >= 0) { ok = !h.value.slice(0, k).includes('[['); break; }
+            if (h.value.includes('[[')) break;
+          } else if (h.type === 'link' || h.type === 'break') break;
+        }
+        if (!ok) continue;
+        const [, destino, ancla, prefijo] = m;
+        const cierre = hijos[j], k = cierre.value.indexOf(']]');
+        const dentro = [...(prefijo ? [{ type: 'text', value: prefijo }] : []), ...hijos.slice(i + 1, j),
+          ...(k > 0 ? [{ type: 'text', value: cierre.value.slice(0, k) }] : [])];
+        const r = destinoDe(destino);
+        if (!r) file.message(`Wikilink sin destino: [[${destino}]]`, a);
+        const enlace = r
+          ? { type: 'link', url: r.url + (ancla ? anclaASlug(ancla) : ''), data: { hProperties: { className: ['wikilink'] } }, children: dentro }
+          : { type: 'emphasis', data: { hName: 'span', hProperties: { className: ['wikilink', 'wikilink--roto'], title: `Aún no existe: ${destino}` } }, children: dentro };
+        const antes = a.value.slice(0, m.index), despues = cierre.value.slice(k + 2);
+        const nuevos = [...(antes ? [{ type: 'text', value: antes }] : []), enlace, ...(despues ? [{ type: 'text', value: despues }] : [])];
+        hijos.splice(i, j - i + 1, ...nuevos);
+        i += antes ? 1 : 0;
+      }
+    });
+
+    // 3) Wikilinks dentro de texto (no dentro de enlaces ni código)
     visit(tree, 'text', (node, index, parent) => {
       if (!parent || index === undefined || parent.type === 'link' || !node.value.includes('[[')) return;
       const nuevos = [];
@@ -37,9 +78,7 @@ export default function remarkWikilinks() {
           const relImg = path.relative(path.dirname(file.path ?? RAIZ_CONTENIDO), absImg).replace(/\\/g, '/');
           nuevos.push({ type: 'image', url: relImg.startsWith('.') ? relImg : './' + relImg, alt: alias?.trim() ?? '' });
         } else {
-          const encontrado = resolverWikilink(destino);
-          // en producción, un enlace a un borrador se muestra como «aún no existe»
-          const r = encontrado && !(ES_PROD && encontrado.estado === 'borrador') ? encontrado : null;
+          const r = destinoDe(destino);
           const texto = alias?.trim() || r?.titulo || destino.trim();
           if (r) {
             nuevos.push({ type: 'link', url: r.url + (ancla ? anclaASlug(ancla) : ''),

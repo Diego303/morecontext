@@ -19,11 +19,11 @@ export interface Arquitectura { contenido: string; viewBox: string; datos: Datos
 
 const RAD: Record<string, number> = { puerta: .9, barrera: .9, semaforo: .9, terminal: .9, conector: .9, lista: .9, cruce: .7, cerebro: .95, archivos: 1.0, rack: .75, discos: .8, persona: .45 };
 
-const CEREBRO = `<path class="cer-c" d="M-26,6 C-30,-6 -24,-20 -12,-22 C-8,-28 4,-29 10,-24 C20,-26 29,-16 27,-6 C32,2 27,12 18,13 C15,19 6,20 2,16 C-2,21 -12,20 -14,14 C-24,16 -29,12 -26,6 Z"/>`
+export const CEREBRO = `<path class="cer-c" d="M-26,6 C-30,-6 -24,-20 -12,-22 C-8,-28 4,-29 10,-24 C20,-26 29,-16 27,-6 C32,2 27,12 18,13 C15,19 6,20 2,16 C-2,21 -12,20 -14,14 C-24,16 -29,12 -26,6 Z"/>`
   + '<path class="cer-s" d="M-15,-10 C-9,-15 -3,-12 -1,-6 M2,-18 C6,-12 12,-12 16,-16 M-21,2 C-15,-3 -9,1 -5,6 M5,2 C11,-3 17,0 21,4 M-1,-6 C-3,0 -1,6 3,9"/>'
   + '<path class="cer-c tallo" d="M5,16 C6,21 8,25 11,27"/>'
   + '<circle class="cer-n" cx="-12" cy="-8" r="1.8"/><circle class="cer-n" cx="9" cy="-12" r="1.8"/><circle class="cer-n" cx="-6" cy="8" r="1.8"/><circle class="cer-n" cx="14" cy="4" r="1.8"/>';
-const PORTAPAPELES = '<rect class="cl-b" x="-13" y="-16" width="26" height="33" rx="2"/><rect class="cl-c" x="-6" y="-19" width="12" height="6" rx="1.5"/>'
+export const PORTAPAPELES = '<rect class="cl-b" x="-13" y="-16" width="26" height="33" rx="2"/><rect class="cl-c" x="-6" y="-19" width="12" height="6" rx="1.5"/>'
   + [0, 1, 2].map((i) => `<rect class="cl-x" x="-8.5" y="${-8 + i * 8}" width="4.5" height="4.5" rx=".8"/><path class="cl-t" pathLength="1" d="M-8,${-5.5 + i * 8} l1.6,1.6 l3,-3.6"/><line class="cl-l" x1="-1" x2="${8 - (i % 2) * 3}" y1="${-5.7 + i * 8}" y2="${-5.7 + i * 8}"/>`).join('');
 const SEMAFORO = '<rect class="sem-b" x="-7.5" y="-21" width="15" height="40" rx="3"/><circle class="luz4 deny" cx="0" cy="-11.5" r="4"/><circle class="luz4 ask" cx="0" cy="-1" r="4"/><circle class="luz4 allow" cx="0" cy="9.5" r="4"/>';
 

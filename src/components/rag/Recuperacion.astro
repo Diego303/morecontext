@@ -1,0 +1,49 @@
+---
+// Recuperar: el escalón de la recuperación contextual, quién acierta qué y una calculadora de RRF.
+// La calculadora trae en el HTML el resultado del ejemplo; rag-portada.ts lo recalcula al cambiar los campos.
+import { CONTEXTUAL, MATRIZ, RRF, rrf } from '../../lib/rag/datos/portada';
+import { F } from '../../lib/rag/datos/fuentes';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const coma = (v: number, d = 4) => v.toFixed(d).replace('.', ',');
+const MARCA: Record<number, [string, string, string]> = { 1: ['si', '✓', 'acierta'], 0: ['no', '✕', 'falla'], 0.5: ['me', '~', 'irregular'] };
+---
+<Seccion mas="recuperacion" n="05" titulo="Recuperar: dos señales y una fusión" lead="Los embeddings entienden paráfrasis; BM25 acierta códigos, siglas y nombres. Fallan en casos distintos, así que se combinan. Cada escalón de la recuperación contextual de Anthropic reduce más los fallos.">
+  <div class="rg-rec">
+    <div class="card">
+      <h3>Recuperación contextual, por escalones</h3>
+      <p class="rg-sub">Reducción de la tasa de fallo de recuperación (top-20) frente a embeddings simples, en las pruebas de Anthropic</p>
+      <div class="rg-barras">
+        {CONTEXTUAL.map(([n, v], i) => (
+          <div class="rg-barra"><span class="bn">{n}</span><span class="bt" aria-hidden="true"><i class:list={{ y: i === CONTEXTUAL.length - 1 }} style={`width:${v}%; --d:${i * 120}ms`}></i></span><b>−{v} %</b></div>
+        ))}
+      </div>
+      <Fuentes lista={[F.contextual]} />
+    </div>
+    <div class="card">
+      <h3>Quién acierta qué</h3>
+      <table class="rg-matriz">
+        <caption class="sr-only">Aciertos de la búsqueda densa y de la léxica (BM25) según el tipo de consulta</caption>
+        <thead><tr><th scope="col">caso</th><th scope="col">densa</th><th scope="col">BM25</th></tr></thead>
+        <tbody>
+          {MATRIZ.map(([c, a, b]) => (
+            <tr><th scope="row">{c}</th>{[a, b].map((v) => { const [cls, s, t] = MARCA[v]; return <td><b class={cls} aria-hidden="true">{s}</b><span class="sr-only">{t}</span></td>; })}</tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="hz-fuente">✓ acierta · ✕ falla · ~ irregular. Tendencias generales: compruébalas con tus consultas.</p>
+    </div>
+    <div class="card" data-rrf>
+      <h3>Calculadora RRF</h3>
+      <p class="rg-sub">Puntuación de un documento según su posición en cada lista, con k = {RRF.k}</p>
+      <div class="rg-rrf-in">
+        <label>Posición en BM25 <input type="number" min="1" max="1000" value={RRF.a} inputmode="numeric" data-rrf-a /></label>
+        <label>Posición en densa <input type="number" min="1" max="1000" value={RRF.b} inputmode="numeric" data-rrf-b /></label>
+      </div>
+      <p class="rg-rrf-out" aria-live="polite"><span data-rrf-f>1/({RRF.k}+{RRF.a}) + 1/({RRF.k}+{RRF.b}) =</span> <b data-rrf-s>{coma(rrf(RRF.a, RRF.b))}</b></p>
+      <p class="rg-sub">Solo cuentan las posiciones, no las puntuaciones: no hay que calibrar escalas distintas. Sus autores vieron que k = 60 estaba cerca del óptimo y que la elección no era crítica.</p>
+      <Fuentes lista={[F.rrf]} />
+    </div>
+  </div>
+</Seccion>

@@ -1,0 +1,52 @@
+---
+// Subpáginas de /rag/: lectura con migas, el plano de la arquitectura arriba (piezas de la página resaltadas, según
+// PIEZAS_PAGINA de rag/plano.ts), consultas, anterior y siguiente.
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import LecturaLayout from '../../layouts/LecturaLayout.astro';
+import Paginador from '../../components/entrada/Paginador.astro';
+import Consultas from '../../components/entrada/Consultas.astro';
+import HarnessDefs from '../../components/harness/HarnessDefs.astro';
+import { porOrden, publicados, urlDe, vecinos } from '../../lib/contenido';
+import { ldArticulo } from '../../lib/jsonld';
+import { construirRag } from '../../lib/rag/arquitectura';
+import { PIEZAS_PAGINA } from '../../lib/rag/plano';
+import { icoRag } from '../../lib/rag/glifos';
+import '../../styles/harness-diagrama.css';
+import '../../styles/rag-diagrama.css';
+
+export const getStaticPaths = (async () => {
+  const todos = (await publicados('rag')).sort(porOrden);
+  return todos.map((e) => ({ params: { slug: e.id }, props: { e, ...vecinos(todos, e.id) } }));
+}) satisfies GetStaticPaths;
+
+const { e, anterior, siguiente } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+const { Content, headings } = await render(e);
+
+const A = construirRag({ S: 14, rotulos: false });
+const marcadas: string[] = PIEZAS_PAGINA[e.id] ?? [];
+const conMarca = marcadas.reduce((h, id) => h.replace(new RegExp(`<g class="n4 (t-[a-z]+)"([^>]*?)data-id="${id}"`), `<g class="n4 $1 sel"$2data-id="${id}"`), A.contenido);
+---
+<LecturaLayout entrada={e} headings={headings} seccion="rag" jsonld={ldArticulo(e)}
+  migas={[{ href: '/', texto: 'Inicio' }, { href: '/disciplinas/', texto: 'Disciplinas' }, { href: '/rag/', texto: 'RAG' }, { texto: e.data.titulo }]}>
+  <span slot="sobre-titulo" class="label sobre-titulo rg-sobre"><span class="rg-sobre-ico" set:html={icoRag(e.data.glifo)} />RAG · {String(e.data.orden).padStart(2, '0')}</span>
+  <figure slot="cabecera" class="rg-cabecera" data-pagefind-ignore>
+    <HarnessDefs />
+    <svg viewBox={A.viewBox} aria-hidden="true" focusable="false" set:html={conMarca} />
+    <figcaption><a href="/rag/">Ver la arquitectura completa, animada, en la portada de la sección</a></figcaption>
+  </figure>
+  <Consultas consultas={e.data.consultas} />
+  <Content />
+  <Paginador slot="paginador"
+    anterior={anterior && { href: urlDe(anterior), titulo: anterior.data.titulo }}
+    siguiente={siguiente && { href: urlDe(siguiente), titulo: siguiente.data.titulo }} />
+</LecturaLayout>
+
+<style is:global>
+  .rg-sobre { display: inline-flex; align-items: center; gap: 8px; }
+  .rg-sobre-ico { width: 22px; height: 22px; display: inline-block; }
+  .rg-cabecera { margin: 20px 0 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--hz-escena); padding: 12px 16px 10px; }
+  .rg-cabecera svg { width: 100%; max-height: 220px; height: auto; display: block; }
+  .rg-cabecera .bola4 { display: none; }
+  .rg-cabecera figcaption { font: 12px var(--font-mono); margin-top: 6px; }
+</style>

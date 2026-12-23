@@ -1,0 +1,18 @@
+---
+// La cascada de cuatro etapas: cada una deja pasar menos y con más precisión. Tamaños en órdenes de magnitud.
+import { CASCADA } from '../../lib/rag/datos/portada';
+import { FAM_RAG } from '../../lib/rag/familias';
+import Seccion from './Seccion.astro';
+---
+<Seccion mas="recuperacion" n="06" titulo="La cascada: muchos candidatos, pocos fragmentos" lead="El patrón de los buscadores industriales, aplicado a RAG. Cada etapa se evalúa por separado: ningún reranker recupera lo que la etapa 1 no trajo.">
+  <ol class="rg-cascada">
+    {CASCADA.map((c, i) => (
+      <li class="rg-cs" style={`--gl:${FAM_RAG[c.f].css}; --w:${100 - i * 22}%`}>
+        <span class="cs-n" aria-hidden="true">{i + 1}</span>
+        <span class="cs-b" aria-hidden="true"><i></i></span>
+        <div class="cs-t"><h3>{c.t}</h3><p>{c.d}</p></div>
+        <div class="cs-k"><b>{c.k}</b><small>{i === CASCADA.length - 1 ? 'al final' : 'de fragmentos'}</small></div>
+      </li>
+    ))}
+  </ol>
+</Seccion>

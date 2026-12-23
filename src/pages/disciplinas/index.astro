@@ -1,6 +1,6 @@
 ---
 // /disciplinas/ con tarjetas (docs/referencia/maqueta-harness-v6.html, vista 1). Bloque A: disciplinas, con
-// harness engineering destacada (lleva a su sección /harness/) y el roadmap; bloque B: formas de trabajar.
+// harness engineering y RAG destacadas (llevan a sus secciones /harness/ y /rag/) y el roadmap; bloque B: formas de trabajar.
 // Frases de las tarjetas: la descripción de cada página. Cifras: con su fuente (datos/disciplinas.ts).
 import { getEntry, render } from 'astro:content';
 import PaginaLayout from '../../layouts/PaginaLayout.astro';
@@ -11,21 +11,29 @@ import { construirArquitectura } from '../../lib/harness/arquitectura';
 import { ico } from '../../lib/harness/glifos';
 import { DATOS_DISCIPLINA } from '../../lib/harness/datos/disciplinas';
 import { ANTIPATRONES, GALERIA, PATRONES } from '../../lib/harness/datos/portada';
+import { construirRag } from '../../lib/rag/arquitectura';
+import { TARJETA_RAG } from '../../lib/rag/datos/disciplinas';
 import '../../styles/harness-diagrama.css';
+import '../../styles/rag-diagrama.css';
 
 const s = (await getEntry('secciones', 'disciplinas'))!;
 const roadmap = await getEntry('secciones', 'roadmap');
 const harness = await getEntry('secciones', 'harness');
+const rag = await getEntry('secciones', 'rag');
 const { Content } = await render(s);
 const todas = (await publicados('disciplinas')).sort(porOrden);
 const disciplinas = todas.filter((e) => e.data.tipo === 'disciplina' && e.id !== 'harness-engineering');
 const formas = todas.filter((e) => e.data.tipo === 'forma-de-trabajar');
 const nDisciplinas = todas.filter((e) => e.data.tipo === 'disciplina').length;
 const paginasHarness = harness && harness.data.estado !== 'borrador' ? 1 + (await publicados('harness')).length : 0;
+const paginasRag = rag && rag.data.estado !== 'borrador' ? 1 + (await publicados('rag')).length : 0;
 const mini = construirArquitectura({ S: 14, rotulos: false });
+const miniRag = construirRag({ S: 14, rotulos: false });
+const conSeccion = [paginasHarness && 'harness engineering', paginasRag && 'RAG'].filter(Boolean) as string[];
+const paginas = (n: number) => `${n} ${n === 1 ? 'página' : 'páginas'}`;
 const NUMEROS = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
 const enLetra = (n: number) => NUMEROS[n] ?? String(n);
-const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).slice(1)} disciplinas técnicas y ${enLetra(formas.length)} formas de trabajar. Cada tarjeta lleva a su página${paginasHarness ? '; harness engineering tiene sección propia' : ''}.`;
+const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).slice(1)} disciplinas técnicas y ${enLetra(formas.length)} formas de trabajar. Cada tarjeta lleva a su página${conSeccion.length === 2 ? `; ${conSeccion.join(' y ')} tienen sección propia` : conSeccion.length ? `; ${conSeccion[0]} tiene sección propia` : ''}.`;
 ---
 <PaginaLayout entrada={s} titulo={s.data.titulo} h1="Lo que hay que dominar para que un agente funcione" descripcion={s.data.descripcion} lead={lead} seccion="disciplinas" ancho="completo"
   migas={[{ href: '/', texto: 'Inicio' }, { texto: 'Disciplinas' }]} jsonld={ldColeccion(s.data.titulo, s.data.descripcion, '/disciplinas/')}>
@@ -33,12 +41,12 @@ const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).s
     <HarnessDefs />
     <section class="disc-bloque" aria-labelledby="h-disciplina">
       <div class="disc-h"><span class="n" aria-hidden="true">A</span><h2 id="h-disciplina">Disciplinas</h2></div>
-      <ul class="d-grid">
+      <ul class:list={['d-grid', { 'dos-dest': paginasHarness > 0 && paginasRag > 0 }]}>
         {paginasHarness > 0 && harness && (
           <li class="d-dest-li">
             <a class="card d-dest" href={urlDe(harness)}>
               <div>
-                <span class="eti">sección completa · {paginasHarness} {paginasHarness === 1 ? 'página' : 'páginas'}</span>
+                <span class="eti">sección completa · {paginas(paginasHarness)}</span>
                 <h3>Harness engineering</h3>
                 <p class="dest-p">{harness.data.descripcion}</p>
                 <ul>
@@ -49,6 +57,20 @@ const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).s
                 <span class="ir">Abrir la sección →</span>
               </div>
               <svg class="mini-iso" viewBox={mini.viewBox} aria-hidden="true" focusable="false" data-mini-iso data-rutas={JSON.stringify(mini.datos.rutas)} set:html={mini.contenido} />
+            </a>
+          </li>
+        )}
+        {paginasRag > 0 && rag && (
+          <li class="d-dest-li dcha">
+            <a class="card d-dest" href={urlDe(rag)}>
+              <div>
+                <span class="eti">sección completa · {paginas(paginasRag)}</span>
+                <h3>{TARJETA_RAG.titulo}</h3>
+                <p class="dest-p">{rag.data.descripcion}</p>
+                <ul>{TARJETA_RAG.vinetas.map((v) => <li>{v}</li>)}</ul>
+                <span class="ir">Abrir la sección →</span>
+              </div>
+              <svg class="mini-iso" viewBox={miniRag.viewBox} aria-hidden="true" focusable="false" data-mini-rag data-rutas={JSON.stringify(miniRag.datos.rutas)} set:html={miniRag.contenido} />
             </a>
           </li>
         )}
@@ -103,7 +125,7 @@ const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).s
   .disc .card { padding: 18px; border-radius: var(--radius-sm); }
   .disc h3 { font-family: var(--font-mono); }
 
-  .d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; }
   .d-grid > li { display: flex; min-width: 0; }
   .d-card { display: flex; flex-direction: column; flex: 1; min-height: 170px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
   .d-card:hover, .d-card:focus-within { transform: translate(-2px, -2px); box-shadow: var(--shadow-md); border-color: var(--border-2); }
@@ -134,6 +156,10 @@ const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).s
   .mini-iso { width: 100%; height: auto; max-height: 300px; display: block; }
 
   .d-ruta-li { grid-column: span 2; }
+  @media (min-width: 901px) {
+    .d-dest-li.dcha { grid-column: 2 / span 2; }
+    .dos-dest .d-ruta-li { grid-column: auto; }
+  }
   .d-ruta { flex: 1; border-style: dashed; display: flex; flex-direction: column; justify-content: center; }
   .d-ruta .label { color: var(--accent-cyan); }
   .d-ruta h3 { font-size: 16px; margin: 8px 0 6px; }
@@ -160,4 +186,5 @@ const lead = `${enLetra(nDisciplinas)[0].toUpperCase()}${enLetra(nDisciplinas).s
 
 <script>
   import '../../scripts/harness-mini.ts';
+  import '../../scripts/rag-mini.ts';
 </script>

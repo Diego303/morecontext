@@ -8,7 +8,7 @@ export const ES_PROD = import.meta.env.PROD;
 export const CARPETA: Record<CollectionKey, string> = {
   secciones: '', niveles: 'roadmap', lecciones: 'roadmap', cursos: 'cursos', leccionesCurso: 'cursos',
   docsGrupos: 'docs', docs: 'docs', modelos: 'modelos', sistemas: 'sistemas', patrones: 'patrones',
-  disciplinas: 'disciplinas', harness: 'harness', recetas: 'recetas', glosario: 'glosario', radar: 'radar', blog: 'blog',
+  disciplinas: 'disciplinas', harness: 'harness', rag: 'rag', recetas: 'recetas', glosario: 'glosario', radar: 'radar', blog: 'blog',
   boletin: 'boletin', paginas: 'paginas',
   problemas: 'problemas', plantillas: 'plantillas', biblioteca: 'biblioteca', herramientas: 'herramientas', comunidad: 'comunidad',
 };

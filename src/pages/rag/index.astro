@@ -1,0 +1,67 @@
+---
+// Portada visual de /rag/ (TMP/rag/maqueta-rag.html, plan RAG §4.2). Los textos y cifras viven en
+// src/lib/rag/datos/ con su fuente; contenido/rag/index.md es su versión en texto (llms.txt, .md, embeddings),
+// con un ## por bloque y el mismo título, para que las anclas coincidan.
+import { getEntry } from 'astro:content';
+import PaginaLayout from '../../layouts/PaginaLayout.astro';
+import { ldColeccion } from '../../lib/jsonld';
+import { formulaSVG } from '../../lib/rag/glifos';
+import { FORMULA, LEAD } from '../../lib/rag/datos/portada';
+import HarnessDefs from '../../components/harness/HarnessDefs.astro';
+import Hero from '../../components/rag/Hero.astro';
+import TresFrases from '../../components/rag/TresFrases.astro';
+import Capas from '../../components/rag/Capas.astro';
+import MapaSeccion from '../../components/rag/MapaSeccion.astro';
+import Escalera from '../../components/rag/Escalera.astro';
+import Recuperacion from '../../components/rag/Recuperacion.astro';
+import Cascada from '../../components/rag/Cascada.astro';
+import Chunking from '../../components/rag/Chunking.astro';
+import Orden from '../../components/rag/Orden.astro';
+import Agentico from '../../components/rag/Agentico.astro';
+import Arbol from '../../components/rag/Arbol.astro';
+import Seguridad from '../../components/rag/Seguridad.astro';
+import Confianza from '../../components/rag/Confianza.astro';
+import Antipatrones from '../../components/rag/Antipatrones.astro';
+import Cifras from '../../components/rag/Cifras.astro';
+import Lecturas from '../../components/rag/Lecturas.astro';
+import '../../styles/harness-diagrama.css';
+import '../../styles/harness-portada.css';
+import '../../styles/rag-diagrama.css';
+import '../../styles/rag-portada.css';
+
+const s = (await getEntry('secciones', 'rag'))!;
+const { titulo, descripcion } = s.data;
+---
+<PaginaLayout entrada={s} titulo={titulo} descripcion={descripcion} ancho="completo" seccion="rag" lead={LEAD}
+  migas={[{ href: '/', texto: 'Inicio' }, { href: '/disciplinas/', texto: 'Disciplinas' }, { texto: 'RAG' }]}
+  jsonld={ldColeccion(titulo, descripcion, '/rag/')}>
+  <div slot="cabecera" class="hz-formula rg-formula">
+    <Fragment set:html={formulaSVG()} />
+    respuesta = modelo + <span>contexto recuperado</span>
+    <small>{FORMULA.nota} <a class="ext" href={FORMULA.fuente.url} rel="noopener noreferrer">{FORMULA.fuente.titulo}</a></small>
+  </div>
+  <div slot="antes" class="wrap hz rg" data-pagefind-body>
+    <HarnessDefs />
+    <Hero />
+    <TresFrases />
+    <Capas />
+    <MapaSeccion />
+    <Escalera />
+    <Recuperacion />
+    <Cascada />
+    <Chunking />
+    <Orden />
+    <Agentico />
+    <Arbol />
+    <Seguridad />
+    <Confianza />
+    <Antipatrones />
+    <Cifras />
+    <Lecturas />
+  </div>
+</PaginaLayout>
+
+<script>
+  import '../../scripts/rag-hero';
+  import '../../scripts/rag-portada';
+</script>

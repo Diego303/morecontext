@@ -1,0 +1,43 @@
+---
+// Del pipeline al bucle: esquema de los dos modos, tabla comparativa y dos lecciones con fuente.
+import { AGENTICO, TARJETAS_AGENTICO } from '../../lib/rag/datos/portada';
+import { F } from '../../lib/rag/datos/fuentes';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion mas="agentico" n="09" titulo="Del pipeline al bucle" lead="En el RAG agéntico la recuperación deja de ser un paso fijo y pasa a ser una herramienta: el modelo decide cuándo buscar, dónde, con qué consulta y cuándo parar.">
+  <div class="rg-ag">
+    <figure class="card rg-ag-fig">
+      <div class="rg-ag-marco">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Arriba, el pipeline clásico: pregunta, recuperar una vez, generar y responder. Abajo, el bucle agéntico: el agente elige una herramienta, observa el resultado y decide si la evidencia basta; si no, reformula y vuelve a buscar; si basta, responde con citas. Un presupuesto de pasos, tokens y tiempo lo detiene.">
+          <text x="10" y="18" class="ag-t">Pipeline · 1 recuperación, control fijo</text>
+          <g class="ag-l"><rect x="10" y="30" width="96" height="30" rx="3" /><rect x="160" y="30" width="110" height="30" rx="3" class="cx" /><rect x="324" y="30" width="96" height="30" rx="3" class="ag" /><rect x="464" y="30" width="86" height="30" rx="3" class="ok" /></g>
+          <g class="ag-x"><text x="58" y="50">pregunta</text><text x="215" y="50">recuperar</text><text x="372" y="50">generar</text><text x="507" y="50">respuesta</text></g>
+          <path d="M106,45 H156 M270,45 H320 M420,45 H460" class="ag-a" marker-end="url(#fl-n)" />
+          <text x="10" y="100" class="ag-t">Bucle agéntico · 0 a N recuperaciones, control del modelo</text>
+          <g class="ag-l"><rect x="10" y="160" width="96" height="30" rx="3" /><rect x="150" y="150" width="120" height="50" rx="3" class="ag" /><rect x="344" y="112" width="140" height="122" rx="3" class="cx" /><rect x="464" y="250" width="86" height="30" rx="3" class="ok" /></g>
+          <g class="ag-x"><text x="58" y="180">pregunta</text><text x="210" y="172">agente</text><text x="210" y="188" class="s">planifica y elige</text><text x="507" y="270">con citas</text></g>
+          <g class="ag-tools"><text x="414" y="132" class="h">herramientas</text><text x="414" y="154">semántica</text><text x="414" y="171">BM25 · grep</text><text x="414" y="188">SQL · grafo</text><text x="414" y="205">web · MCP</text><text x="414" y="222">leer documento</text></g>
+          <path d="M106,175 H146" class="ag-a" marker-end="url(#fl-n)" />
+          <path d="M270,163 H340" class="ag-a y" marker-end="url(#fl-y)" /><text x="306" y="156" class="ag-s" text-anchor="middle">acción</text>
+          <path d="M344,188 H274" class="ag-a c" marker-end="url(#fl-c)" /><text x="306" y="204" class="ag-s" text-anchor="middle">observación</text>
+          <path d="M210,200 V265 H460" class="ag-a g" marker-end="url(#fl-g)" /><text x="222" y="258" class="ag-s">¿basta la evidencia? sí</text>
+          <path d="M180,150 C180,120 240,120 240,146" class="ag-a r" marker-end="url(#fl-r)" /><text x="210" y="118" class="ag-s" text-anchor="middle">no: reformula</text>
+          <text x="10" y="295" class="ag-s">parada: límite de pasos, tokens y tiempo</text>
+        </svg>
+      </div>
+      <figcaption><Fuentes lista={[F.agentes]} prefijo="Anthropic describe los agentes como modelos que usan herramientas en bucle, según lo que les devuelve el entorno:" /></figcaption>
+    </figure>
+    <div class="card">
+      <table class="rg-agt">
+        <caption class="sr-only">Pipeline frente a RAG agéntico</caption>
+        <thead><tr><th scope="col"><span class="sr-only">aspecto</span></th><th scope="col">pipeline</th><th scope="col">agéntico</th></tr></thead>
+        <tbody>{AGENTICO.map(([d, a, b]) => <tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+      </table>
+      <p class="hz-fuente">Híbrido habitual: un router manda lo simple a un pipeline rápido y lo complejo a un agente.</p>
+    </div>
+  </div>
+  <ul class="rg-dos">
+    {TARJETAS_AGENTICO.map((t) => <li class="card"><h3>{t.h}</h3><p>{t.p}</p><Fuentes lista={[t.fuente]} /></li>)}
+  </ul>
+</Seccion>

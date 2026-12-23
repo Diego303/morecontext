@@ -1,0 +1,10 @@
+---
+import { CIFRAS } from '../../lib/rag/datos/portada';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion n="14" titulo="Cifras con fuente" lead="Las cifras de fabricantes salen de sus propios conjuntos de datos. Ninguna técnica gana siempre: decide con tu conjunto de evaluación.">
+  <ul class="rg-cifras">
+    {CIFRAS.map((c) => <li class="card"><b>{c.v}</b><p>{c.t}</p><Fuentes lista={[c.fuente]} /></li>)}
+  </ul>
+</Seccion>

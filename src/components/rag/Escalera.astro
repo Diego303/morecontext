@@ -1,0 +1,32 @@
+---
+// Escalera de madurez en diez niveles: columnas de bloques (decorativas) y un botón por nivel con su detalle.
+import { NIVELES, NIVEL_INICIAL } from '../../lib/rag/datos/portada';
+import { escaleraSVG } from '../../lib/rag/objetos';
+import { FAM_RAG } from '../../lib/rag/familias';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const svg = escaleraSVG(NIVELES.map((n) => n.f), NIVEL_INICIAL);
+---
+<Seccion mas="decidir" n="04" titulo="Escalera de madurez" lead={`${NIVELES.length} niveles. Cada uno añade un bloque sobre los anteriores y solo se sube cuando un fallo medido lo justifica: la arquitectura correcta es la más simple que supera tu conjunto de evaluación.`}>
+  <div class="rg-escalera" data-escalera>
+    <svg class="esc-svg" viewBox={svg.viewBox} aria-hidden="true" focusable="false" data-pagefind-ignore set:html={svg.contenido} />
+    <div class="esc-labs rg-labs" role="group" aria-label="Niveles de madurez">
+      {NIVELES.map((nv, i) => (
+        <button type="button" class="esc-lab" data-i={i} aria-controls={`nivel-${i}`} aria-pressed={i === NIVEL_INICIAL ? 'true' : 'false'}>
+          <span class="lv"><i style={`background:${FAM_RAG[nv.f].css}`} aria-hidden="true"></i>{i}</span><span class="nm">{nv.n}</span>
+        </button>
+      ))}
+    </div>
+    <div class="rg-esc-dets">
+    {NIVELES.map((nv, i) => (
+      <div class:list={['card', 'rg-esc-det', { on: i === NIVEL_INICIAL }]} id={`nivel-${i}`} data-nivel={i} style={`--gl:${FAM_RAG[nv.f].css}`}>
+        <span class="lv">nivel {i} · {nv.n}</span>
+        <h3>{nv.a}</h3>
+        <p><b>Añádelo cuando:</b> {nv.cuando}</p>
+        {nv.fuente && <Fuentes lista={[nv.fuente]} />}
+      </div>
+    ))}
+    </div>
+  </div>
+</Seccion>

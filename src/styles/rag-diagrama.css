@@ -1,0 +1,105 @@
+/* Sección /rag/ y su tarjeta de /disciplinas/: piezas propias del plano de RAG y de los objetos de la portada.
+   Se apoya en harness-diagrama.css (familias --ag/--cx/..., aristas, insignias, bola, anillos, escalera), que se
+   importa antes. Solo tokens; las familias usan sus acentos dentro del diagrama, como en harness. */
+
+/* ---------- Plano: zonas ---------- */
+.zona4.ix { stroke: var(--cx); stroke-opacity: .32; }
+.zona4.q { stroke: var(--ag); stroke-opacity: .26; }
+.zt4.ix { fill: var(--cx); fill-opacity: .8; }
+.zt4.q { fill: var(--ag); fill-opacity: .75; }
+
+/* ---------- Plano: piezas ---------- */
+.rg-mono { font-family: var(--font-mono); font-weight: 600; }
+.haz { opacity: .35; }
+.n4.proc .haz { opacity: 1; animation: rg-escanea .9s ease-in-out 2; }
+@keyframes rg-escanea { 50% { opacity: .2; } }
+.loncha { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.n4.proc .loncha:nth-of-type(1) { transform: translate(-3px, 0); }
+.n4.proc .loncha:nth-of-type(2) { transform: translate(-1px, 0); }
+.n4.proc .loncha:nth-of-type(3) { transform: translate(1px, 0); }
+.n4.proc .loncha:nth-of-type(4) { transform: translate(3px, 0); }
+.nb-ax { fill: none; stroke: var(--text-ghost); stroke-width: 1.2; }
+.nb-p { fill: var(--text-faint); }
+.nb-p.k { fill: var(--cx); }
+.nb-l { fill: none; stroke: var(--cx); stroke-width: 1.2; stroke-dasharray: 2 2; }
+.hn-n { fill: var(--cx); }
+.ck-a { fill: none; stroke: var(--ct); stroke-width: 2.2; }
+.ck-b { fill: var(--hz-hondo); stroke: var(--ct); stroke-width: 1.5; }
+.ck-o { fill: var(--ct); stroke: var(--ct); }
+.em-f { fill: var(--hz-hondo); stroke: var(--text-2); stroke-width: 1.5; stroke-linejoin: round; }
+.em-e { stroke: var(--text-faint); stroke-width: 1.5; stroke-linecap: round; }
+.em-s { stroke: var(--cx); stroke-width: 2.2; stroke-linecap: round; }
+.n4.proc .em-e { stroke: var(--cx); }
+.rs-b { fill: var(--hz-hondo); stroke: var(--ok); stroke-width: 1.5; stroke-linejoin: round; }
+.rs-l { stroke: var(--text-ghost); stroke-width: 1.5; stroke-linecap: round; }
+.rs-c { fill: var(--hz-hondo); stroke: var(--ok); stroke-width: 1.2; }
+
+/* Umbral: la barrera se levanta si el mejor candidato lo supera; si no, se queda baja y se marca en rojo */
+.t-barrera.abre .brazo-v { display: inline; }
+.t-barrera.abre .brazo-h { display: none; }
+.t-barrera.proc:not(.abre) .brazo-v { display: none; }
+.t-barrera.proc:not(.abre) .brazo-h { display: inline; }
+.t-barrera.cierra polygon { stroke: var(--ct); }
+
+/* ---------- Ocho capas: torre ---------- */
+.rg-torre-svg { width: 100%; height: auto; max-height: 400px; display: block; }
+.capa-g { cursor: pointer; }
+.capa-g .v-sel, .capa-g.sel .v-norm { display: none; }
+.capa-g.sel .v-sel { display: inline; }
+.capa-l { stroke: var(--border-2); }
+.capa-t { font: 500 11px var(--font-mono); fill: var(--text-faint); }
+.capa-g.sel .capa-l { stroke: var(--gl); }
+.capa-g.sel .capa-t { fill: var(--text); }
+.capa-g:hover .capa-t { fill: var(--text-2); }
+.capa-g:focus { outline: none; }
+.capa-g:focus-visible .capa-t { fill: var(--accent-yellow); text-decoration: underline; }
+
+/* ---------- Lost in the middle ---------- */
+.lm-ax { stroke: var(--border-2); }
+.lm-a { fill: color-mix(in srgb, var(--cx) 8%, transparent); }
+.lm-c { fill: none; stroke: var(--cx); stroke-width: 2; }
+.lm-d { fill: var(--hz-hondo); stroke: var(--border-2); }
+.lm-d.y { stroke: var(--ag); }
+.lm-n { font: 10px var(--font-mono); fill: var(--text-faint); }
+.lm-t { font: 10.5px var(--font-mono); fill: var(--text-faint); }
+.lm-t.r { fill: var(--ct); }
+
+/* ---------- Trifecta ---------- */
+.tr-c { fill: transparent; stroke: var(--border-2); stroke-dasharray: 3 4; transition: fill .25s, stroke .25s; }
+.tr-c.on { stroke: var(--gl); stroke-dasharray: none; fill: color-mix(in srgb, var(--gl) 7%, transparent); }
+.tr-x { fill: transparent; transition: fill .25s; }
+.tr-x.on { fill: color-mix(in srgb, var(--ct) 38%, transparent); }
+.tr-t { font: 11px var(--font-mono); fill: var(--text-ghost); }
+.tr-t.on { fill: var(--text-2); }
+.tr-m { font: 600 11px var(--font-mono); fill: var(--text); opacity: 0; transition: opacity .25s; }
+.tr-m.on { opacity: 1; }
+
+/* ---------- Busca pequeño, entrega grande ---------- */
+.pd-p { fill: var(--hz-hondo); stroke: var(--border-2); }
+.pd-h { fill: var(--bg-surface); stroke: var(--border-2); }
+.pd-h.on { stroke: var(--cx); fill: color-mix(in srgb, var(--cx) 12%, var(--hz-hondo)); }
+.pd-f { fill: none; stroke: var(--cx); stroke-width: 1.4; }
+.pd-e { fill: color-mix(in srgb, var(--cx) 5%, var(--hz-hondo)); stroke: var(--cx); stroke-dasharray: 4 3; }
+.pd-t { font: 10.5px var(--font-mono); fill: var(--text-faint); }
+.pd-t.on { fill: var(--cx); }
+
+/* ---------- Del pipeline al bucle ---------- */
+.ag-l rect { fill: var(--hz-hondo); stroke: var(--border-2); }
+.ag-l rect.cx { stroke: var(--cx); } .ag-l rect.ag { stroke: var(--ag); } .ag-l rect.ok { stroke: var(--ok); }
+.ag-x text { font: 11px var(--font-mono); fill: var(--text-2); text-anchor: middle; }
+.ag-x text.s { font-size: 9.5px; fill: var(--text-faint); }
+.ag-t { font: 600 11px var(--font-mono); fill: var(--text-muted); }
+.ag-s { font: 10px var(--font-mono); fill: var(--text-faint); }
+.ag-tools text { font: 10.5px var(--font-mono); fill: var(--text-2); text-anchor: middle; }
+.ag-tools text.h { fill: var(--cx); }
+.ag-a { fill: none; stroke: var(--border-2); stroke-width: 1.2; }
+.ag-a.y { stroke: var(--ag); } .ag-a.c { stroke: var(--cx); } .ag-a.g { stroke: var(--ok); }
+.ag-a.r { stroke: var(--ct); stroke-dasharray: 3 3; }
+
+/* Leyenda */
+.rg-ley-f { fill: none; stroke-width: 1.2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .n4.proc .haz { animation: none; }
+  .loncha, .tr-c, .tr-x, .tr-m { transition: none; }
+}

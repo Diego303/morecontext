@@ -1,0 +1,32 @@
+---
+// ¿Qué construyo?: el árbol de decisión. Sin JS se lee como lista (pregunta y, si la respuesta es sí, el punto de
+// partida). Con JS aparece además el asistente pregunta a pregunta, que marca el camino en la lista.
+import { ARBOL, ARBOL_FINAL, ARBOL_SIEMPRE } from '../../lib/rag/datos/portada';
+import Seccion from './Seccion.astro';
+
+const datos = JSON.stringify({ arbol: ARBOL, final: ARBOL_FINAL, siempre: ARBOL_SIEMPRE });
+---
+<Seccion mas="decidir" n="10" titulo="¿Qué construyo?" lead="El árbol de decisión, pregunta a pregunta: la primera respuesta afirmativa da el punto de partida. Los permisos por usuario se filtran en la recuperación siempre, sea cual sea la arquitectura.">
+  <div class="rg-arbol" data-arbol={datos}>
+    <div class="card rg-arbol-q" data-arbol-q aria-live="polite" hidden>
+      <span class="lv" data-q-lv>pregunta 1 de {ARBOL.length}</span>
+      <h3 data-q-h>{ARBOL[0].q}</h3>
+      <p class="rg-arbol-p" data-q-p hidden></p>
+      <p class="rg-arbol-s" data-q-s hidden>{ARBOL_SIEMPRE}</p>
+      <div class="rg-arbol-b">
+        <button type="button" class="btn sm" data-si>Sí</button>
+        <button type="button" class="btn sm dark" data-no>No</button>
+        <button type="button" class="btn sm dark" data-otra hidden>Empezar de nuevo</button>
+      </div>
+    </div>
+    <ol class="rg-arbol-camino" data-camino>
+      {ARBOL.map((a, i) => (
+        <li class:list={{ act: i === 0 }} data-i={i}>
+          <b aria-hidden="true">{i + 1}</b>
+          <span><span class="q">{a.q}</span> <span class="r">Si la respuesta es sí: {a.r} <em>({a.nivel})</em></span></span>
+        </li>
+      ))}
+      <li class="fin" data-i={ARBOL.length}><b aria-hidden="true">→</b><span><span class="q">Si todas son no: {ARBOL_FINAL.h}.</span> <span class="r">{ARBOL_FINAL.p}</span></span></li>
+    </ol>
+  </div>
+</Seccion>
