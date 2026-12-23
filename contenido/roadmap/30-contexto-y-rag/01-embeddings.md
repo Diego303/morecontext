@@ -208,6 +208,7 @@ Los embeddings capturan el tema general. Eso los hace buenos para paráfrasis y 
 - Vectorizar documentos enteros en lugar de fragmentos.
 - Recalcular los embeddings de todo el corpus en cada arranque. Guárdalos en disco junto al texto y al nombre del modelo.
 - Mezclar idiomas sin comprobar que el modelo de embeddings es multilingüe.
+- Olvidar los prefijos de consulta y documento que piden algunos modelos, como `query: ` y `passage: ` en la familia E5, o ponerlos al indexar y no al consultar. Todo funciona y el recall baja ([[rag/embeddings]]).
 
 ## Ejercicio
 

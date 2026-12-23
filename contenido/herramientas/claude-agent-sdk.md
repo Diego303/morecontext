@@ -10,11 +10,11 @@ open_source: false
 lenguajes: [Python, TypeScript]
 url: https://code.claude.com/docs/en/agent-sdk
 repositorio: https://github.com/anthropics/claude-agent-sdk-python
-version: "0.2.174"
-revisado: 2026-10-29
+version: "0.2.204"
+revisado: 2026-12-23
 ---
 
-El Claude Agent SDK es [[herramientas/claude-code]] usado como biblioteca: el mismo bucle, las mismas herramientas integradas (`Read`, `Bash`, `Grep`…), la misma gestión de contexto, [[glosario/hook|hooks]], subagentes, MCP, permisos, sesiones y *skills*. Existe para Python (`claude-agent-sdk` 0.2.174, que incluye el CLI de Claude Code) y TypeScript (`@anthropic-ai/claude-agent-sdk` 0.3.312).
+El Claude Agent SDK es [[herramientas/claude-code]] usado como biblioteca: el mismo bucle, las mismas herramientas integradas (`Read`, `Bash`, `Grep`…), la misma gestión de contexto, [[glosario/hook|hooks]], subagentes, MCP, permisos, sesiones y *skills*. Existe para Python (`claude-agent-sdk` 0.2.204, que incluye el CLI de Claude Code) y TypeScript (`@anthropic-ai/claude-agent-sdk` 0.3.357).
 
 **Licencia**: la ficha lo trata como propietario. El README del SDK dice que su uso se rige por los Términos Comerciales de Anthropic, y el paquete de npm declara «SEE LICENSE IN README.md». Ojo con la ambigüedad: el paquete de Python incluye un archivo `LICENSE` con texto MIT y PyPI lo marca como MIT, pero el README establece que rigen los Términos Comerciales. Si la licencia es un requisito legal para ti, pregunta a Anthropic o a tu equipo jurídico. Se autentica con clave de API, Bedrock, Vertex o Foundry, y **no se permite ofrecer el inicio de sesión de claude.ai ni sus límites** en productos de terceros. Hay reglas de marca: vale «{TuAgente} Powered by Claude», no «Claude Code».
 

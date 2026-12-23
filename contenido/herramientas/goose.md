@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Rust]
 url: https://goose-docs.ai/
 repositorio: https://github.com/aaif-goose/goose
-version: "1.57.0"
-revisado: 2026-10-29
+version: "1.64.0"
+revisado: 2026-12-23
 ---
 
 goose es un agente de propósito general que su documentación describe como «the open-source agent application». Nació en Block y hoy su repositorio está en la organización `aaif-goose`. Funciona como aplicación de escritorio o como CLI, ejecuta tareas en tu máquina (código, comandos, ficheros) y se amplía con **extensiones**, que son servidores [[glosario/mcp]], y con **recetas**, flujos reutilizables descritos en un fichero.
 
-**Licencia**: Apache-2.0, open source. Lo confirman el `LICENSE` del repositorio `aaif-goose/goose`, el campo `license` de su `Cargo.toml` y el README. Si en algún sitio de la documentación lees «MIT», está desfasado. La versión indicada (1.57.0) es la que declara el `Cargo.toml` del repositorio al revisar la ficha; las versiones empaquetadas pueden ir por detrás.
+**Licencia**: Apache-2.0, open source. Lo confirman el `LICENSE` del repositorio `aaif-goose/goose`, el campo `license` de su `Cargo.toml` y el README. Si en algún sitio de la documentación lees «MIT», está desfasado. La versión indicada (1.64.0) es la que declara el `Cargo.toml` del repositorio al revisar la ficha; las versiones empaquetadas pueden ir por detrás.
 
 ## Para qué sirve
 

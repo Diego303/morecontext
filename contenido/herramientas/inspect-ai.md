@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://inspect.aisi.org.uk/
 repositorio: https://github.com/UKGovernmentBEIS/inspect_ai
-version: "0.3.286"
-revisado: 2026-10-29
+version: "0.3.298"
+revisado: 2026-12-23
 ---
 
 Inspect (paquete `inspect-ai`, MIT) es un framework de [[glosario/evals]] del UK AI Security Institute. Una eval es una `Task` con tres piezas: un *dataset* de `Sample`, unos *solvers* (lo que hace el modelo o el agente: mensaje de sistema, generación, uso de herramientas) y un *scorer* que puntúa. Cada ejecución queda en un registro que puedes inspeccionar después, paso a paso.

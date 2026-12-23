@@ -20,6 +20,8 @@ Un sistema es **un proyecto completo explicado de principio a fin**: qué proble
 - [[sistemas/investigacion-multiagente]]: un orquestador reparte la pregunta entre subagentes que buscan en paralelo.
 - [[sistemas/agente-de-voz]]: voz a texto, modelo con herramientas y texto a voz, con la latencia como problema central.
 - [[sistemas/asistente-100-local]]: un asistente con herramientas y RAG que no sale de tu máquina, con modelo local, LangGraph, base vectorial y trazas autoalojadas.
+- [[sistemas/buscador-interno-con-permisos]]: un buscador sobre varias fuentes de la empresa que devuelve a cada persona solo lo que puede abrir, con revocación de permisos, caché por usuario y auditoría.
+- [[sistemas/asistente-legal-con-citas]]: responde sobre normas con la redacción vigente en la fecha que importa, citas literales con localizador, avisos de reformas y abstención.
 
 ### Agentes de código con arnés
 

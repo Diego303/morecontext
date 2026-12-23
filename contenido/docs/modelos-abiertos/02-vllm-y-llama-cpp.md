@@ -31,11 +31,11 @@ El servidor escucha en el puerto 8000. Endpoints: `/v1/chat/completions`, `/v1/c
 | `--enable-auto-tool-choice` | Permite que el modelo decida llamar herramientas | Obligatoria para *tool calling* |
 | `--tool-call-parser <nombre>` | Extrae `tool_calls` del texto generado | El de la *model card*; ver tabla siguiente |
 | `--reasoning-parser <nombre>` | Separa el razonamiento de la respuesta | `qwen3`, `mistral`, `nemotron_v3`… según la card |
-| `--chat-template <ruta>` | Sustituye la [[glosario/plantilla-de-chat|plantilla de chat]] | Solo si la del modelo falla o no existe |
+| `--chat-template <ruta>` | Sustituye la [[glosario/plantilla-de-chat\|plantilla de chat]] | Solo si la del modelo falla o no existe |
 | `--max-model-len` | Contexto máximo | Por encima de la memoria disponible, el arranque falla |
 | `--tensor-parallel-size N` | Reparte el modelo entre N GPU | Para modelos que no caben en una |
 | `--gpu-memory-utilization` | Fracción de VRAM que reserva | El resto queda para otros procesos |
-| `--enable-prefix-caching` | Reutiliza la [[glosario/kv-cache|KV cache]] de prefijos comunes | Útil en agentes con sistema y herramientas fijos |
+| `--enable-prefix-caching` | Reutiliza la [[glosario/kv-cache\|KV cache]] de prefijos comunes | Útil en agentes con sistema y herramientas fijos |
 | `--allowed-origins` | Orígenes CORS | **Desde 0.32 el CORS está cerrado por defecto** |
 
 Otro cambio de la 0.32: `max_tokens` pasa a ser un tope de salida.

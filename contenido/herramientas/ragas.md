@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://docs.ragas.io
 repositorio: https://github.com/vibrantlabsai/ragas
-version: "0.4.3"
-revisado: 2026-10-29
+version: "0.4.4"
+revisado: 2026-12-23
 ---
 
 Ragas es una biblioteca de Python (Apache-2.0) con métricas para evaluar sistemas [[glosario/rag]] y agentes. La mayoría usan un [[glosario/modelo-juez]] para descomponer la respuesta en afirmaciones y compararlas con el contexto recuperado o con la referencia. Las métricas actuales viven en `ragas.metrics.collections`: `Faithfulness`, `ContextPrecision`, `ContextRecall`, `AnswerRelevancy`, `FactualCorrectness`, `ToolCallAccuracy`, `ToolCallF1`, `AgentGoalAccuracy` y otras.
@@ -31,8 +31,8 @@ Cuando ya tienes un conjunto de preguntas reales con su contexto (y, si puedes, 
 - Para evals generales de *prompts* o aplicaciones: [[herramientas/promptfoo]] o [[herramientas/deepeval]].
 - Como única medida: las métricas con juez son ruidosas. Combínalas con métricas deterministas de recuperación como [[glosario/recall-at-k]].
 
-> [!aviso] Dependencias rotas
-> `pip install ragas` (0.4.3, enero de 2026) resuelve `langchain-community` 0.4.x y **falla al importar** (`No module named 'langchain_community.chat_models.vertexai'`). Fija la versión: `pip install ragas==0.4.3 "langchain-community<0.4"`. Y no lo instales en el mismo entorno que una versión reciente de LangChain sin probarlo antes.
+> [!aviso] Dependencias
+> Con la 0.4.3 (enero de 2026), `pip install ragas` resolvía `langchain-community` 0.4.x y **fallaba al importar** (`No module named 'langchain_community.chat_models.vertexai'`). La 0.4.4 (14 nov. 2026) importa bien con `langchain-community` 0.4.2 (comprobado el 23 dic. 2026): actualiza, o si te quedas en la 0.4.3, fija `"langchain-community<0.4"`. Y no lo instales en el mismo entorno que una versión reciente de LangChain sin probarlo antes.
 
 ## Ejemplo mínimo
 

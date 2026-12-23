@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript, C#, Go, Rust, Ruby, Java, Swift, PHP, Kotlin]
 url: https://modelcontextprotocol.io
 repositorio: https://github.com/modelcontextprotocol/python-sdk
-version: "2.3.0"
-revisado: 2026-10-29
+version: "2.4.1"
+revisado: 2026-12-23
 ---
 
 [[glosario/mcp|MCP]] es el estándar abierto para conectar aplicaciones de IA con herramientas y datos, y sus SDK oficiales son la forma de implementarlo: escribes un [[glosario/servidor-mcp|servidor]] que expone *tools*, *resources* y *prompts*, y cualquier *host* compatible (Claude Code, Claude Desktop, IDE, frameworks) puede usarlo. La especificación vigente es la `2026-07-28`, **sin estado**: no hay saludo `initialize` ni sesiones de protocolo.
 
-**Licencia**: open source, con una transición en curso. El SDK de Python (`mcp` 2.3.0) y la línea v1 de TypeScript (`@modelcontextprotocol/sdk` 1.32.2) son MIT. Los paquetes de la v2 de TypeScript (`@modelcontextprotocol/server` y `/client`, 2.4.0) declaran Apache-2.0 en npm, y el `LICENSE` del repositorio explica que el proyecto pasa de MIT a Apache-2.0: el código nuevo es Apache-2.0 y el de autores que aún no han consentido el cambio sigue en MIT. Ambas son licencias OSI. No hay parte comercial: los servidores que publican terceros sí pueden serlo.
+**Licencia**: open source, con una transición en curso. El SDK de Python (`mcp` 2.4.1) y la línea v1 de TypeScript (`@modelcontextprotocol/sdk` 1.32.3) son MIT. Los paquetes de la v2 de TypeScript (`@modelcontextprotocol/server` y `/client`, 2.6.0) declaran Apache-2.0 en npm, y el `LICENSE` del repositorio explica que el proyecto pasa de MIT a Apache-2.0: el código nuevo es Apache-2.0 y el de autores que aún no han consentido el cambio sigue en MIT. Ambas son licencias OSI. No hay parte comercial: los servidores que publican terceros sí pueden serlo.
 
 ## Para qué sirve
 

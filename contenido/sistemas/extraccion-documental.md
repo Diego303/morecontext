@@ -35,7 +35,7 @@ flowchart LR
 
 | Componente | Responsabilidad | Implementación típica |
 |---|---|---|
-| Ingesta y extracción de texto | Obtener texto legible del documento | Extractor de PDF con capa de texto; OCR para escaneados ([[herramientas/docling|Docling]] hace ambas cosas y conserva tablas); o entrada de documento nativa si tu proveedor la admite |
+| Ingesta y extracción de texto | Obtener texto legible del documento | Extractor de PDF con capa de texto; OCR para escaneados ([[herramientas/docling\|Docling]] hace ambas cosas y conserva tablas); o entrada de documento nativa si tu proveedor la admite |
 | Extractor con esquema | Rellenar los campos sin inventar | Llamada con [[glosario/salida-estructurada]] y un modelo Pydantic |
 | Validador de reglas | Comprobar coherencia aritmética, formatos y fechas | Funciones Python puras, una por regla |
 | Enrutador de confianza | Decidir si se acepta o va a revisión | Regla simple: sin errores y sin dudas declaradas → aceptado |

@@ -84,3 +84,4 @@ Con *embeddings*, la etapa 4 cubre también la causa 5: si el chunk sale lejos i
 - [[cursos/rag-a-fondo/02-indexar-bien]]
 - [[roadmap/30-contexto-y-rag/03-busqueda-hibrida]]
 - [[plantillas/checklist-de-rag]]
+- [[problemas/el-rag-falla-con-codigos-y-siglas]]

@@ -222,3 +222,4 @@ Hay una mejora sencilla y eficaz: **vectoriza el fragmento con su contexto**. En
 - [[modelos/07-documentos-largos]]
 - [[recetas/chunks-padre-hijo]]: buscar en pequeño y responder en grande.
 - [[cursos/rag-a-fondo/06-el-corpus-manda]]: PDF, tablas y documentos sin estructura.
+- [[rag/chunking]]: el catálogo completo de estrategias de troceado, con lo que miden los estudios.

@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://github.com/huggingface/smolagents
 repositorio: https://github.com/huggingface/smolagents
-version: "1.26.0"
-revisado: 2026-10-29
+version: "1.26.1"
+revisado: 2026-12-23
 ---
 
 smolagents es la librería de agentes de Hugging Face. Su pieza distintiva es `CodeAgent`: en lugar de pedir herramientas en JSON, el modelo escribe un fragmento de Python que llama a las herramientas y el agente lo ejecuta. También tiene `ToolCallingAgent` para el *tool calling* de siempre.

@@ -37,7 +37,7 @@ Los nombres con etiqueta `:cloud` **no son locales**: el modelo corre en ollama.
 | `OLLAMA_MAX_LOADED_MODELS` | 3 × GPU (3 en CPU) | Modelos cargados a la vez |
 | `OLLAMA_MAX_QUEUE` | 512 | Cola; al llenarse devuelve 503 |
 | `OLLAMA_FLASH_ATTENTION` | desactivada | Activa Flash Attention |
-| `OLLAMA_KV_CACHE_TYPE` | `f16` | `q8_0` o `q4_0` para ahorrar memoria de [[glosario/kv-cache|KV cache]] (requiere Flash Attention) |
+| `OLLAMA_KV_CACHE_TYPE` | `f16` | `q8_0` o `q4_0` para ahorrar memoria de [[glosario/kv-cache\|KV cache]] (requiere Flash Attention) |
 | `OLLAMA_MODELS` | la carpeta de Ollama del usuario | Carpeta donde se guardan los modelos |
 
 ## El contexto: num_ctx

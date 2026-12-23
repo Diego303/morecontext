@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://pypi.org/project/litellm/
 repositorio: https://github.com/BerriAI/litellm
-version: "1.106.6"
-revisado: 2026-10-29
+version: "1.115.0"
+revisado: 2026-12-23
 ---
 
 LiteLLM es una capa de traducción entre proveedores de modelos. Como **SDK**, `completion(model="proveedor/modelo", …)` acepta y devuelve el formato de OpenAI Chat Completions sea cual sea el modelo de detrás; como **proxy** (`litellm --model …`, puerto 4000), expone ese formato y también `/v1/messages`, el de Anthropic, delante de cualquier backend.

@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://pydantic.dev/docs/ai/
 repositorio: https://github.com/pydantic/pydantic-ai
-version: "2.63.0"
-revisado: 2026-10-29
+version: "2.84.0"
+revisado: 2026-12-23
 ---
 
 Pydantic AI es el framework de agentes del equipo de Pydantic: tipado de extremo a extremo, [[glosario/salida-estructurada|salida]] validada con modelos Pydantic, dependencias inyectadas en las herramientas y modelo intercambiable (`"anthropic:…"`, `"ollama:…"`). Lo acompañan `pydantic-graph` (flujos tipados) y `pydantic-evals`.

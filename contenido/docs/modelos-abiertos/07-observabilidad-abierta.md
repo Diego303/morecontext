@@ -12,12 +12,12 @@ La [[glosario/observabilidad|observabilidad]] de un agente es poder reconstruir 
 
 ## Las piezas y sus licencias
 
-| Herramienta | Versión (oct. 2026) | Licencia | Qué es |
+| Herramienta | Versión (dic. 2026) | Licencia | Qué es |
 |---|---|---|---|
-| [[herramientas/langfuse\|Langfuse]] SDK Python | 5.0.4 (21 oct.) · JS `@langfuse/tracing` 6.0.2 | SDK: MIT. Servidor: MIT salvo las carpetas `ee/`, de licencia comercial (detalle en la [[herramientas/langfuse|ficha]]) | Plataforma de trazas, *prompts*, datasets y evals; autoalojable |
-| [[herramientas/arize-phoenix\|Arize Phoenix]] | servidor 20.26.1 · `arize-phoenix-otel` 0.17.2 | **Servidor: Elastic-2.0 (no OSI)** · `arize-phoenix-otel`: Apache-2.0 | Trazas OpenInference/OTel y evals; `phoenix serve` |
-| OpenLLMetry (`traceloop-sdk`) | 0.62.4 | Apache-2.0 | Instrumentadores OTel para proveedores de LLM y bases vectoriales |
-| Convenciones GenAI de OTel | `opentelemetry-semantic-conventions` 0.66b2 | Apache-2.0 | Los nombres de atributos `gen_ai.*` |
+| [[herramientas/langfuse\|Langfuse]] SDK Python | 5.3.0 (2 dic.) · JS `@langfuse/tracing` 6.2.0 | SDK: MIT. Servidor: MIT salvo las carpetas `ee/`, de licencia comercial (detalle en la [[herramientas/langfuse\|ficha]]) | Plataforma de trazas, *prompts*, datasets y evals; autoalojable |
+| [[herramientas/arize-phoenix\|Arize Phoenix]] | servidor 23.2.0 · `arize-phoenix-otel` 0.17.4 | **Servidor: Elastic-2.0 (no OSI)** · `arize-phoenix-otel`: Apache-2.0 | Trazas OpenInference/OTel y evals; `phoenix serve` |
+| OpenLLMetry (`traceloop-sdk`) | 0.64.2 | Apache-2.0 | Instrumentadores OTel para proveedores de LLM y bases vectoriales |
+| Convenciones GenAI de OTel | `opentelemetry-semantic-conventions` 0.67b2 | Apache-2.0 | Los nombres de atributos `gen_ai.*` |
 
 > [!aviso] Phoenix no es open source en sentido OSI
 > Su README dice «open-source», pero la licencia del servidor es Elastic License 2.0: puedes usarlo y autoalojarlo, pero no ofrecerlo como servicio gestionado a terceros. Si eso no te afecta, es una buena opción; si redistribuyes, revísalo.

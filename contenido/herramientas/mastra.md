@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [TypeScript]
 url: https://www.npmjs.com/package/@mastra/core
 repositorio: https://github.com/mastra-ai/mastra
-version: "1.80.0"
-revisado: 2026-10-29
+version: "1.91.0"
+revisado: 2026-12-23
 ---
 
 Mastra es un framework de agentes para TypeScript. Un `Agent` reúne instrucciones, modelo y herramientas creadas con `createTool` (esquemas de entrada y salida con zod), y `agente.generate(…, { maxSteps })` ejecuta el [[glosario/bucle-agentico|bucle]] hasta la respuesta.

@@ -38,7 +38,7 @@ Este diseño en dos etapas se resume así: **recupera con generosidad, entrega c
 
 La diferencia entre las dos etapas tiene nombre, y conviene conocerlo porque aparece en toda la documentación:
 
-| | [[glosario/bi-encoder|Bi-encoder]] (modelo de *embeddings*) | [[glosario/cross-encoder|Cross-encoder]] (reranker) |
+| | [[glosario/bi-encoder\|Bi-encoder]] (modelo de *embeddings*) | [[glosario/cross-encoder\|Cross-encoder]] (reranker) |
 |---|---|---|
 | Qué procesa | Consulta y documento **por separado**: `consulta → vector`, `documento → vector` | El par **junto**: `[consulta + documento] → puntuación` |
 | Cuándo calcula | Los vectores de documentos, al indexar; en la consulta solo vectoriza la pregunta | Todo en el momento de la consulta, par a par |
@@ -157,6 +157,8 @@ Tres detalles que importan:
 
 > [!consejo] Usa la relevancia para abstenerte
 > Si ningún fragmento llega a 2, probablemente la respuesta no está en tus documentos. Es mejor decirlo que dejar que el modelo improvise. Lo usarás en [[roadmap/30-contexto-y-rag/05-respuestas-con-citas]].
+
+Ese umbral es la base de la [[glosario/abstencion|abstención]]. Fíjalo con preguntas etiquetadas, incluidas algunas cuya respuesta no está en el corpus; el detalle está en [[rag/reranking-y-contexto]].
 
 ## Coste y latencia
 

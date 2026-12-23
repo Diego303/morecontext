@@ -20,10 +20,10 @@ Buena parte del harness ya no es de un solo producto. Las herramientas, las inst
 
 | Pieza del harness | Estándar | Qué intercambias |
 |---|---|---|
-| Herramientas y servicios externos | [[glosario/mcp|MCP]] | Herramientas, recursos y prompts de un servidor |
-| Instrucciones del proyecto | [[glosario/agents-md|AGENTS.md]] | Un Markdown en la raíz del repositorio |
+| Herramientas y servicios externos | [[glosario/mcp\|MCP]] | Herramientas, recursos y prompts de un servidor |
+| Instrucciones del proyecto | [[glosario/agents-md\|AGENTS.md]] | Un Markdown en la raíz del repositorio |
 | Procedimientos y conocimiento | Agent Skills | Una carpeta con `SKILL.md`, scripts y referencias |
-| Delegar en otro agente | [[glosario/a2a|A2A]] | Tareas con estado, mensajes y artefactos |
+| Delegar en otro agente | [[glosario/a2a\|A2A]] | Tareas con estado, mensajes y artefactos |
 
 MCP y A2A son protocolos: mensajes entre procesos. AGENTS.md y Agent Skills son formatos de archivo: lo que el agente lee del disco.
 

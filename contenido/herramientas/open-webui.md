@@ -10,8 +10,8 @@ open_source: false
 lenguajes: [Python]
 url: https://docs.openwebui.com
 repositorio: https://github.com/open-webui/open-webui
-version: "0.12.5"
-revisado: 2026-10-29
+version: "0.14.3"
+revisado: 2026-12-23
 ---
 
 Open WebUI es una interfaz web de chat que instalas en tu servidor. Habla con [[herramientas/ollama]] y con cualquier API compatible con OpenAI, y añade lo que un equipo pide a un «ChatGPT interno»: usuarios y grupos con permisos, bases de conocimiento con [[glosario/rag]], modelos personalizados con instrucciones y herramientas, y «Open Terminal» para que un agente ejecute código. Puede funcionar sin conexión a internet.

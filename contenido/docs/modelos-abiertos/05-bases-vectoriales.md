@@ -12,17 +12,17 @@ Una **base vectorial** ([[glosario/vector-store|vector store]]) guarda los embed
 
 ## Comparativa
 
-| Base | Versión (oct. 2026) | Licencia | Híbrida | Filtros y multitenencia | Encaja cuando |
+| Base | Versión (dic. 2026) | Licencia | Híbrida | Filtros y multitenencia | Encaja cuando |
 |---|---|---|---|---|---|
-| [[herramientas/pgvector\|pgvector]] (Postgres) | 0.8.7 | Extensión: PostgreSQL License (revísala en el repo); cliente Python `pgvector`: MIT | Sí, en SQL: `tsvector` + RRF (sin operador nativo) | `WHERE` normal, índices parciales, particionado, `iterative_scan` | Ya tienes Postgres, hasta varios millones de fragmentos, quieres transacciones |
-| [[herramientas/qdrant\|Qdrant]] | servidor y cliente 1.20.0 (22 oct.) | Apache-2.0 | Sí: denso + *sparse* y BM25 sobre texto (1.20); fusión RRF o DBSF | Filtros por payload; índice `is_tenant=True` | Base dedicada con filtros ricos y multitenencia |
+| [[herramientas/pgvector\|pgvector]] (Postgres) | 1.0.0 (8 dic.) | Extensión: PostgreSQL License (revísala en el repo); cliente Python `pgvector`: MIT | Sí, en SQL: `tsvector` + RRF (sin operador nativo) | `WHERE` normal, índices parciales, particionado, `iterative_scan` | Ya tienes Postgres, hasta varios millones de fragmentos, quieres transacciones |
+| [[herramientas/qdrant\|Qdrant]] | servidor y cliente 1.21.0 (21 dic.) | Apache-2.0 | Sí: denso + *sparse* y BM25 sobre texto (1.20); fusión RRF o DBSF | Filtros por payload; índice `is_tenant=True` | Base dedicada con filtros ricos y multitenencia |
 | [[herramientas/chroma\|Chroma]] | 1.5.9 | Apache-2.0 | **Solo en Chroma Cloud** | `where`, `where_document` | Prototipos locales |
-| [[herramientas/lancedb\|LanceDB]] | 0.41.0 | Apache-2.0 | Sí, en local: FTS + vector con `RRFReranker` | `.where("…")` en SQL | Embebida, sin servidor, datos en ficheros |
-| Weaviate | 1.39 | BSD-3 (cliente) | Sí (`hybrid`, BM25) | Multitenencia nativa | Plataforma con módulos |
-| Milvus | 3.0 | Apache-2.0 | Sí (función BM25 → *sparse*) | Particiones | Escala grande y distribuida |
-| Elasticsearch · OpenSearch | Varias | Binarios de Elastic solo ELv2 · OpenSearch Apache-2.0 | Sí | Sí | Ya tienes uno de los dos |
+| [[herramientas/lancedb\|LanceDB]] | 0.42.1 | Apache-2.0 | Sí, en local: FTS + vector con `RRFReranker` | `.where("…")` en SQL | Embebida, sin servidor, datos en ficheros |
+| [[herramientas/weaviate\|Weaviate]] | 1.41.3 | BSD-3-Clause, salvo el directorio `wl` (licencia empresarial) | Sí (`hybrid`, BM25) | Multitenencia nativa | Plataforma con módulos |
+| [[herramientas/milvus\|Milvus]] | 3.0.8 | Apache-2.0 | Sí (función BM25 → *sparse*) | Particiones | Escala grande y distribuida |
+| [[herramientas/elasticsearch\|Elasticsearch]] · [[herramientas/opensearch\|OpenSearch]] | 9.6.0 · 3.10.1 | Elastic: código AGPLv3, SSPL o ELv2; distribución por defecto con ELv2 · OpenSearch Apache-2.0 | Sí | Sí | Ya tienes uno de los dos |
 
-Datos de versiones y licencias del informe de infraestructura abierta del 29 oct. 2026, contrastados con PyPI y la documentación de cada proyecto ([pgvector](https://github.com/pgvector/pgvector), [Qdrant](https://qdrant.tech/documentation/search/hybrid-queries/), [Chroma](https://docs.trychroma.com/cloud/search-api/overview)). Cómo funcionan por dentro HNSW, IVF y la cuantización: [[cursos/rag-a-fondo/04-bases-vectoriales-por-dentro]].
+Versiones comprobadas el 23 dic. 2026 en PyPI y en el repositorio de cada proyecto; licencias del informe de infraestructura abierta del 29 oct. 2026, contrastadas con PyPI y la documentación de cada proyecto ([pgvector](https://github.com/pgvector/pgvector), [Qdrant](https://qdrant.tech/documentation/search/hybrid-queries/), [Chroma](https://docs.trychroma.com/cloud/search-api/overview)). Cómo funcionan por dentro HNSW, IVF y la cuantización: [[cursos/rag-a-fondo/04-bases-vectoriales-por-dentro]].
 
 ## pgvector
 
@@ -31,7 +31,7 @@ Datos de versiones y licencias del informe de infraestructura abierta del 29 oct
 | | HNSW | IVFFlat |
 |---|---|---|
 | Parámetros de construcción | `m` = 16 y `ef_construction` = 64 por defecto | `lists`: filas / 1000 hasta 1 M de filas; √filas por encima |
-| Parámetro de consulta | `hnsw.ef_search` = 40 por defecto | `ivfflat.probes` = 1 por defecto (empieza por √lists) |
+| Parámetro de consulta | `hnsw.ef_search` = 40 por defecto | `ivfflat.probes` = √lists por defecto desde la 1.0 (antes, 1) |
 | Cuándo crear el índice | Cuando quieras; admite inserciones | **Después** de cargar los datos: los centroides salen de ellos |
 | Calidad frente a velocidad | Mejor recall a igual velocidad; más memoria y construcción más lenta | Construye rápido y ocupa menos; recall más sensible a `probes` |
 
@@ -85,11 +85,11 @@ Con cuatro filas de juguete (vectores de 3 dimensiones, una de otro tenant) y la
 2 0.0159 Horario del servicio de soporte técnico
 ```
 
-El fragmento 1 sale primero en las dos listas (1/61 + 1/61); el 3 y el 2 solo aparecen en la semántica. La fila del otro tenant no sale nunca. En la misma prueba, `SHOW hnsw.ef_search` devolvió 40, `SHOW ivfflat.probes` 1 y `SHOW hnsw.iterative_scan` `off`: los valores por defecto documentados.
+El fragmento 1 sale primero en las dos listas (1/61 + 1/61); el 3 y el 2 solo aparecen en la semántica. La fila del otro tenant no sale nunca. En la misma prueba, `SHOW hnsw.ef_search` devolvió 40, `SHOW ivfflat.probes` 1 y `SHOW hnsw.iterative_scan` `off`: los valores por defecto documentados de la 0.8.7. La 1.0 cambia los dos últimos: √lists y `strict_order`.
 
 Tres trampas de pgvector:
 
-- **El filtro va después del índice aproximado.** Con un `WHERE tenant_id = …` muy selectivo y sin `iterative_scan`, HNSW puede devolver menos filas que el `LIMIT`. Actívalo (`relaxed_order` o `strict_order`).
+- **El filtro va después del índice aproximado.** Con un `WHERE tenant_id = …` muy selectivo y sin `iterative_scan`, HNSW puede devolver menos filas que el `LIMIT`. Hasta la 0.8, actívalo (`relaxed_order` o `strict_order`); desde la 1.0 viene activado por defecto en modo `strict_order`.
 - **`halfvec` solo se usa si repites la expresión.** El índice `USING hnsw ((embedding::halfvec(1024)) halfvec_cosine_ops)` ahorra memoria, pero la consulta debe ordenar por `embedding::halfvec(1024) <=> $1::halfvec(1024)`.
 - **Tablas pequeñas no usan el índice**: Postgres prefiere un *seq scan*. Comprueba con `EXPLAIN` sobre datos de tamaño real, no sobre diez filas.
 

@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://ollama.com
 repositorio: https://github.com/ollama/ollama
-version: "0.40.12"
-revisado: 2026-10-29
+version: "0.40.25"
+revisado: 2026-12-23
 ---
 
 Ollama es un servidor que corre en tu máquina: descarga modelos de [[glosario/pesos-abiertos]] (en formato [[glosario/gguf]] y MLX), decide cuánto cargar en GPU y cuánto en CPU, y los sirve por HTTP en `127.0.0.1:11434`. Expone tres APIs: la nativa (`/api/chat`), una compatible con OpenAI (`/v1`) y otra compatible con Anthropic (`/v1/messages`). Licencia MIT, tanto el servidor (el `LICENSE` del repositorio) como los clientes oficiales de Python y JavaScript.

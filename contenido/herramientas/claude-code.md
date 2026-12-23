@@ -10,8 +10,8 @@ open_source: false
 lenguajes: [TypeScript]
 url: https://code.claude.com/docs
 repositorio: https://github.com/anthropics/claude-code
-version: "2.1.312"
-revisado: 2026-10-29
+version: "2.1.357"
+revisado: 2026-12-23
 ---
 
 Claude Code es el agente de código de Anthropic. Trabaja en tu repositorio desde la terminal (y desde el editor o en CI): lee ficheros, ejecuta comandos, edita y verifica en bucle. Se distribuye por npm (`@anthropic-ai/claude-code`) y es **propietario**: su licencia remite al README, no a una licencia open source. El repositorio público de GitHub sirve para incidencias y documentación, no contiene el código del agente. Se usa con una cuenta de Claude o con clave de API.

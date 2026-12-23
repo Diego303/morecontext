@@ -40,6 +40,12 @@ flowchart LR
 
 - [[plantillas/prompt-de-sistema-de-agente]] · [[plantillas/checklist-de-rag]] · [[plantillas/prompt-apuntes-de-video]]
 
+## Construir un RAG
+
+Además del checklist, tres piezas para la sección [[rag/index|RAG]]:
+
+- [[plantillas/prompt-rag-con-citas]] · [[plantillas/prompt-reescritura-de-consultas]] · [[plantillas/conjunto-de-evaluacion-rag]]
+
 ## Licencia
 
 Las plantillas son contenido de MoreContext y se publican con CC BY-SA 4.0 ([[paginas/licencia]]): puedes copiarlas, adaptarlas y usarlas en proyectos comerciales. Si publicas una versión adaptada como plantilla, atribuye con una línea y compártela con la misma licencia. ¿Tienes una que uses a diario? Propónla en [[paginas/contribuir]].

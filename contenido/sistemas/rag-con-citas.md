@@ -252,7 +252,7 @@ Lo probé con Qdrant en memoria, *embeddings* simulados y un modelo de chat fals
 
 | Pieza | Con el SDK de Claude | Con open source |
 |---|---|---|
-| Índice | El que tengas, más BM25 aparte | Qdrant con vector denso y BM25 sobre el *payload*, fusionados con `RrfQuery` en una consulta. Con Postgres, [[herramientas/pgvector|pgvector]] y `tsvector('spanish')`: [[recetas/rag-local-con-pgvector]] |
+| Índice | El que tengas, más BM25 aparte | Qdrant con vector denso y BM25 sobre el *payload*, fusionados con `RrfQuery` en una consulta. Con Postgres, [[herramientas/pgvector\|pgvector]] y `tsvector('spanish')`: [[recetas/rag-local-con-pgvector]] |
 | Permisos | `puede_ver` en tu código | Filtro de *payload* dentro de cada `Prefetch`, antes de fusionar |
 | Generación con esquema | `output_config.format` | `with_structured_output(..., method="json_schema")`; el modelo local no garantiza el esquema igual que la API, así que Pydantic valida al leer |
 | Contexto | 1M de tokens | Lo que fijes en `num_ctx`: seis fragmentos y el *prompt* deben caber |

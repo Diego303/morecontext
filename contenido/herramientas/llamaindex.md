@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python]
 url: https://llamaindex.ai
 repositorio: https://github.com/run-llama/llama_index
-version: "0.14.25"
-revisado: 2026-10-29
+version: "0.14.26"
+revisado: 2026-12-23
 ---
 
 LlamaIndex es un framework pensado para conectar modelos con tus datos: ingesta de documentos, índices, *retrievers* y [[glosario/rag|RAG]]. Encima trae agentes (`FunctionAgent`, `AgentWorkflow`) construidos sobre *Workflows*, un motor de pasos que se comunican por eventos.
 
-**Licencia**: MIT, open source (`llama-index-core` 0.14.25 y las integraciones como `llama-index-llms-anthropic` o `llama-index-llms-ollama`). Lo comercial: **LlamaCloud** y **LlamaParse** son servicios de pago de la misma empresa; no los necesitas para usar la librería.
+**Licencia**: MIT, open source (`llama-index-core` 0.14.26 y las integraciones como `llama-index-llms-anthropic` o `llama-index-llms-ollama`). Lo comercial: **LlamaCloud** y **LlamaParse** son servicios de pago de la misma empresa; no los necesitas para usar la librería.
 
 ## Para qué sirve
 

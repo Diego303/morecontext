@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python]
 url: https://github.com/stanfordnlp/dspy
 repositorio: https://github.com/stanfordnlp/dspy
-version: "3.4.1"
-revisado: 2026-10-29
+version: "3.5.1"
+revisado: 2026-12-23
 ---
 
 DSPy propone, con el lema de su README, `Programming—not prompting`. Declaras qué entra y qué sale de cada paso (una *signature*), lo envuelves en un módulo (`Predict`, `ChainOfThought`, `ReAct`…) y un optimizador ajusta los prompts, o los pesos, para maximizar una métrica sobre tus ejemplos.
 
-**Licencia**: MIT, open source. No tiene parte comercial conocida. Ojo con el estado: su clasificador en PyPI es «3 - Alpha», aunque vaya por la versión 3.4.1.
+**Licencia**: MIT, open source. No tiene parte comercial conocida. Ojo con el estado: su clasificador en PyPI es «3 - Alpha», aunque vaya por la versión 3.5.1.
 
 ## Para qué sirve
 

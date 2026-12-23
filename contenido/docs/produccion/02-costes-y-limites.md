@@ -51,7 +51,7 @@ Ordenadas por la relación entre esfuerzo e impacto habitual:
 | [[glosario/prompt-caching]] | Prefijos repetidos: prompt de sistema largo, herramientas, documentos, historial de un agente. | `cache_control` en el último bloque estable. Ver [[docs/contexto/02-prompt-caching]]. |
 | Modelo adecuado | Tareas que un modelo más pequeño resuelve igual de bien. | Mide con evals antes de bajar. Ver [[modelos/05-elegir-modelo-por-tarea]]. |
 | Procesamiento por lotes | Trabajo que no necesita respuesta inmediata: clasificar miles de documentos, evals nocturnas. | Descuento del 50 % a cambio de esperar. Ver abajo. |
-| Contexto más corto | Historiales que crecen sin control, documentos enteros cuando bastaba un fragmento. | Recuperación selectiva, [[glosario/compactacion|compactación]]. |
+| Contexto más corto | Historiales que crecen sin control, documentos enteros cuando bastaba un fragmento. | Recuperación selectiva, [[glosario/compactacion\|compactación]]. |
 | Menos salida | Respuestas más largas de lo necesario. | Pide brevedad, ajusta `max_tokens`, baja `effort` si usas razonamiento. |
 | Menos pasos | Agentes que dan vueltas. | Mejores descripciones de herramientas, herramientas que devuelven lo justo. |
 

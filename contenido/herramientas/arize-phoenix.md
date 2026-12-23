@@ -10,8 +10,8 @@ open_source: false
 lenguajes: [Python, TypeScript]
 url: https://arize.com/docs/phoenix/
 repositorio: https://github.com/Arize-ai/phoenix
-version: "20.27.0"
-revisado: 2026-10-29
+version: "23.2.0"
+revisado: 2026-12-23
 ---
 
 Arize Phoenix es un servidor de trazas y evals para aplicaciones con LLM. Recibe *spans* OpenTelemetry con las convenciones OpenInference, los muestra en una interfaz web (por defecto en `http://localhost:6006`) y permite evaluar respuestas y recuperaciones. Se arranca con `phoenix serve`, con Docker (`arizephoenix/phoenix`) o con Helm.

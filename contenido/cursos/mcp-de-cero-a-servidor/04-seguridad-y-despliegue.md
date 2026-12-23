@@ -38,11 +38,11 @@ flowchart LR
 | Amenaza | Cómo ocurre | Defensa principal |
 |---|---|---|
 | Argumentos maliciosos | un documento leído por el modelo le sugiere `leer_nota("../../.env")` o una consulta SQL dañina | validar cada argumento en el servidor; listas de permitidos; consultas parametrizadas |
-| Descripciones envenenadas ([[glosario/envenenamiento-de-herramientas|*tool poisoning*]]) | un servidor de terceros incluye instrucciones ocultas en la descripción de una herramienta | revisar descripciones completas al instalar y al actualizar; fijar versiones |
-| Cambio tras la aprobación ([[glosario/rug-pull|*rug pull*]]) | un servidor cambia sus descripciones o su comportamiento después de que lo revisaste | fijar versiones; guardar un hash de cada descripción y alertar cuando cambia `tools/list` |
+| Descripciones envenenadas ([[glosario/envenenamiento-de-herramientas\|*tool poisoning*]]) | un servidor de terceros incluye instrucciones ocultas en la descripción de una herramienta | revisar descripciones completas al instalar y al actualizar; fijar versiones |
+| Cambio tras la aprobación ([[glosario/rug-pull\|*rug pull*]]) | un servidor cambia sus descripciones o su comportamiento después de que lo revisaste | fijar versiones; guardar un hash de cada descripción y alertar cuando cambia `tools/list` |
 | Sombra entre servidores (*shadowing*) | la descripción de un servidor da instrucciones sobre cómo usar las herramientas de otro | fronteras entre servidores; no mezclar servidores de confianza y ajenos en la misma tarea |
 | Inyección en resultados | el servidor devuelve contenido de terceros (correos, webs, issues) con instrucciones | tratar los resultados como datos no fiables en el host; ver [[cursos/seguridad-y-prompt-injection/02-inyeccion-directa-e-indirecta]] |
-| Exceso de permisos | el servidor usa un token con más alcance del que necesita la tarea | credenciales de [[glosario/minimo-privilegio|mínimo privilegio]] por servidor |
+| Exceso de permisos | el servidor usa un token con más alcance del que necesita la tarea | credenciales de [[glosario/minimo-privilegio\|mínimo privilegio]] por servidor |
 | Suplantación (*confused deputy*) | un servidor remoto actúa con sus propios privilegios en nombre de un usuario que no los tiene | autorizar por usuario, no por servidor; consentimiento por cliente en proxies OAuth |
 | Secuestro de *handles* | el servidor guarda estado entre llamadas en identificadores que el modelo pasa como argumentos, y alguien usa uno ajeno | handles impredecibles y ligados al usuario; comprobar el dueño en cada llamada |
 | Ejecución de comandos | una herramienta concatena argumentos en un comando de shell | nunca `shell=True`; argumentos como lista; mejor aún, no ejecutar comandos |

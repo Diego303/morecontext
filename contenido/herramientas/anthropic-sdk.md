@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript, C#, Go, Java, PHP, Ruby]
 url: https://platform.claude.com/docs
 repositorio: https://github.com/anthropics/anthropic-sdk-python
-version: "2.3.0"
-revisado: 2026-10-29
+version: "2.25.0"
+revisado: 2026-12-23
 ---
 
 El SDK de Anthropic es el cliente oficial de la API de Mensajes de Claude: una llamada, una respuesta con bloques (`text`, `tool_use`, `thinking`…) y un `stop_reason`. No trae bucle de agente: lo escribes tú, y por eso es la referencia con la que MoreContext enseña el mecanismo.
 
-**Licencia**: el SDK de Python (`anthropic` 2.3.0) es Apache-2.0, open source. Lo comercial es la API: cada llamada se paga según el modelo y los tokens (consulta los precios en la documentación oficial). Hay SDK oficiales para TypeScript (`@anthropic-ai/sdk` 1.x), C#, Go, Java, PHP y Ruby.
+**Licencia**: el SDK de Python (`anthropic` 2.25.0) es Apache-2.0, open source. Lo comercial es la API: cada llamada se paga según el modelo y los tokens (consulta los precios en la documentación oficial). Hay SDK oficiales para TypeScript (`@anthropic-ai/sdk` 1.x), C#, Go, Java, PHP y Ruby.
 
 ## Para qué sirve
 

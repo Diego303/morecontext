@@ -16,10 +16,10 @@ Estado a 29 de octubre de 2026:
 
 | Motor | OpenAI Chat Completions | OpenAI Responses | Anthropic `/v1/messages` | Base URL habitual |
 |---|---|---|---|---|
-| [[herramientas/ollama|Ollama]] v0.40.12 | Sí (sin `tool_choice`) | Sí, sin estado | Sí (sin `tool_choice`, caché ni `count_tokens`) | `http://localhost:11434/v1` · Anthropic: `http://localhost:11434` |
-| [[herramientas/vllm|vLLM]] 0.32.0 | Sí, con `tool_choice` | Sí | Sí, con lagunas (RFC #58647) | `http://localhost:8000/v1` |
-| [[herramientas/llama-cpp|llama.cpp]] v0.7.0 | Sí | Sí | Sí | `http://localhost:9931/v1` (puerto por defecto desde v0.7.0) |
-| [[herramientas/lm-studio|LM Studio]] 0.4.x | Sí | Sí | Desde 0.4.1 | `http://localhost:1234/v1` |
+| [[herramientas/ollama\|Ollama]] v0.40.12 | Sí (sin `tool_choice`) | Sí, sin estado | Sí (sin `tool_choice`, caché ni `count_tokens`) | `http://localhost:11434/v1` · Anthropic: `http://localhost:11434` |
+| [[herramientas/vllm\|vLLM]] 0.32.0 | Sí, con `tool_choice` | Sí | Sí, con lagunas (RFC #58647) | `http://localhost:8000/v1` |
+| [[herramientas/llama-cpp\|llama.cpp]] v0.7.0 | Sí | Sí | Sí | `http://localhost:9931/v1` (puerto por defecto desde v0.7.0) |
+| [[herramientas/lm-studio\|LM Studio]] 0.4.x | Sí | Sí | Desde 0.4.1 | `http://localhost:1234/v1` |
 | SGLang 0.5.22 | Sí | sin confirmar | En el router | `http://localhost:30000/v1` |
 | LiteLLM *proxy* | Sí | sin confirmar | Sí | `http://localhost:4000` |
 

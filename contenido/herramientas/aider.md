@@ -11,7 +11,7 @@ lenguajes: [Python]
 url: https://aider.chat
 repositorio: https://github.com/Aider-AI/aider
 version: "0.86.2"
-revisado: 2026-10-29
+revisado: 2026-12-23
 ---
 
 Aider es una herramienta de terminal para programar en pareja con un modelo, con licencia Apache-2.0. Le dices qué ficheros entran en la conversación y qué cambio quieres; él edita, y **cada cambio queda como un commit de git** con un mensaje razonable, así que deshacer es `git` normal. Construye un mapa del repositorio para dar contexto al modelo en proyectos grandes y se conecta a casi cualquier LLM, incluidos modelos locales.

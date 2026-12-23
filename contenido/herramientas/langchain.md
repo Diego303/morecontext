@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://docs.langchain.com/
 repositorio: https://github.com/langchain-ai/langchain
-version: "1.4.7"
-revisado: 2026-10-29
+version: "1.7.1"
+revisado: 2026-12-23
 ---
 
 LangChain es una librería para construir agentes con el [[glosario/bucle-agentico|bucle agéntico]] ya resuelto: `create_agent` llama al modelo, ejecuta las herramientas y repite hasta la respuesta. Desde la 1.0 el paquete se ha reducido a lo esencial (agentes, mensajes, herramientas, modelos) y lo antiguo vive en `langchain-classic`.

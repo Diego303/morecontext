@@ -113,6 +113,8 @@ El esquema garantiza la forma del JSON ([[glosario/salida-estructurada]]), pero 
 
 Muchos fragmentos no dicen de qué hablan. «Los ingresos crecieron un 3 % respecto al trimestre anterior» no menciona empresa ni trimestre; ninguna búsqueda lo asociará a «ingresos de ACME en el T2». Anthropic publicó el 19 de septiembre de 2024 el método [*Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval) (la página se titula hoy *Contextual retrieval in AI systems*): antes de indexar, un modelo escribe para cada fragmento una o dos frases que lo sitúan dentro de su documento, y ese contexto se antepone al fragmento **tanto en el índice vectorial como en el BM25**. En sus pruebas, medidas como fallos de recuperación en el top 20 (1 − recall@20), los fallos bajaron un 35 % con embeddings contextuales, un 49 % al añadir BM25 contextual y un 67 % al sumar reranking. Son sus datos y su configuración: mide en los tuyos.
 
+La tabla con la tasa de fallos de cada escalón, y los demás detalles del artículo, está en [[rag/recuperacion]].
+
 La objeción obvia es el coste: hay que enviar el documento entero una vez por fragmento. Con [[glosario/prompt-caching|prompt caching]] el documento se cachea en la primera llamada y las siguientes lo leen de caché, que es mucho más barato y rápido.
 
 ```python title="contextual.py"
@@ -155,7 +157,7 @@ Puntos prácticos:
 | Fallan consultas con códigos, siglas o nombres exactos | añadir BM25 y fusión |
 | El fragmento correcto aparece en el top 50 pero no en el top 5 | reranking |
 | El fragmento correcto no aparece en el top 50 aunque contiene la respuesta | recuperación contextual |
-| Las preguntas de seguimiento («¿y para empresas?») fallan | [[glosario/reescritura-de-consulta|reescribir la consulta]] con el historial antes de buscar ([[cursos/rag-a-fondo/05-tecnicas-avanzadas-de-recuperacion|lección 5]]) |
+| Las preguntas de seguimiento («¿y para empresas?») fallan | [[glosario/reescritura-de-consulta\|reescribir la consulta]] con el historial antes de buscar ([[cursos/rag-a-fondo/05-tecnicas-avanzadas-de-recuperacion\|lección 5]]) |
 | Preguntas que mezclan varios temas o necesitan dos saltos | descomposición o multi-query (lección 5) |
 | Aparecen resultados de versiones o idiomas equivocados | filtros por metadatos |
 

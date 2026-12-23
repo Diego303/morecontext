@@ -24,6 +24,7 @@ Tiene dos fases. **Indexar**: trocear los documentos ([[glosario/chunking]]), ca
 
 ## Ver también
 
+- [[rag/index]]: la referencia completa, pieza a pieza.
 - [[docs/contexto/03-rag]]
 - [[cursos/rag-a-fondo/01-anatomia-de-un-rag]]
 - [[sistemas/rag-con-citas]]

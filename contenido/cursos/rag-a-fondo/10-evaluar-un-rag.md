@@ -218,6 +218,10 @@ Ejecuta el banco con cada variante y pon las métricas en una tabla, junto con c
 
 Mira siempre algunas trazas de los casos que cambiaron de resultado. Los números te dicen dónde mirar; las trazas te dicen por qué.
 
+Antes de elegir métricas nuevas, haz un [[glosario/analisis-de-errores|análisis de errores]]: lee una muestra de fallos, ponles nombre y cuenta cuántos hay de cada tipo. Te dice qué arreglar primero y qué métrica falta en tu banco ([[rag/evaluacion]]).
+
+Al clasificar un fallo, pregunta también si el [[glosario/contexto-suficiente|contexto era suficiente]]: si contenía todo lo necesario para responder. Google Research propuso separar así la relevancia de la suficiencia, y su clasificador automático acertó el 93 % al decidirlo ([Sufficient Context](https://arxiv.org/abs/2411.06037)). Si el contexto no bastaba, el problema está en la recuperación o en el corpus, y cambiar de modelo no lo arregla ([[rag/conocimiento]]).
+
 ## Ejercicio
 
 > [!ejercicio] Proyecto del curso: el informe comparativo

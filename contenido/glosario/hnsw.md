@@ -21,7 +21,7 @@ CREATE INDEX ON fragmentos USING hnsw (embedding vector_cosine_ops)
 SET hnsw.ef_search = 100;                -- por defecto 40
 ```
 
-En Qdrant se llaman `m` y `ef_construct` (configuración de la colección) y `hnsw_ef` (en la búsqueda). Sube `ef_search` antes de reconstruir el índice: es lo único que se cambia en caliente. Si filtras por metadatos, recuerda que en pgvector el filtro se aplica después del índice; `hnsw.iterative_scan = relaxed_order` evita quedarte con menos resultados de los pedidos.
+En Qdrant se llaman `m` y `ef_construct` (configuración de la colección) y `hnsw_ef` (en la búsqueda). Sube `ef_search` antes de reconstruir el índice: es lo único que se cambia en caliente. Si filtras por metadatos, recuerda que en pgvector el filtro se aplica después del índice; el escaneo iterativo (`hnsw.iterative_scan`, activado por defecto desde la 1.0) evita quedarte con menos resultados de los pedidos.
 
 ## No confundir con
 

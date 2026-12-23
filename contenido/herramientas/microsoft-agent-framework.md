@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://github.com/microsoft/agent-framework
 repositorio: https://github.com/microsoft/agent-framework
-version: "1.23.0"
-revisado: 2026-10-29
+version: "1.29.0"
+revisado: 2026-12-23
 ---
 
 Microsoft Agent Framework (`agent-framework`) es el framework de agentes de Microsoft. Un `Agent` recibe un cliente de modelo, instrucciones, herramientas, *middleware* y una estrategia de compactación; `WorkflowBuilder` y los `Executor` componen flujos de varios pasos.

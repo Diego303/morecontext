@@ -35,6 +35,7 @@ flowchart LR
 - Para **aprender** embeddings, chunking, búsqueda híbrida y memoria con ejercicios, sigue [[roadmap/30-contexto-y-rag/index]].
 - Para profundizar en recuperación, el curso [[cursos/rag-a-fondo/index]]. Para el contexto como disciplina, [[disciplinas/context-engineering]] y el curso [[cursos/context-engineering/index]].
 - Un sistema completo que junta todo esto: [[sistemas/rag-con-citas]].
+- La referencia completa de RAG, pieza a pieza y con fuentes: [[rag/index]].
 - Para bases vectoriales y embeddings abiertos, [[docs/modelos-abiertos/05-bases-vectoriales]] y [[docs/modelos-abiertos/04-embeddings-y-rerankers]].
 
 > [!consejo] Menos contexto suele ser mejor contexto

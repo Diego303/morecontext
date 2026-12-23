@@ -22,8 +22,8 @@ Un RAG tiene tres modelos o motores, y en la versión local los tres son abierto
 
 | Pieza | Aquí | Alternativas abiertas |
 |---|---|---|
-| Modelo de [[glosario/embeddings|embeddings]] | `qwen3-embedding:0.6b` en Ollama | `bge-m3`, `embeddinggemma`, `nomic-embed-text` (todos en la biblioteca de Ollama) |
-| Base vectorial | [[herramientas/pgvector|pgvector]] 0.8.7 en un Postgres en Docker | [[herramientas/qdrant|Qdrant]], LanceDB, Chroma |
+| Modelo de [[glosario/embeddings\|embeddings]] | `qwen3-embedding:0.6b` en Ollama | `bge-m3`, `embeddinggemma`, `nomic-embed-text` (todos en la biblioteca de Ollama) |
+| Base vectorial | [[herramientas/pgvector\|pgvector]] 0.8.7 en un Postgres en Docker | [[herramientas/qdrant\|Qdrant]], LanceDB, Chroma |
 | Modelo generador | `qwen3.6:27b` en Ollama | Cualquiera de la lección 2 que quepa en tu máquina |
 
 Elegimos pgvector porque, si ya tienes Postgres, es un sistema menos que operar: transacciones, copias de seguridad y permisos de siempre. Y porque permite la [[glosario/busqueda-hibrida|búsqueda híbrida]] en una sola consulta SQL: similitud vectorial más búsqueda léxica con `tsvector('spanish')`, fusionadas con [[glosario/rrf|RRF]].
@@ -222,7 +222,7 @@ def reordenar(pregunta: str, fragmentos: list[tuple[str, str]], k: int = 4) -> l
 ## Errores frecuentes
 
 - **Mezclar vectores de dos modelos de embeddings** en la misma tabla tras cambiar de modelo. Reindexa.
-- **Filtros muy selectivos que devuelven menos de k filas.** El filtro se aplica después del índice aproximado: `SET hnsw.iterative_scan = relaxed_order`.
+- **Filtros muy selectivos que devuelven menos de k filas.** El filtro se aplica después del índice aproximado: `SET hnsw.iterative_scan = relaxed_order` (desde pgvector 1.0 viene activado por defecto, en modo `strict_order`).
 - **`num_ctx` corto en el generador.** Cuatro fragmentos de 1200 caracteres más el sistema caben en 16k, pero veinte no.
 - **No probar preguntas sin respuesta.** El modelo responde con lo que «sabe» y nadie lo detecta.
 

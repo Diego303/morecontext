@@ -10,8 +10,8 @@ open_source: false
 lenguajes: [Python, TypeScript]
 url: https://lmstudio.ai
 repositorio: https://github.com/lmstudio-ai
-version: "0.4.1"
-revisado: 2026-10-29
+version: "0.4.32"
+revisado: 2026-12-23
 ---
 
 LM Studio es una aplicación de escritorio para buscar, descargar y ejecutar modelos de [[glosario/pesos-abiertos]] con interfaz gráfica. Además del chat, levanta un servidor local con API compatible con OpenAI (incluido `/v1/responses`), compatible con Anthropic (`/v1/messages`, desde la 0.4.1) y una REST nativa (`/api/v1`, desde la 0.4.0). **La aplicación es gratuita pero no es open source**; su SDK de JavaScript (`@lmstudio/sdk`) y el de Python (`lmstudio`) se publican aparte (el de npm declara MIT; el de PyPI no declara licencia en sus metadatos). Consulta la licencia de cada repositorio antes de integrarlos.
