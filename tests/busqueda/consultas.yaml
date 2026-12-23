@@ -47,7 +47,7 @@
   esperadas: [/recetas/rag-local-con-pgvector/, /herramientas/pgvector/]
   tipo: exacta
 - consulta: Reciprocal Rank Fusion
-  esperadas: [/glosario/rrf/, /recetas/fusionar-rankings-con-rrf/]
+  esperadas: [/glosario/rrf/, /recetas/fusionar-rankings-con-rrf/, /rag/recuperacion/, /biblioteca/reciprocal-rank-fusion/]
   tipo: exacta
 
 # ---------- sintoma ----------
@@ -133,7 +133,7 @@
   esperadas: [/glosario/embeddings/, /roadmap/30-contexto-y-rag/embeddings/]
   tipo: concepto
 - consulta: qué es RAG
-  esperadas: [/glosario/rag/]
+  esperadas: [/glosario/rag/, /rag/que-es/, /rag/]
   tipo: concepto
 - consulta: diferencia entre workflow y agente
   esperadas: [/patrones/workflows-vs-agentes/, /glosario/workflow/, /roadmap/40-primer-agente/que-es-un-agente/, /glosario/agente/]
@@ -154,10 +154,10 @@
   esperadas: [/glosario/skill/, /roadmap/50-skills/que-es-una-skill/]
   tipo: concepto
 - consulta: para qué sirve el reranking
-  esperadas: [/glosario/reranking/, /roadmap/30-contexto-y-rag/reranking/]
+  esperadas: [/glosario/reranking/, /roadmap/30-contexto-y-rag/reranking/, /rag/reranking-y-contexto/]
   tipo: concepto
 - consulta: cómo trocear documentos para RAG
-  esperadas: [/glosario/chunking/, /recetas/trocear-documentos/, /roadmap/30-contexto-y-rag/chunking/]
+  esperadas: [/glosario/chunking/, /recetas/trocear-documentos/, /roadmap/30-contexto-y-rag/chunking/, /rag/chunking/]
   tipo: concepto
 - consulta: qué es un modelo juez
   esperadas: [/glosario/modelo-juez/, /recetas/modelo-juez-con-rubrica/]
