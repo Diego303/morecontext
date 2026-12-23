@@ -12,15 +12,15 @@ La **ingesta** es el paso que convierte tus documentos (PDF, Word, presentacione
 
 ## Las opciones
 
-| Herramienta | Versión (oct. 2026) | Licencia | Qué hace bien | Uso mínimo |
+| Herramienta | Versión (dic. 2026) | Licencia | Qué hace bien | Uso mínimo |
 |---|---|---|---|---|
-| [[herramientas/docling\|Docling]] (LF AI & Data) | 2.145.0 | Código MIT; cada modelo con su licencia | PDF con maquetación, orden de lectura, tablas y fórmulas; DOCX, PPTX, XLSX, HTML, imágenes; OCR; VLM GraniteDocling; servidor MCP y `docling-serve` | `DocumentConverter().convert(src).document.export_to_markdown()` |
-| PyMuPDF | 2.0 (19 oct.) | **AGPL-3.0 o licencia comercial** | Rápido y sin modelos pesados: `to_markdown()`, `to_json()`, `find_tables()`, OCR con Tesseract | `pymupdf.open(p).to_markdown()` |
-| marker | 2.1.0 | Código Apache-2.0; **pesos con OpenRAIL-M modificada** | PDF a Markdown o JSON con modelos; modo tabla y OCR | `marker_single archivo.pdf` |
-| MinerU | 4.1.2 | **MinerU Open Source License** (Apache 2.0 con condiciones adicionales) | PDF complejos, tablas y fórmulas; biblioteca de documentos con localizadores por página y bloque | `mineru parse documento.pdf --json` |
-| Unstructured | 0.27.35 | Apache-2.0 | Particionado multiformato | `partition(filename=…)` |
+| [[herramientas/docling\|Docling]] (LF AI & Data) | 2.159.1 | Código MIT; cada modelo con su licencia | PDF con maquetación, orden de lectura, tablas y fórmulas; DOCX, PPTX, XLSX, HTML, imágenes; OCR; VLM GraniteDocling; servidor MCP y `docling-serve` | `DocumentConverter().convert(src).document.export_to_markdown()` |
+| PyMuPDF | 2.3 (18 dic.) | **AGPL-3.0 o licencia comercial** | Rápido y sin modelos pesados: `to_markdown()`, `to_json()`, `find_tables()`, OCR con Tesseract | `pymupdf.open(p).to_markdown()` |
+| [[herramientas/marker\|marker]] | 2.2.1 | Código Apache-2.0; **pesos con OpenRAIL-M modificada** | PDF a Markdown o JSON con modelos; modo tabla y OCR | `marker_single archivo.pdf` |
+| [[herramientas/mineru\|MinerU]] | 4.4.6 | **MinerU Open Source License** (Apache 2.0 con condiciones adicionales) | PDF complejos, tablas y fórmulas; biblioteca de documentos con localizadores por página y bloque | `mineru parse documento.pdf --json` |
+| [[herramientas/unstructured\|Unstructured]] | 0.27.40 | Apache-2.0 | Particionado multiformato | `partition(filename=…)` |
 
-Versiones y licencias según PyPI y el README de cada proyecto a 29 de octubre de 2026.
+Versiones según PyPI a 23 de diciembre de 2026; licencias según PyPI y el README de cada proyecto.
 
 ## Licencias: lo primero que decides
 

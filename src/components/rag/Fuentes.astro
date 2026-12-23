@@ -1,0 +1,8 @@
+---
+// Fuentes de un bloque de /rag/: reutiliza el componente de harness (mismo tipo Fuente y mismo estilo).
+import FuentesHarness from '../harness/Fuentes.astro';
+import type { Fuente } from '../../lib/rag/datos/fuentes';
+interface Props { lista: Fuente[]; prefijo?: string; class?: string }
+const { lista, prefijo, class: cls } = Astro.props;
+---
+<FuentesHarness lista={lista} prefijo={prefijo} class={cls} />

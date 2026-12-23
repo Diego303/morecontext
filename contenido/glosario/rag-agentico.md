@@ -21,6 +21,7 @@ Brilla con preguntas [[glosario/multi-hop]], fuentes diversas (documentos, SQL, 
 
 ## Ver también
 
+- [[rag/agentico]]
 - [[cursos/rag-a-fondo/09-cuando-el-rag-vectorial-no-basta]]
 - [[docs/contexto/03-rag]]
 - [[patrones/08-agente-autonomo]]

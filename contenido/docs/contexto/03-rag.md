@@ -14,6 +14,9 @@ relacionados: ["[[glosario/rag]]", "[[cursos/rag-a-fondo/index]]", "[[sistemas/r
 
 Este artículo es la referencia de las piezas. El aprendizaje paso a paso está en [[roadmap/30-contexto-y-rag/index]] y en el curso [[cursos/rag-a-fondo/index]].
 
+> [!nota] La referencia completa
+> La referencia completa, pieza a pieza, está en [[rag/index]].
+
 ## Las dos fases
 
 ```mermaid
@@ -169,10 +172,11 @@ Con ventanas de 1M de tokens, la primera pregunta es si necesitas un RAG. Las co
 
 - Li et al., 2024, [*Retrieval Augmented Generation or Long-Context LLMs?*](https://arxiv.org/abs/2407.16833): con recursos suficientes, el contexto largo gana de media en calidad, pero el RAG es mucho más barato. Proponen enrutar (*Self-Route*): que el modelo decida si le basta lo recuperado o necesita el documento entero.
 - Li et al., ICML 2025, [*LaRA: … No Silver Bullet for LC or RAG Routing*](https://arxiv.org/abs/2502.09977): la elección depende del modelo, de la longitud del contexto, del tipo de tarea y de la calidad de la recuperación.
+- Anthropic, 2024, [*Introducing Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval): si la base de conocimiento ocupa menos de 200.000 tokens, unas 500 páginas, recomienda probar primero a meterla entera en el prompt con caché.
 
 | Situación | Punto de partida |
 |---|---|
-| Base pequeña y estable (cabe con holgura en la ventana) | Todo en el prompt con [[docs/contexto/02-prompt-caching|caché]] |
+| Base pequeña y estable (cabe con holgura en la ventana) | Todo en el prompt con [[docs/contexto/02-prompt-caching\|caché]] |
 | Base mediana o que cambia | RAG híbrido con recuperación contextual y *reranking* |
 | Preguntas globales sobre todo el corpus («¿qué temas se repiten?») | GraphRAG o LightRAG |
 | Agente que busca según avanza | RAG como herramienta |
@@ -183,10 +187,11 @@ Mide las dos opciones con tus preguntas antes de decidir: la latencia y el coste
 
 | Técnica | Qué cambia | Referencia | Dónde se explica |
 |---|---|---|---|
-| [[glosario/late-chunking|Late chunking]] | Pasa el documento entero por un modelo de embeddings de contexto largo y trocea después, antes de promediar: cada fragmento conserva el contexto del documento | Günther et al. (Jina AI), 2024, [*Late Chunking*](https://arxiv.org/abs/2409.04701) | [[cursos/rag-a-fondo/03-recuperar-bien]] |
-| ColBERT ([[glosario/interaccion-tardia|interacción tardía]]) | Un vector por token y puntuación MaxSim entre consulta y documento: más precisa que un vector por fragmento, con más almacenamiento | Khattab y Zaharia, 2020, [*ColBERT*](https://arxiv.org/abs/2004.12832) | [[cursos/rag-a-fondo/03-recuperar-bien]] |
-| [[glosario/graphrag|GraphRAG]] | Grafo de entidades y resúmenes de comunidades para preguntas que abarcan todo el corpus | Edge et al. (Microsoft), 2024, [*From Local to Global*](https://arxiv.org/abs/2404.16130); variante ligera: Guo et al., 2024, [*LightRAG*](https://arxiv.org/abs/2410.05779) | [[cursos/rag-a-fondo/09-cuando-el-rag-vectorial-no-basta]] |
+| [[glosario/late-chunking\|Late chunking]] | Pasa el documento entero por un modelo de embeddings de contexto largo y trocea después, antes de promediar: cada fragmento conserva el contexto del documento | Günther et al. (Jina AI), 2024, [*Late Chunking*](https://arxiv.org/abs/2409.04701) | [[rag/chunking]] |
+| ColBERT ([[glosario/interaccion-tardia\|interacción tardía]]) | Un vector por token y puntuación MaxSim entre consulta y documento: más precisa que un vector por fragmento, con más almacenamiento | Khattab y Zaharia, 2020, [*ColBERT*](https://arxiv.org/abs/2004.12832) | [[rag/embeddings]] |
+| [[glosario/graphrag\|GraphRAG]] | Grafo de entidades y resúmenes de comunidades para preguntas que abarcan todo el corpus | Edge et al. (Microsoft), 2024, [*From Local to Global*](https://arxiv.org/abs/2404.16130); variante ligera: Guo et al., 2024, [*LightRAG*](https://arxiv.org/abs/2410.05779) | [[cursos/rag-a-fondo/09-cuando-el-rag-vectorial-no-basta]] |
 | Reescritura, HyDE, multi-query | Transforman la pregunta antes de buscar | Gao et al., 2022, [*HyDE*](https://arxiv.org/abs/2212.10496) | [[cursos/rag-a-fondo/05-tecnicas-avanzadas-de-recuperacion]] |
+| [[glosario/busqueda-agentica\|Búsqueda agéntica]] | El agente busca con herramientas y decide en cada paso si sigue buscando, dónde y con qué consulta | Jin et al., 2025, [*Search-R1*](https://arxiv.org/abs/2503.09516) | [[rag/agentico]] |
 
 Ninguna sustituye a lo básico: un corpus limpio ([[cursos/rag-a-fondo/06-el-corpus-manda]]), búsqueda híbrida y una evaluación que separe recuperación y generación. Añade técnicas cuando la evaluación diga qué falla.
 

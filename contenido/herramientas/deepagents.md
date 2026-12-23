@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://docs.langchain.com/oss/python/deepagents/overview
 repositorio: https://github.com/langchain-ai/deepagents
-version: "0.7.32"
-revisado: 2026-10-29
+version: "0.7.56"
+revisado: 2026-12-23
 ---
 
 Deep Agents (`deepagents`) es el [[glosario/harness|arnés]] de LangChain para agentes que trabajan mucho rato, al estilo de los agentes de código. Está construido con `create_agent` y middleware, así que por debajo es un grafo de [[herramientas/langgraph]].
 
-**Licencia**: MIT, open source, en estado beta (clasificador «4 - Beta» en PyPI). También MIT: la versión JavaScript (`deepagents` 1.16.1 en npm) y el agente de terminal `deepagents-code`. Lo comercial: `managed-deepagents` despliega en un runtime gestionado de **LangSmith**, que es de pago.
+**Licencia**: MIT, open source, en estado beta (clasificador «4 - Beta» en PyPI). También MIT: la versión JavaScript (`deepagents` 1.18.0 en npm) y el agente de terminal `deepagents-code`. Lo comercial: `managed-deepagents` despliega en un runtime gestionado de **LangSmith**, que es de pago.
 
 ## Para qué sirve
 

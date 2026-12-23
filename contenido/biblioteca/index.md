@@ -32,6 +32,10 @@ La cabecera indica autores, año, tipo (paper, ensayo, especificación o libro),
 
 **Contexto y RAG.** [[biblioteca/rag-lewis-2020]] → [[biblioteca/lost-in-the-middle]] → [[biblioteca/context-rot]] → [[biblioteca/context-engineering-anthropic]].
 
+**RAG a fondo.** [[biblioteca/survey-rag-gao]] → [[biblioteca/seven-failure-points]] → [[biblioteca/reciprocal-rank-fusion]] → [[biblioteca/contextual-retrieval]] → [[biblioteca/self-rag]] → [[biblioteca/corrective-rag]] → [[biblioteca/graphrag-local-a-global]].
+
+**Dónde falla el RAG.** [[biblioteca/limites-de-los-embeddings]] → [[biblioteca/bright]] → [[biblioteca/clasheval]] → [[biblioteca/contexto-suficiente]] → [[biblioteca/alucinaciones-en-herramientas-juridicas]].
+
 **Agentes y herramientas.** [[biblioteca/react]] → [[biblioteca/toolformer]] → [[biblioteca/building-effective-agents]] → [[biblioteca/multi-agent-research-system]] → [[biblioteca/effective-harnesses]] → [[biblioteca/harness-engineering-openai]].
 
 **Seguridad.** [[biblioteca/inyeccion-indirecta-greshake]] → [[biblioteca/patrones-contra-inyeccion]] → [[biblioteca/camel]].

@@ -13,10 +13,10 @@ const errores = [], avisos = [];
 const err = (f, m) => errores.push(`✗ ${f}: ${m}`);
 const avi = (f, m) => avisos.push(`! ${f}: ${m}`);
 
-const SECCIONES = ['roadmap', 'cursos', 'docs', 'modelos', 'sistemas', 'patrones', 'disciplinas', 'harness',
+const SECCIONES = ['roadmap', 'cursos', 'docs', 'modelos', 'sistemas', 'patrones', 'disciplinas', 'harness', 'rag',
   'recetas', 'glosario', 'radar', 'blog', 'boletin', 'paginas',
   'problemas', 'plantillas', 'biblioteca', 'herramientas', 'comunidad'];
-const RE_WIKI = /(!?)\[\[([^\]|#\\]+)(?:#[^\]|\\]+)?\\?(?:\|[^\]]+)?\]\]/g; // admite \| dentro de tablas
+const RE_WIKI = /(!?)\[\[([^\]|#\\]+)(?:#[^\]|\\]+)?\\?(?:\|[^\]]*)?\]\]/g; // admite \| dentro de tablas y [[ruta|`código`]] (el código se quita antes)
 const RE_NOMBRE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 
 // Consultas del eval (tests/busqueda/consultas.yaml), normalizadas: si alguna está dentro de un campo «consultas»,
@@ -61,6 +61,19 @@ for (const e of entradas) {
       || q.n.trim().split(' ').every((w) => palabras.has(w)));
     if (fuga) err(archivo, `"consultas" contiene una consulta del eval de la búsqueda («${fuga.original}»): escríbela con otras palabras`);
   }
+  // Wikilink con alias dentro de una tabla: la barra sin escapar parte la celda y el enlace sale como texto con «[[».
+  // Vale también para borradores: se rompe igual. Fuera de bloques de código; el código en línea también parte la celda.
+  {
+    let enBloque = false;
+    txt.split(/\r?\n/).forEach((linea, i) => {
+      const l = linea.trimStart();
+      if (/^(```|~~~)/.test(l)) { enBloque = !enBloque; return; }
+      if (enBloque || !/^(?:>\s*)*\|/.test(l)) return;
+      for (const w of linea.matchAll(/\[\[([^\]]*)\]\]/g))
+        if (/(?:^|[^\\])\|/.test(w[1])) err(archivo, `línea ${i + 1}: wikilink con alias en una tabla sin escapar la barra (${w[0]}): escribe [[ruta\\|texto]]`);
+    });
+  }
+
   if (fm.estado === 'borrador') continue; // los borradores pueden tener enlaces pendientes
 
   // URL única

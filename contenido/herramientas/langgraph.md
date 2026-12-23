@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://docs.langchain.com/oss/python/langgraph/overview
 repositorio: https://github.com/langchain-ai/langgraph
-version: "1.2.18"
-revisado: 2026-10-29
+version: "1.3.6"
+revisado: 2026-12-23
 ---
 
 LangGraph es un runtime de [[glosario/grafo-de-estado|grafos de estado]]: nodos que son funciones, aristas fijas o condicionales y un estado tipado que se fusiona con reductores. Un [[glosario/checkpointer|checkpointer]] guarda el estado tras cada paso bajo un `thread_id`, y eso permite pausar, reanudar tras un fallo o volver atrás en el historial.

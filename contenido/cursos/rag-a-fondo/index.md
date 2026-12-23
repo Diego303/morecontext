@@ -18,6 +18,8 @@ En el [[roadmap/30-contexto-y-rag/index|nivel 30 del roadmap]] montaste un [[glo
 
 Al terminar sabrás construir un RAG cuyas decisiones puedes justificar con números. Sabrás limpiar y trocear con criterio, elegir y ajustar una base vectorial, combinar búsqueda léxica y vectorial, aplicar [[glosario/recuperacion-contextual|recuperación contextual]] y técnicas de consulta avanzadas, filtrar por permisos, mantener el índice al día y medir con recall@k, precision@k, MRR, NDCG, fidelidad y calidad de citas. Lo más útil: sabrás distinguir un fallo de recuperación de un fallo de generación, y reconocer cuándo el RAG vectorial no es la herramienta adecuada.
 
+La referencia de todo el campo está en [[rag/index]].
+
 ## Para quién
 
 Para desarrolladores que ya tienen un RAG básico (o lo han hecho siguiendo el roadmap) y quieren llevarlo a producción. Si nunca has generado [[glosario/embeddings|embeddings]] ni has troceado un documento, haz antes el nivel 30 completo.

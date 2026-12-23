@@ -1,0 +1,22 @@
+---
+// Mapa de la sección: una tarjeta por subpágina. Solo enlaza si la página existe y está publicada.
+import { publicados, urlDe } from '../../lib/contenido';
+import { MAPA } from '../../lib/rag/datos/mapa';
+import { icoRag } from '../../lib/rag/glifos';
+import Seccion from './Seccion.astro';
+
+const paginas = new Map((await publicados('rag')).map((e) => [e.id, e]));
+const n = MAPA.filter((m) => paginas.has(m.slug)).length;
+const lead = n === MAPA.length
+  ? `${n} páginas. Cada una responde a qué es, qué dice el estado del arte, con qué cifras y cuándo usarlo. La práctica paso a paso sigue en el curso, el roadmap y las recetas, que cada página enlaza.`
+  : `${MAPA.length} páginas previstas; ${n === 1 ? 'hay 1 publicada' : `hay ${n} publicadas`}. Las tarjetas sin enlace aún no tienen página.`;
+---
+<Seccion n="03" titulo="Mapa de la sección" lead={lead}>
+  <ol class="hz-mapa">
+    {MAPA.map((m, i) => {
+      const e = paginas.get(m.slug);
+      const cuerpo = (<><span class="ico" set:html={icoRag(m.glifo)} /><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{e?.data.titulo ?? m.titulo}</h3><p>{m.frase}</p></>);
+      return <li>{e ? <a class="card" href={urlDe(e)}>{cuerpo}<span class="ruta">{urlDe(e)}</span></a> : <div class="card pendiente">{cuerpo}</div>}</li>;
+    })}
+  </ol>
+</Seccion>

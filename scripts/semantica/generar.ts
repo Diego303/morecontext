@@ -218,7 +218,7 @@ console.log(`· mapa: ${enMapa.length} páginas en ${kElegida} grupos (codo entr
 // ---------- «Páginas parecidas»: src/data/relacionadas.json ----------
 // Solo para las páginas que muestran el bloque: lecciones (roadmap y cursos), docs, recetas, patrones, problemas,
 // glosario y sistemas, salvo las que llevan sin_relacionadas: true. Las parecidas pueden ser de cualquier sección.
-const CON_BLOQUE = new Set(['recetas', 'patrones', 'problemas', 'glosario', 'sistemas', 'harness']);
+const CON_BLOQUE = new Set(['recetas', 'patrones', 'problemas', 'glosario', 'sistemas', 'harness', 'rag']);
 const CON_BLOQUE_EN_ARTICULOS = new Set(['docs', 'roadmap', 'cursos']);   // solo artículos y lecciones, no sus portadas
 const llevaBloque = (p: Pagina) => !p.sinParecidas
   && (CON_BLOQUE.has(p.coleccion) || (CON_BLOQUE_EN_ARTICULOS.has(p.coleccion) && p.url.split('/').length === 5));

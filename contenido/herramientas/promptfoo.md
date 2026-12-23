@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [TypeScript, YAML]
 url: https://promptfoo.dev
 repositorio: https://github.com/promptfoo/promptfoo
-version: "0.125.1"
-revisado: 2026-10-29
+version: "0.128.0"
+revisado: 2026-12-23
 ---
 
 promptfoo es una CLI de Node para [[glosario/evals]] declarativas: describes *prompts*, proveedores y casos de prueba en un `promptfooconfig.yaml`, lo ejecutas con `promptfoo eval` y obtienes una matriz caso × modelo con lo que pasa y lo que falla. Licencia MIT. El proyecto se presenta ahora como «parte de OpenAI» y sigue siendo open source.

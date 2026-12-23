@@ -116,6 +116,14 @@ const harness = plana('harness', base.extend({
   consultas,
   revisado: z.coerce.date().optional(),     // última comprobación de las fuentes
 }));
+// Sección /rag/: portada visual (src/pages/rag/index.astro) y subpáginas de referencia. Glifos: plan RAG §3.3.
+const rag = plana('rag', base.extend({
+  orden: z.number().int().positive(),
+  glifo: z.enum(['hojas', 'capas', 'escaner', 'lonchas', 'nube', 'hnsw', 'bifurca', 'cruce', 'embudo', 'respuesta', 'ciclo', 'grafo',
+    'imagen', 'bucle', 'podio', 'lista', 'reloj', 'candado', 'monitor', 'balanza', 'horizonte', 'rejilla', 'portatil', 'persona', 'hoja']),
+  consultas,
+  revisado: z.coerce.date().optional(),     // última comprobación de las fuentes
+}));
 const recetas = plana('recetas', base.extend({
   nivel: nivelDificultad,
   minutos: z.number().int().positive(),
@@ -178,6 +186,6 @@ const comunidad = plana('comunidad', base.extend({
 
 export const collections = {
   secciones, niveles, lecciones, cursos, leccionesCurso, docsGrupos, docs,
-  modelos, sistemas, patrones, disciplinas, harness, recetas, glosario, radar, blog, boletin, paginas,
+  modelos, sistemas, patrones, disciplinas, harness, rag, recetas, glosario, radar, blog, boletin, paginas,
   problemas, plantillas, biblioteca, herramientas, comunidad,
 };

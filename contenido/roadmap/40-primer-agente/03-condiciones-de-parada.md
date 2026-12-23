@@ -167,11 +167,11 @@ Si mañana usas un framework, los límites existen con otro nombre. Conviene sab
 | Dónde | Límite de pasos o llamadas | Qué pasa al agotarlo |
 |---|---|---|
 | Tu bucle con el SDK | `max_pasos`, `Presupuesto` | Lo que tú decidas (aquí, estado `incompleto`) |
-| [[herramientas/claude-agent-sdk|Claude Agent SDK]] | `max_turns` y `max_budget_usd` en `ClaudeAgentOptions` | Un `ResultMessage` con `subtype` `error_max_turns` o `error_max_budget_usd` (y `ResultError`) |
-| [[herramientas/langchain|LangChain]] | `ModelCallLimitMiddleware(run_limit=…)`, `ToolCallLimitMiddleware` | Termina o lanza excepción, según `exit_behavior` |
-| [[herramientas/langgraph|LangGraph]] | `config={"recursion_limit": N}` | `GraphRecursionError`. El valor por defecto es tan alto que no frena nada: ponlo tú |
-| [[herramientas/openai-agents-sdk|OpenAI Agents SDK]] | `max_turns` en `Runner.run` | `MaxTurnsExceeded` |
-| [[herramientas/pydantic-ai|Pydantic AI]] | `UsageLimits(request_limit=…, total_tokens_limit=…)` | `UsageLimitExceeded` |
+| [[herramientas/claude-agent-sdk\|Claude Agent SDK]] | `max_turns` y `max_budget_usd` en `ClaudeAgentOptions` | Un `ResultMessage` con `subtype` `error_max_turns` o `error_max_budget_usd` (y `ResultError`) |
+| [[herramientas/langchain\|LangChain]] | `ModelCallLimitMiddleware(run_limit=…)`, `ToolCallLimitMiddleware` | Termina o lanza excepción, según `exit_behavior` |
+| [[herramientas/langgraph\|LangGraph]] | `config={"recursion_limit": N}` | `GraphRecursionError`. El valor por defecto es tan alto que no frena nada: ponlo tú |
+| [[herramientas/openai-agents-sdk\|OpenAI Agents SDK]] | `max_turns` en `Runner.run` | `MaxTurnsExceeded` |
+| [[herramientas/pydantic-ai\|Pydantic AI]] | `UsageLimits(request_limit=…, total_tokens_limit=…)` | `UsageLimitExceeded` |
 
 Ninguno sustituye a la aprobación humana en código ni a la detección de repeticiones: esas las sigues escribiendo tú (o con el middleware de aprobación de cada framework, que verás en [[roadmap/100-produccion/05-humano-en-el-bucle]]).
 

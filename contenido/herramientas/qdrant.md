@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python, TypeScript, Rust]
 url: https://qdrant.tech
 repositorio: https://github.com/qdrant/qdrant
-version: "1.20.0"
-revisado: 2026-10-29
+version: "1.21.0"
+revisado: 2026-12-23
 ---
 
 Qdrant es una base de datos vectorial escrita en Rust, con licencia Apache-2.0. Guarda puntos con uno o varios vectores con nombre (densos y *sparse*) y un *payload* JSON por el que puedes filtrar. Su API de consultas combina varias búsquedas previas (`prefetch`) y las fusiona con [[glosario/rrf]] o DBSF. El cliente de Python trae un **modo embebido** (`:memory:` o una carpeta) que permite probar sin servidor.

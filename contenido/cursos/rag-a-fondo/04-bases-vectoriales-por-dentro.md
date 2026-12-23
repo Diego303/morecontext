@@ -195,7 +195,7 @@ SET hnsw.ef_search = 100;          -- candidatos al buscar (por defecto 40); por
 
 -- IVFFlat: listas de k-means. Créalo DESPUÉS de cargar los datos
 CREATE INDEX fr_ivf ON fragmentos USING ivfflat (embedding vector_cosine_ops) WITH (lists = 5);  -- filas/1000
-SET ivfflat.probes = 3;            -- listas que se visitan (por defecto 1); empieza por √lists
+SET ivfflat.probes = 3;            -- listas que se visitan (por defecto 1; √lists desde pgvector 1.0); empieza por √lists
 
 -- halfvec: el índice en media precisión ocupa la mitad; la consulta debe repetir el cast
 CREATE INDEX fr_half ON fragmentos USING hnsw ((embedding::halfvec(3)) halfvec_cosine_ops);

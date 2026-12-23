@@ -12,17 +12,17 @@ Un **agente de código** es un bucle agéntico especializado: lee tu repositorio
 
 ## Licencias
 
-| Agente | Versión (oct. 2026) | Licencia | Tipo |
+| Agente | Versión (dic. 2026) | Licencia | Tipo |
 |---|---|---|---|
-| [[herramientas/opencode\|OpenCode]] (`opencode-ai`) | 1.19.5 | MIT | Terminal, cualquier proveedor |
-| Codex CLI (`@openai/codex`) | 0.166.0 (29 oct.) | Apache-2.0 | Terminal; `--oss` para modelos locales |
-| Gemini CLI (`@google/gemini-cli`) | 0.66.0 | Apache-2.0 | Terminal |
-| [[herramientas/cline\|Cline]] (CLI y extensión) | 3.0.74 | Apache-2.0 | Editor y terminal; MCP, reglas y *skills*; cualquier endpoint compatible con OpenAI |
-| Kilo Code CLI (`@kilocode/cli`) | 7.8.18 | MIT | Terminal |
+| [[herramientas/opencode\|OpenCode]] (`opencode-ai`) | 1.19.6 | MIT | Terminal, cualquier proveedor |
+| Codex CLI (`@openai/codex`) | 0.180.0 (23 dic.) | Apache-2.0 | Terminal; `--oss` para modelos locales |
+| Gemini CLI (`@google/gemini-cli`) | 0.74.1 | Apache-2.0 | Terminal |
+| [[herramientas/cline\|Cline]] (CLI y extensión) | CLI 3.0.77 · extensión 4.1.30 | Apache-2.0 | Editor y terminal; MCP, reglas y *skills*; cualquier endpoint compatible con OpenAI |
+| Kilo Code CLI (`@kilocode/cli`) | 7.11.2 | MIT | Terminal |
 | [[herramientas/aider\|Aider]] | 0.86.2 (12 feb. 2026) | Apache-2.0 | Edición sobre git; requiere Python < 3.13; sin versiones desde febrero |
-| [[herramientas/openhands\|OpenHands]] | 1.11.0 (9 jul.) | MIT | Agente de desarrollo con sandbox Docker |
+| [[herramientas/openhands\|OpenHands]] | Agent Canvas 1.58.0 | MIT | Agente de desarrollo con sandbox Docker |
 | Continue CLI | 1.5.47 (jun. 2026) | Apache-2.0 | Menos actividad reciente |
-| Crush (Charm) | 0.99.0 | **FSL-1.1-MIT** | Fuente disponible, **no OSI** al publicarse (pasa a MIT con el tiempo) |
+| Crush (Charm) | 1.1.0 | **FSL-1.1-MIT** | Fuente disponible, **no OSI** al publicarse (pasa a MIT con el tiempo) |
 | [[herramientas/claude-code\|Claude Code]] | No aplica | **Propietario** | Aquí solo como cliente de un modelo local |
 
 Licencias leídas del `LICENSE` de cada paquete en npm o PyPI. De [[herramientas/goose|goose]], Roo Code y Qwen Code no se pudo confirmar licencia y versión para esta página: consúltalas en sus repositorios.

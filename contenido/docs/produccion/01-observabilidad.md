@@ -137,7 +137,7 @@ Con los spans registrados, estas métricas salen solas:
 | Métrica | Qué te dice |
 |---|---|
 | Tokens y coste por tarea (media y percentil alto) | Si una tarea típica es cara o si hay casos que se disparan. |
-| Proporción de lectura de caché | Si tu [[glosario/prompt-caching|prompt caching]] funciona. |
+| Proporción de lectura de caché | Si tu [[glosario/prompt-caching\|prompt caching]] funciona. |
 | Pasos por tarea | Agentes que dan vueltas sin avanzar. |
 | Distribución de `stop_reason` | Un aumento de `max_tokens` indica respuestas cortadas. |
 | Tasa de errores de herramienta | Herramientas mal descritas o servicios caídos. |

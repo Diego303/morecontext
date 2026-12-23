@@ -1,0 +1,9 @@
+---
+import { ANTIPATRONES } from '../../lib/rag/datos/portada';
+import Seccion from './Seccion.astro';
+---
+<Seccion mas="decidir" n="13" titulo="Doce antipatrones">
+  <ul class="rg-anti">
+    {ANTIPATRONES.map(([t, d]) => <li class="card"><span class="an-x" aria-hidden="true">✕</span><h3>{t}</h3><p>{d}</p></li>)}
+  </ul>
+</Seccion>

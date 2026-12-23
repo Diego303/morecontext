@@ -34,7 +34,7 @@ Un harness completo tiene, como mínimo, quince piezas. Puedes construirlas de m
 | 10 | Guardrails | Fronteras deterministas | `guard.py` en `PreToolUse`, permisos, validación de comandos, runner sin secretos |
 | 11 | Observabilidad y coste | Qué pasó, quién, con qué modelo, cuánto costó | `event.log`, `ledger.py` en `SubagentStop`, `cost.json`, `feature.py metrics` |
 | 12 | Recuperación | Reanudar sin reconstruir la conversación | `feature.py status`, skill `feature-resume`, lock, `/new-session` |
-| 13 | Procedimientos reutilizables | Saber hacer cargado bajo demanda | 16 [[glosario/skill|skills]] en `.claude/skills/` |
+| 13 | Procedimientos reutilizables | Saber hacer cargado bajo demanda | 16 [[glosario/skill\|skills]] en `.claude/skills/` |
 | 14 | Autoverificación | Que el harness no se rompa al evolucionar | `validate_harness.py` y 95 tests |
 | 15 | Evolución con evidencia | Cuándo añadir complejidad | `HARNESS.md` §14, `feature.py metrics`, skills `eval-driven-development` y `plugin-eval` |
 

@@ -47,7 +47,7 @@ flowchart TD
 | `gen_ai.request.max_tokens` | `chat` | Parámetros de la petición. |
 | `gen_ai.response.id`, `gen_ai.response.finish_reasons` | `chat` | Id del mensaje y motivo de parada (en Claude, el `stop_reason`). |
 | `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` | `chat` (y agregado en el agente) | Coste y uso. Recomendados. |
-| `gen_ai.usage.cache_read.input_tokens`, `gen_ai.usage.cache_write.input_tokens` | `chat` | Desglose de [[glosario/prompt-caching|caché]]: leídos y escritos. El total `input_tokens` debería incluirlos. |
+| `gen_ai.usage.cache_read.input_tokens`, `gen_ai.usage.cache_write.input_tokens` | `chat` | Desglose de [[glosario/prompt-caching\|caché]]: leídos y escritos. El total `input_tokens` debería incluirlos. |
 | `gen_ai.agent.name`, `gen_ai.agent.id`, `gen_ai.agent.version` | `invoke_agent` | Qué agente y qué versión. |
 | `gen_ai.conversation.id` | todos | Agrupar las trazas de una misma conversación. |
 | `gen_ai.tool.name`, `gen_ai.tool.call.id`, `gen_ai.tool.type` | `execute_tool` | Qué herramienta y qué llamada (`tool_use.id`). |

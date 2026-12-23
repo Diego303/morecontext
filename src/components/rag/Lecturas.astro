@@ -1,0 +1,12 @@
+---
+import { dominio, LECTURAS } from '../../lib/rag/datos/portada';
+import Seccion from './Seccion.astro';
+---
+<Seccion mas="fuentes" n="15" titulo="Para leer primero" lead={`${LECTURAS.length} lecturas para empezar.`}>
+  <ul class="hz-fu rg-lec">
+    {LECTURAS.map((f) => (
+      <li><a class="card" href={f.url} rel="noopener noreferrer"><span class="s">{dominio(f.url)}</span><span class="t">{f.titulo}</span><span class="lec-n">{f.nota}</span></a></li>
+    ))}
+  </ul>
+  <p class="hz-aviso"><b>sin humo:</b> todas las cifras de esta página salen de una fuente enlazada y comprobada. Donde la cifra es del propio fabricante o la traza es un ejemplo, el texto lo dice.</p>
+</Seccion>

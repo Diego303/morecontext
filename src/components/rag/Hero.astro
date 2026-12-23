@@ -1,0 +1,51 @@
+---
+// Hero de /rag/: la arquitectura de referencia en isométrico, con la traza simulada (se indexa y llegan dos preguntas)
+// y sus controles. El SVG se dibuja en el build; src/scripts/rag-hero.ts solo lo anima. Sin JS o con movimiento
+// reducido se ve la vista estática: todas las piezas, todos los números y la traza completa.
+import { construirRag } from '../../lib/rag/arquitectura';
+import { LINEAS_TRAZA, NODOS } from '../../lib/rag/plano';
+import { FAM_RAG } from '../../lib/rag/familias';
+import { DESCRIPCION_PLANO } from '../../lib/rag/datos/portada';
+import Piezas from './Piezas.astro';
+import Lectura from './Lectura.astro';
+
+const A = construirRag({ S: 34, interactivo: true });
+const insignia = A.datos.insignia;
+const PIE_ESTATICO = 'Se indexa una vez; después, cada pregunta recorre la consulta en el orden de los números. La traza lista cada paso.';
+---
+<section class="rg-hero" aria-labelledby="la-arquitectura-de-referencia">
+  <h2 id="la-arquitectura-de-referencia" class="sr-only">La arquitectura de referencia</h2>
+  <div class="hz-escena rg-escena" data-hero-rag data-arq={JSON.stringify(A.datos)}>
+    <div class="hz-e4">
+      <div class="hz-marco" data-marco tabindex="0" role="region" aria-label="Diagrama de la arquitectura (se desplaza en horizontal en pantallas pequeñas)" data-pagefind-ignore>
+        <p id="rg-iso-desc" class="sr-only">{DESCRIPCION_PLANO}</p>
+        <svg class="hz-iso hz-interactivo" viewBox={A.viewBox} role="group" aria-label="Arquitectura de referencia de un RAG" aria-describedby="rg-iso-desc" set:html={A.contenido} />
+      </div>
+      <aside class="hz-traza" aria-label="Traza simulada" data-pagefind-ignore>
+        <div class="traza-h"><span>traza · simulada</span><span data-estado>completa</span></div>
+        <div class="traza-tarea">fase: <b data-f>indexación y dos preguntas</b></div>
+        <div class="traza-tarea">pregunta: <b data-q>—</b></div>
+        <div class="traza-tarea rg-ultima">candidatos: <b data-n>—</b></div>
+        <div class="traza-log" role="log" aria-live="polite" aria-label="Pasos de la traza">
+          <ol data-log>
+            {LINEAS_TRAZA.map((l) => 'fase' in l
+              ? <li class="fase">{l.fase}{l.pregunta && ` · «${l.pregunta}»`}</li>
+              : <li><b>{insignia[l.k] ?? '·'}</b><i style={`background:${l.rojo ? 'var(--ct)' : FAM_RAG[NODOS[l.destino].f].css}`}></i><span><em>{NODOS[l.destino].n}</em> {l.texto}</span></li>)}
+          </ol>
+        </div>
+      </aside>
+    </div>
+    <div class="hz-ctrl">
+      <span class="hz-num" data-num aria-hidden="true">·</span>
+      <p class="hz-pie" data-pie aria-live="polite">{PIE_ESTATICO}</p>
+      <div class="bt" data-controles hidden>
+        <button type="button" data-b="rei" aria-label="Reiniciar la animación" title="Reiniciar">⟲</button>
+        <button type="button" data-b="pausa" aria-pressed="false">❚❚ Pausar</button>
+        <button type="button" data-b="paso" aria-label="Avanzar un paso" title="Avanzar un paso">▶|</button>
+        <button type="button" data-b="vel" aria-label="Velocidad: 1×" title="Velocidad">1×</button>
+      </div>
+    </div>
+  </div>
+  <Piezas />
+  <Lectura />
+</section>

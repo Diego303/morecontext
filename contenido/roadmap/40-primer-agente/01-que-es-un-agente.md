@@ -87,8 +87,8 @@ Tres cosas que se llaman «agente» y conviene separar, igual que separas empres
 | Qué es | Ejemplos | Qué haces tú |
 |---|---|---|
 | **El patrón**: un LLM en un bucle con herramientas | El código de la próxima lección | Lo escribes y lo controlas entero |
-| **Una herramienta agéntica**: un producto que ya trae el bucle, las herramientas y los permisos | [[herramientas/claude-code|Claude Code]], Codex, [[herramientas/opencode|OpenCode]] | Le das tareas, contexto y límites |
-| **Un [[glosario/framework-de-agentes|framework de agentes]]**: una biblioteca para construir tu propio agente | [[herramientas/langchain|LangChain]], [[herramientas/langgraph|LangGraph]], [[herramientas/claude-agent-sdk|Claude Agent SDK]] | Escribes menos bucle y aceptas sus abstracciones |
+| **Una herramienta agéntica**: un producto que ya trae el bucle, las herramientas y los permisos | [[herramientas/claude-code\|Claude Code]], Codex, [[herramientas/opencode\|OpenCode]] | Le das tareas, contexto y límites |
+| **Un [[glosario/framework-de-agentes\|framework de agentes]]**: una biblioteca para construir tu propio agente | [[herramientas/langchain\|LangChain]], [[herramientas/langgraph\|LangGraph]], [[herramientas/claude-agent-sdk\|Claude Agent SDK]] | Escribes menos bucle y aceptas sus abstracciones |
 
 Las tres hacen lo mismo por dentro. Si entiendes el bucle, entiendes por qué Claude Code pide permiso antes de ejecutar un comando y qué hace `create_agent` de LangChain cuando lo llamas. Por eso en este nivel lo escribes a mano primero.
 

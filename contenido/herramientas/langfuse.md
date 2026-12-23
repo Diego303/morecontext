@@ -10,11 +10,11 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://langfuse.com
 repositorio: https://github.com/langfuse/langfuse
-version: "5.0.4"
-revisado: 2026-10-29
+version: "5.3.0"
+revisado: 2026-12-23
 ---
 
-Langfuse es una plataforma de [[glosario/observabilidad]] para aplicaciones con LLM: registra cada petición como una traza con sus pasos (llamadas al modelo, herramientas, recuperación), y añade gestión de *prompts*, datasets y evals. Se usa como servicio o se autoaloja. El **SDK de Python v5** (5.0.4) se basa en OpenTelemetry y es MIT, igual que el SDK de JavaScript (`@langfuse/tracing`). El servidor (`langfuse/langfuse`) es MIT, salvo las carpetas `ee/` (`ee/`, `web/src/ee/`, `worker/src/ee/` y `packages/shared/src/server/ee/`), que van bajo una licencia comercial aparte (el repositorio se define como *open core*). Por eso la ficha lo marca como open source: el núcleo lo es, y si dependes de funciones «ee», revisa su licencia antes de autoalojarlo en una empresa.
+Langfuse es una plataforma de [[glosario/observabilidad]] para aplicaciones con LLM: registra cada petición como una traza con sus pasos (llamadas al modelo, herramientas, recuperación), y añade gestión de *prompts*, datasets y evals. Se usa como servicio o se autoaloja. El **SDK de Python v5** (5.3.0) se basa en OpenTelemetry y es MIT, igual que el SDK de JavaScript (`@langfuse/tracing`). El servidor (`langfuse/langfuse`) es MIT, salvo las carpetas `ee/` (`ee/`, `web/src/ee/`, `worker/src/ee/` y `packages/shared/src/server/ee/`), que van bajo una licencia comercial aparte (el repositorio se define como *open core*). Por eso la ficha lo marca como open source: el núcleo lo es, y si dependes de funciones «ee», revisa su licencia antes de autoalojarlo en una empresa.
 
 ## Para qué sirve
 

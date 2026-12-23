@@ -28,6 +28,7 @@ Pide la salida con [[glosario/salida-estructurada]] (una lista de consultas) y g
 
 ## Ver también
 
+- [[rag/consultas-y-routing]]
 - [[cursos/rag-a-fondo/05-tecnicas-avanzadas-de-recuperacion]]
 - [[cursos/rag-a-fondo/03-recuperar-bien]]
 - [[recetas/depurar-un-rag]]

@@ -1,0 +1,49 @@
+---
+// Trocear: la tensión del tamaño (texto de ejemplo, esquema sin escala) y «busca pequeño, entrega grande».
+// Sin JS se ven los tres tamaños uno debajo de otro; con JS, el control deslizante elige uno.
+import { DESACOPLAR, FRASES, FRASE_CLAVE, LATENCIA_CHUNK, NIVEL_CUALITATIVO, TAMANOS, TAMANO_INICIAL } from '../../lib/rag/datos/portada';
+import { F } from '../../lib/rag/datos/fuentes';
+import { padreSVG } from '../../lib/rag/objetos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const ANCHO = [25, 55, 88];
+const grupos = (g: number) => Array.from({ length: Math.ceil(FRASES.length / g) }, (_, k) => FRASES.map((f, i) => [f, i] as const).slice(k * g, k * g + g));
+const padre = padreSVG();
+---
+<Seccion mas="chunking" n="07" titulo="Trocear: la tensión del tamaño" lead="Un trozo pequeño da un vector preciso pero pierde el sujeto. Uno grande conserva el contexto pero promedia temas. La salida es desacoplar lo que se busca de lo que se entrega.">
+  <div class="rg-ch">
+    <div class="card" data-chunking>
+      <div class="ch-ctrl">
+        <label for="rg-ch-t">Tamaño del fragmento</label>
+        <input id="rg-ch-t" type="range" min="0" max={TAMANOS.length - 1} step="1" value={TAMANO_INICIAL} aria-valuetext={TAMANOS[TAMANO_INICIAL].n} data-ch-t />
+        <output for="rg-ch-t" data-ch-v>{TAMANOS[TAMANO_INICIAL].n}</output>
+      </div>
+      {TAMANOS.map((t, i) => (
+        <div class:list={['ch-var', { on: i === TAMANO_INICIAL }]} data-tam={i}>
+          <h3 class="ch-var-h">Trozo {t.n}</h3>
+          <div class="ch-doc">
+            {grupos(t.grupo).map((g, k) => (
+              <span class:list={['ch-c', `g${k % 2}`]}>{g.map(([f, j]) => <span class:list={{ clave: j === FRASE_CLAVE }}>{f} </span>)}</span>
+            ))}
+          </div>
+          <div class="ch-med">
+            <div class="cm"><span>precisión del vector</span><i aria-hidden="true"><b style={`width:${ANCHO[t.precision]}%`}></b></i><span class="sr-only">{NIVEL_CUALITATIVO[t.precision]}</span></div>
+            <div class="cm"><span>contexto conservado</span><i aria-hidden="true"><b class="c" style={`width:${ANCHO[t.contexto]}%`}></b></i><span class="sr-only">{NIVEL_CUALITATIVO[t.contexto]}</span></div>
+            <p>{t.t}</p>
+          </div>
+        </div>
+      ))}
+      <p class="hz-fuente">Texto de ejemplo. Las barras son un esquema, sin escala.</p>
+      <p class="hz-fuente">{LATENCIA_CHUNK.texto} <a class="ext" href={LATENCIA_CHUNK.fuente.url} rel="noopener noreferrer">{LATENCIA_CHUNK.fuente.titulo}</a></p>
+    </div>
+    <div class="card">
+      <h3>Busca pequeño, entrega grande</h3>
+      <svg class="rg-padre" viewBox={padre.viewBox} role="img" aria-label="Se busca con fragmentos hijos pequeños y al modelo se le entrega su padre completo" set:html={padre.contenido} />
+      <ul class="rg-mini">
+        {DESACOPLAR.map((d) => <li><b>{d.n}</b> {d.t}</li>)}
+      </ul>
+      <Fuentes lista={[F.contextual]} />
+    </div>
+  </div>
+</Seccion>

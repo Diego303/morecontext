@@ -18,7 +18,7 @@ Dos parámetros: cuántos clusters hay y cuántos se visitan por consulta. En pg
 ```sql
 -- unas 500 000 filas: lists = filas / 1000 (por encima de 1 M, raíz cuadrada de filas)
 CREATE INDEX ON fragmentos USING ivfflat (embedding vector_cosine_ops) WITH (lists = 500);
-SET ivfflat.probes = 22;   -- por defecto 1; empieza por la raíz de lists
+SET ivfflat.probes = 22;   -- por defecto, la raíz de lists desde pgvector 1.0 (antes, 1)
 ```
 
 Crea el índice **después** de cargar los datos: los centroides se calculan con lo que hay en la tabla, y si la creas vacía quedan mal repartidos. Si el corpus cambia mucho, reconstrúyelo. IVF se combina a menudo con [[glosario/cuantizacion-de-producto]] para comprimir los vectores de cada cluster.

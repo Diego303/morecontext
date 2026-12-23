@@ -34,7 +34,7 @@ Una especificación útil se reparte en archivos pequeños, cada uno con una pre
 | Artefacto | Pregunta que responde | Contenido mínimo |
 |---|---|---|
 | `proposal.md` | ¿Por qué y para quién? | Problema, alcance (dentro y fuera), supuestos |
-| `requirements.md` | ¿Qué debe hacer? | Requisitos con ID (`FR-01`, `NFR-01`), escritos en [[glosario/ears|EARS]] |
+| `requirements.md` | ¿Qué debe hacer? | Requisitos con ID (`FR-01`, `NFR-01`), escritos en [[glosario/ears\|EARS]] |
 | `design.md` | ¿Cómo se hará? | Archivos y módulos, interfaces, datos, decisiones y riesgos |
 | `tasks.md` | ¿En qué pasos? | Tareas `T-01…` con el requisito que cubren y cómo se verifican |
 | `acceptance.yaml` | ¿Cómo se demuestra? | Comprobaciones ejecutables (comandos, archivos) trazadas a los requisitos |

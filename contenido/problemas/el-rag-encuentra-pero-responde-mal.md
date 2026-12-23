@@ -93,3 +93,6 @@ Para citas que la API valida contra el texto, en lugar de ids en el texto libre,
 - [[recetas/depurar-un-rag]]
 - [[modelos/07-documentos-largos]]
 - [[docs/contexto/03-rag]]
+- [[problemas/las-citas-no-respaldan-la-respuesta]]
+- [[problemas/el-rag-mezcla-fuentes-contradictorias]]
+- [[problemas/el-rag-responde-con-informacion-obsoleta]]

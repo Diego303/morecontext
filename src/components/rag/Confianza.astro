@@ -1,0 +1,16 @@
+---
+// Responder según la confianza: señal → acción, y tres cifras de suficiencia del contexto.
+import { CONFIANZA, FUENTES_CONFIANZA, SUFICIENCIA } from '../../lib/rag/datos/portada';
+import { FAM_RAG } from '../../lib/rag/familias';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+---
+<Seccion mas="confianza" n="12" titulo="Responder según la confianza" lead="El RAG reduce las alucinaciones, pero no las elimina. Con contexto insuficiente los modelos siguen respondiendo, y con RAG se abstienen menos que sin él. La política depende de lo que cueste un error en tu caso.">
+  <ul class="rg-conf">
+    {CONFIANZA.map((c) => <li class="rg-cf" style={`--gl:${FAM_RAG[c.f].css}`}><span class="cf-s">{c.s}</span><span class="cf-a" aria-hidden="true">→</span><span class="cf-r"><span class="sr-only">acción: </span>{c.a}</span></li>)}
+  </ul>
+  <ul class="rg-cf-d">
+    {SUFICIENCIA.map((d) => <li><b>{d.v}</b><span>{d.t}</span></li>)}
+  </ul>
+  <Fuentes lista={FUENTES_CONFIANZA} />
+</Seccion>

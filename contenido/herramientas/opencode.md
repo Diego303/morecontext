@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [TypeScript]
 url: https://opencode.ai
 repositorio: https://github.com/anomalyco/opencode
-version: "1.19.5"
-revisado: 2026-10-29
+version: "1.19.6"
+revisado: 2026-12-23
 ---
 
 OpenCode es un agente de código para la terminal con licencia MIT (repositorio `anomalyco/opencode`; paquete npm `opencode-ai`, que instala el comando `opencode`). Lee y edita ficheros de tu repositorio, ejecuta comandos y trabaja en bucle hasta terminar la tarea, como cualquier [[sistemas/agente-de-codigo]]. No está atado a un proveedor: se configura con la API de Claude, la de OpenAI o cualquier endpoint compatible con OpenAI, incluido un [[glosario/inferencia-local|modelo local]].
@@ -61,7 +61,7 @@ O a mano, con un proveedor compatible con OpenAI en `opencode.json`:
 No se ha ejecutado aquí (sin modelo local). Recuerda subir el contexto del modelo en Ollama: con el valor por defecto, el *prompt* del agente se trunca en silencio.
 
 > [!aviso] Dos líneas de versiones
-> Esta ficha y sus ejemplos son de la línea 1.x (`opencode-ai` 1.19.5). El README actual del repositorio ya promociona la línea 2.x (paquete `@opencode/cli`, 2.2.2 el 29 oct. 2026; instalador `curl -fsSL https://opencode.ai/v2/install | bash`). No he comprobado que `opencode.json` y la integración de Ollama sean idénticos en la 2.x: mira su documentación antes de migrar.
+> Esta ficha y sus ejemplos son de la línea 1.x (`opencode-ai`, hoy 1.19.6). El README actual del repositorio promociona la línea 2.x (paquete `@opencode/cli`, 2.6.7 el 22 dic. 2026; instalador `curl -fsSL https://opencode.ai/v2/install | bash`). No he comprobado que `opencode.json` y la integración de Ollama sean idénticos en la 2.x: mira su documentación antes de migrar.
 
 > [!peligro] Modos sin permisos
 > Saltarse las confirmaciones solo tiene sentido dentro de un entorno aislado (contenedor o máquina virtual). Un agente con acceso a tu terminal puede borrar, publicar o filtrar secretos ([[recetas/proteger-secretos-del-agente]]).

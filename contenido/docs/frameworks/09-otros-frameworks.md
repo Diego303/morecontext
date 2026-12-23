@@ -65,7 +65,7 @@ crew = Crew(agents=[investigador, redactor], tasks=[investigar, redactar], proce
 
 ## Google ADK
 
-**Qué es.** El Agent Development Kit de Google, en Python y también en Java, Kotlin, Go y TypeScript (`@google/adk` 2.4.0). `Agent` (alias de `LlmAgent`) con `name`, `model`, `instruction`, `tools`, `sub_agents`, `output_schema` y *callbacks* antes y después de cada llamada al modelo o a una herramienta; agentes de flujo fijo `SequentialAgent`, `ParallelAgent` y `LoopAgent`; y un módulo para el protocolo [[docs/estandares/03-a2a|A2A]]. La parte de pago es la nube: Vertex AI y su despliegue gestionado.
+**Qué es.** El Agent Development Kit de Google, en Python y también en Java, Kotlin, Go y TypeScript (`@google/adk` 2.7.0). `Agent` (alias de `LlmAgent`) con `name`, `model`, `instruction`, `tools`, `sub_agents`, `output_schema` y *callbacks* antes y después de cada llamada al modelo o a una herramienta; agentes de flujo fijo `SequentialAgent`, `ParallelAgent` y `LoopAgent`; y un módulo para el protocolo [[docs/estandares/03-a2a|A2A]]. La parte de pago es la nube: Vertex AI y su despliegue gestionado.
 
 ```python title="adk_soporte.py" nocheck
 from google.adk.agents import Agent
@@ -148,7 +148,7 @@ Además, `@tool` exige un docstring con `Args:` para cada parámetro. **Cuándo 
 
 ## Haystack
 
-**Qué es.** El framework de deepset para *pipelines* explícitos de RAG y agentes. Va por la serie **3.x** (`haystack-ai` 3.4.1). Componentes conectados en un `Pipeline` y un `Agent(chat_generator, tools, system_prompt, exit_conditions, state_schema, max_agent_steps, …)`. Hayhooks expone pipelines como API REST o como servidor MCP. Lo comercial es **Haystack Enterprise** (soporte y plataforma de deepset).
+**Qué es.** El framework de deepset para *pipelines* explícitos de RAG y agentes. Va por la serie **3.x** (`haystack-ai` 3.6.0). Componentes conectados en un `Pipeline` y un `Agent(chat_generator, tools, system_prompt, exit_conditions, state_schema, max_agent_steps, …)`. Hayhooks expone pipelines como API REST o como servidor MCP. Lo comercial es **Haystack Enterprise** (soporte y plataforma de deepset).
 
 ```python title="haystack_soporte.py" nocheck
 from haystack.components.agents import Agent
@@ -202,7 +202,7 @@ Salida real con `DummyLM`: `facturacion | habla de un cobro`. **Cuándo sí.** T
 
 ## Strands Agents
 
-**Qué es.** El SDK de agentes de AWS (también en TypeScript, `@strands-agents/sdk` 1.22.0). `Agent(model, tools, system_prompt, structured_output_model, conversation_manager, session_manager, hooks, …)` y multiagente con `GraphBuilder` y `Swarm`. Modelos de Anthropic, Ollama (`OllamaModel(host, model_id=…)`) y otros.
+**Qué es.** El SDK de agentes de AWS (también en TypeScript, `@strands-agents/sdk` 1.29.0). `Agent(model, tools, system_prompt, structured_output_model, conversation_manager, session_manager, hooks, …)` y multiagente con `GraphBuilder` y `Swarm`. Modelos de Anthropic, Ollama (`OllamaModel(host, model_id=…)`) y otros.
 
 ```python title="strands_soporte.py" nocheck
 from strands import Agent, tool

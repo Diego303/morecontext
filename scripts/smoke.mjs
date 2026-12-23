@@ -19,6 +19,8 @@ const PAGINAS = [
   '/problemas/', '/problemas/tool-result-sin-tool-use/', '/cursos/ruta-en-video/fase-0-que-es-la-ia/',
   '/cursos/harness-engineering/el-flujo-como-maquina-de-estados/', '/cursos/langchain-y-langgraph/langgraph-estado-nodos-y-aristas/',
   '/sistemas/harness-sdd-claude-code/', '/patrones/inicializador-y-agente-de-trabajo/', '/docs/claude-code/hooks/', '/mapa/',
+  // Sección /rag/: portada, fuentes y subpáginas de las tres olas y un término nuevo
+  '/rag/', '/rag/fuentes/', '/rag/que-es/', '/rag/recuperacion/', '/rag/decidir/', '/rag/chunking/', '/rag/embeddings/', '/rag/seguridad/', '/glosario/contexto-suficiente/',
 ];
 const CON_MERMAID = ['/roadmap/40-primer-agente/el-bucle-agentico/', '/sistemas/agente-de-codigo/', '/patrones/enrutado/',
   '/cursos/harness-engineering/el-flujo-como-maquina-de-estados/', '/sistemas/harness-sdd-claude-code/', '/cursos/langchain-y-langgraph/langgraph-estado-nodos-y-aristas/'];

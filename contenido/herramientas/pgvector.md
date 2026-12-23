@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [SQL, Python]
 url: https://github.com/pgvector/pgvector
 repositorio: https://github.com/pgvector/pgvector
-version: "0.8.7"
-revisado: 2026-10-29
+version: "1.0.0"
+revisado: 2026-12-23
 ---
 
 pgvector añade a PostgreSQL un tipo `vector` (y `halfvec`, `bit`, `sparsevec`), operadores de distancia (`<=>` coseno, `<->` L2, `<#>` producto interno) e índices aproximados [[glosario/hnsw]] e [[glosario/ivf|IVFFlat]]. Tus [[glosario/embeddings]] viven en la misma tabla que el texto, los permisos y los metadatos, y una búsqueda es un `SELECT`. El repositorio la publica con la licencia PostgreSQL (OSI, permisiva; es su `LICENSE`); el cliente Python `pgvector` es MIT.
@@ -33,7 +33,7 @@ Cuando ya tienes Postgres y hasta varios millones de fragmentos. Ganas transacci
 - Si esperas un operador híbrido nativo: no lo hay; la fusión se escribe en SQL.
 
 > [!aviso] Filtros selectivos
-> El filtro se aplica **después** del índice aproximado. Con un `WHERE` muy selectivo puedes recibir menos filas que el `LIMIT`. Activa `SET hnsw.iterative_scan = relaxed_order` (o `strict_order`). Y actualiza: de la 0.8.2 a la 0.8.6 se corrigieron errores de corrupción en el *vacuum* de HNSW.
+> El filtro se aplica **después** del índice aproximado. Hasta la 0.8, con un `WHERE` muy selectivo podías recibir menos filas que el `LIMIT` si no activabas `SET hnsw.iterative_scan = relaxed_order` (o `strict_order`). Desde la 1.0 el escaneo iterativo de HNSW viene activado por defecto, en modo `strict_order`; según las notas de actualización, las consultas con un filtro de distancia (`WHERE embedding <-> … < 5`) pueden ir más lentas y conviene pasarlas a un CTE materializado. Y si sigues en la 0.8, usa la 0.8.7: de la 0.8.2 a la 0.8.6 se corrigieron errores de corrupción en el *vacuum* de HNSW.
 
 ## Ejemplo mínimo
 

@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python, TypeScript, Rust]
 url: https://github.com/lancedb/lancedb
 repositorio: https://github.com/lancedb/lancedb
-version: "0.41.0"
-revisado: 2026-10-29
+version: "0.42.1"
+revisado: 2026-12-23
 ---
 
 LanceDB es una base de datos vectorial **embebida**: no hay proceso servidor, la abres como una biblioteca y los datos viven en una carpeta en formato Lance (columnar, basado en Arrow). Licencia Apache-2.0. Combina búsqueda vectorial, índice de texto completo (FTS) y filtros SQL (`.where("…")`), y puede fusionar ambas búsquedas con un *reranker* [[glosario/rrf]].

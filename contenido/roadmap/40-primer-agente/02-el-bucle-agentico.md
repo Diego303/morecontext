@@ -57,7 +57,7 @@ Tres reglas que, si se rompen, la API rechaza la petición o el modelo se confun
 | `pause_turn` | Una herramienta del servidor pausó el turno | Reenvías el historial tal cual para que continúe |
 | `refusal` | El modelo se niega a seguir | Paras y lo comunicas |
 | `stop_sequence` | Encontró una secuencia de parada tuya | Lo tratas como final; aquí no usamos ninguna |
-| `model_context_window_exceeded` | El historial llenó la [[glosario/ventana-de-contexto|ventana de contexto]] del modelo | Paras; para seguir tendrías que recortar o [[glosario/compactacion|compactar]] el historial |
+| `model_context_window_exceeded` | El historial llenó la [[glosario/ventana-de-contexto\|ventana de contexto]] del modelo | Paras; para seguir tendrías que recortar o [[glosario/compactacion\|compactar]] el historial |
 
 Más detalle sobre cada valor en [[glosario/stop-reason]].
 

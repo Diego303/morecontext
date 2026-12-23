@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://docs.openhands.dev/overview/introduction
 repositorio: https://github.com/OpenHands/OpenHands
-version: "1.11.0"
-revisado: 2026-10-29
+version: "1.58.0"
+revisado: 2026-12-23
 ---
 
 OpenHands es una plataforma open source (MIT) para ejecutar agentes de desarrollo de software. El agente trabaja sobre un servidor de agentes (*Agent Server*, una API REST) que puede correr en tu portátil, en un contenedor Docker o en una máquina en la nube, y se maneja desde una interfaz web llamada **Agent Canvas**. Se conecta a cualquier LLM y también puede orquestar otros agentes compatibles con ACP (Agent-Client Protocol), como Claude Code, Codex o Gemini.
 
-**El proyecto está cambiando de forma.** El README avisa de que el código se está moviendo: el agente y el servidor viven ahora en `OpenHands/software-agent-sdk` y la interfaz en `OpenHands/agent-canvas`. La versión 1.11.0 del paquete `openhands-ai` es del 9 de julio; la imagen de Agent Canvas del README es una *release candidate* (`1.0.0-rc.11`). Cuenta con cambios.
+**El proyecto ha cambiado de forma.** El agente y el servidor viven en `OpenHands/software-agent-sdk` y la interfaz es Agent Canvas (`OpenHands/agent-canvas`), que el README instala con la imagen estable `agent-canvas:1.58.0`. El paquete `openhands-ai` de PyPI sigue en la 1.11.0, del 9 de julio.
 
 ## Para qué sirve
 
@@ -31,7 +31,7 @@ Cuando quieres agentes de código como servicio interno de tu equipo, autoalojad
 ## Cuándo no
 
 - Para trabajar tú con un agente en la terminal: [[herramientas/opencode]], [[herramientas/aider]] o [[herramientas/claude-code]] son más directos.
-- Si necesitas estabilidad de API ahora mismo: espera a que termine la transición a Agent Canvas.
+- Si dependes del paquete `openhands-ai`: no publica versiones desde julio y el desarrollo sigue en Agent Canvas y el SDK.
 
 > [!peligro] Sin sandbox, acceso total
 > Las opciones «sin *sandbox*» y «desde el código fuente» ejecutan el servidor del agente directamente en tu máquina: **el agente tiene acceso completo a tu sistema de ficheros**. Usa la opción con Docker y monta solo la carpeta de proyectos ([[cursos/seguridad-y-prompt-injection/04-permisos-y-sandbox]]).
@@ -42,16 +42,17 @@ Con *sandbox* Docker, del README (no se ha ejecutado aquí):
 
 ```bash
 export PROJECTS_PATH="$HOME/projects"   # solo esta carpeta será visible para el agente
-mkdir -p "$PROJECTS_PATH" "$HOME/.openhands"
+mkdir -p "$PROJECTS_PATH"
 
 docker run -it --rm \
-  -p 8000:8000 \
-  -v "$HOME/.openhands:/home/openhands/.openhands" \
+  -p 127.0.0.1:8000:8000 \
+  -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true \
+  -v openhands-state:/home/openhands/.openhands \
   -v "${PROJECTS_PATH}:/projects" \
-  ghcr.io/openhands/agent-canvas:1.0.0-rc.11
+  ghcr.io/openhands/agent-canvas:1.58.0
 ```
 
-Abre `http://localhost:8000`, configura el modelo en los ajustes de LLM y elige un proyecto de `/projects`. Para exponerlo a tu equipo, sigue la guía de autoalojamiento y su apartado de endurecimiento de seguridad.
+En Linux con Docker Engine, el usuario 10001 del contenedor tiene que poder leer y escribir en esa carpeta (el README da las opciones). Abre `http://localhost:8000/canvas`, configura el modelo en los ajustes de LLM y elige un proyecto de `/projects`. Para exponerlo a tu equipo, sigue la guía de autoalojamiento y su apartado de endurecimiento de seguridad.
 
 ## Alternativas
 

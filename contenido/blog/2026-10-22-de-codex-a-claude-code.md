@@ -43,7 +43,7 @@ Y arreglé lo que fallaba, siempre en la misma dirección: que el código compru
 
 | 0.4.0 | 0.5.0 |
 |---|---|
-| El orquestador declara qué subagentes corrieron | Un [[glosario/hook|hook]] `SubagentStop` registra cada ejecución y las guards la verifican contra el transcript real |
+| El orquestador declara qué subagentes corrieron | Un [[glosario/hook\|hook]] `SubagentStop` registra cada ejecución y las guards la verifican contra el transcript real |
 | Runner de aceptación stub | Runner real que ejecuta la aceptación aprobada y guarda la evidencia |
 | `acceptance.yaml` con campos de estado y evidencia | Aceptación inmutable, resultados en un archivo aparte y spec congelada por hash al aprobar |
 | `blocked` terminal | `blocked` con salidas humanas: replanificar, reintentar o cancelar |

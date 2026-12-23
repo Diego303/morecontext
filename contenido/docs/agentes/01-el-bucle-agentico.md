@@ -38,9 +38,9 @@ El historial crece en cada vuelta. El mensaje `assistant` se añade tal cual lle
 |---|---|---|
 | `end_turn` | El modelo terminó su turno de forma natural. | Salir del bucle y devolver el texto. |
 | `tool_use` | El modelo pide ejecutar una o más herramientas. | Ejecutar cada `tool_use`, devolver todos los `tool_result` en un único mensaje `user` y volver a llamar. |
-| `max_tokens` | Se alcanzó el límite de [[glosario/max-tokens|max_tokens]] a mitad de respuesta. | La respuesta está cortada. Si había un `tool_use` incompleto, no lo ejecutes. Sube el límite o pide continuar; cuenta los reintentos. |
+| `max_tokens` | Se alcanzó el límite de [[glosario/max-tokens\|max_tokens]] a mitad de respuesta. | La respuesta está cortada. Si había un `tool_use` incompleto, no lo ejecutes. Sube el límite o pide continuar; cuenta los reintentos. |
 | `stop_sequence` | Apareció una de tus `stop_sequences`. | Tratarlo como fin controlado. `resp.stop_sequence` dice cuál. |
-| `pause_turn` | El servidor pausó un turno largo, típico con [[docs/herramientas/03-herramientas-del-servidor|herramientas del lado del servidor]]. | Añadir la respuesta tal cual como mensaje `assistant` y volver a llamar con las mismas `tools` para que continúe. No añadas un mensaje `user` nuevo. |
+| `pause_turn` | El servidor pausó un turno largo, típico con [[docs/herramientas/03-herramientas-del-servidor\|herramientas del lado del servidor]]. | Añadir la respuesta tal cual como mensaje `assistant` y volver a llamar con las mismas `tools` para que continúe. No añadas un mensaje `user` nuevo. |
 | `refusal` | El modelo se niega a continuar por motivos de seguridad. Llega con HTTP 200 y `stop_details.category` (`cyber`, `bio`, `general_harms`…). | No reintentes en bucle. Registra la categoría, devuelve un mensaje claro al usuario y termina, o pasa a un modelo de respaldo. |
 | `model_context_window_exceeded` | La entrada más la salida no caben en la ventana de contexto; la respuesta se cortó al llenarla. | Compacta o recorta el historial antes de seguir: la siguiente llamada tampoco cabrá. |
 

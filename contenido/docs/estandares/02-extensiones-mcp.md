@@ -48,7 +48,7 @@ Las extensiones oficiales pasan por un proceso formal (un SEP del tipo *Extensio
 |---|---|---|
 | MCP Apps | `io.modelcontextprotocol/ui` | Interfaces HTML interactivas dentro de la conversación |
 | Tasks | `io.modelcontextprotocol/tasks` | Operaciones largas con un *handle* duradero y sondeo |
-| Skills over MCP | `io.modelcontextprotocol/skills` | Descubrir [[glosario/skill|skills]] y leer sus archivos como recursos |
+| Skills over MCP | `io.modelcontextprotocol/skills` | Descubrir [[glosario/skill\|skills]] y leer sus archivos como recursos |
 | OAuth Client Credentials | `io.modelcontextprotocol/oauth-client-credentials` | Autenticación máquina a máquina, sin login interactivo |
 | Enterprise-Managed Authorization | `io.modelcontextprotocol/enterprise-managed-authorization` | Control de acceso centralizado con el proveedor de identidad de la empresa |
 | Server Cards | (en `experimental-ext-server-card`) | Describir un servidor remoto antes de conectar |

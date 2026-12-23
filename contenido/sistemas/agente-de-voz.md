@@ -38,7 +38,7 @@ flowchart LR
 | Componente | Responsabilidad | Implementación típica |
 |---|---|---|
 | Transporte de audio | Llevar audio en tiempo real en ambos sentidos | WebRTC en navegador, pasarela telefónica o WebSocket |
-| Detección de actividad de voz y de fin de turno | Saber cuándo empieza a hablar la persona y cuándo ha terminado de verdad | Modelo de VAD ligero para la voz; pausa mínima o un modelo de [[glosario/deteccion-de-turno|detección de fin de turno]] para cerrar el turno |
+| Detección de actividad de voz y de fin de turno | Saber cuándo empieza a hablar la persona y cuándo ha terminado de verdad | Modelo de VAD ligero para la voz; pausa mínima o un modelo de [[glosario/deteccion-de-turno\|detección de fin de turno]] para cerrar el turno |
 | Voz a texto | Transcribir mientras se habla | Servicio de transcripción en *streaming* con resultados parciales |
 | Agente con herramientas | Entender, decidir, llamar herramientas y redactar para el oído | Bucle de [[patrones/08-agente-autonomo]] con *streaming* de la respuesta |
 | Troceador de frases | Enviar al TTS frases completas en cuanto existen | Corte por puntuación sobre el flujo de texto |

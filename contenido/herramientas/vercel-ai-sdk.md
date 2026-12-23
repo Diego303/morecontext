@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [TypeScript]
 url: https://www.npmjs.com/package/ai
 repositorio: https://github.com/vercel/ai
-version: "7.0.157"
-revisado: 2026-10-29
+version: "7.1.18"
+revisado: 2026-12-23
 ---
 
 El AI SDK de Vercel (paquete `ai`, hoy en la v7) es una interfaz común en TypeScript para muchos proveedores: `generateText`, `streamText`, herramientas definidas con zod y `ToolLoopAgent`, que encapsula un agente con su bucle. Los proveedores van en paquetes aparte, como `@ai-sdk/anthropic` 4.0.92.

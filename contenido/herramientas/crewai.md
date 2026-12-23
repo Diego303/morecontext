@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://crewai.com
 repositorio: https://github.com/crewAIInc/crewAI
-version: "1.15.33"
-revisado: 2026-10-29
+version: "1.15.54"
+revisado: 2026-12-23
 ---
 
 CrewAI es un framework de alto nivel con dos piezas. Los **Crews** reúnen agentes con `role`, `goal` y `backstory` y tareas con `description` y `expected_output`, que se ejecutan en secuencia o de forma jerárquica; los **Flows** orquestan pasos por eventos (`@start`, `@listen`, `@router`) con estado Pydantic.

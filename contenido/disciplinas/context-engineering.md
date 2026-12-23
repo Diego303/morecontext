@@ -22,12 +22,12 @@ Las piezas que gestionas:
 
 | Pieza | Pregunta que te haces |
 |---|---|
-| [[glosario/prompt-de-sistema|Prompt de sistema]] | ¿Están las reglas fijas y nada más? |
+| [[glosario/prompt-de-sistema\|Prompt de sistema]] | ¿Están las reglas fijas y nada más? |
 | Definiciones de herramientas | ¿Cada herramienta se justifica? ¿Las descripciones son claras? |
 | Documentos recuperados | ¿Son los relevantes o los primeros que salieron? |
 | Historial | ¿Qué parte sigue haciendo falta? |
 | Resultados de herramientas | ¿Devuelven lo necesario o un volcado entero? |
-| [[glosario/memoria|Memoria]] | ¿Qué se guarda fuera y cuándo se vuelve a cargar? |
+| [[glosario/memoria\|Memoria]] | ¿Qué se guarda fuera y cuándo se vuelve a cargar? |
 
 ## Por qué importa
 
@@ -40,7 +40,7 @@ Los fallos de contexto se disfrazan de fallos del modelo. El agente «se olvida�
 - **Trata el contexto como un presupuesto.** Mide cuántos tokens ocupa cada pieza con `client.messages.count_tokens(...)` antes de añadir nada. Lo explica [[cursos/context-engineering/01-el-contexto-como-presupuesto]].
 - **Pon lo estable delante y lo variable detrás.** Herramientas y sistema primero, conversación después. Así aprovechas el [[glosario/prompt-caching|prompt caching]], que cachea el prefijo en orden `tools` → `system` → `messages`.
 - **Documentos largos arriba, pregunta al final.** Envuelve cada documento en etiquetas (`<documento id="3">…</documento>`) para que el modelo pueda citarlo. Más detalle en [[modelos/07-documentos-largos]].
-- **Recupera en vez de cargarlo todo.** Si el corpus no cabe holgado, usa [[glosario/rag|RAG]] o deja que el agente busque con herramientas cuando lo necesite. Lo que Anthropic llama recuperación *just-in-time*: en el contexto viajan identificadores ligeros (rutas, consultas, URL) y el contenido se lee al usarlo.
+- **Recupera en vez de cargarlo todo.** Si el corpus no cabe holgado, usa [[glosario/rag|RAG]] o deja que el agente busque con herramientas cuando lo necesite. Lo que Anthropic llama recuperación *just-in-time*: en el contexto viajan identificadores ligeros (rutas, consultas, URL) y el contenido se lee al usarlo. La referencia completa de RAG, pieza a pieza, está en [[rag/index]].
 - **Carga las herramientas bajo demanda.** Con muchas herramientas, sus definiciones pueden ocupar más que la tarea. La búsqueda de herramientas con `defer_loading: true` deja en el contexto solo las que el modelo pide ([[glosario/carga-diferida-de-herramientas]], [[recetas/carga-diferida-de-herramientas]]).
 - **Recorta los resultados de herramientas.** Devuelve los campos útiles, pagina las listas y trunca con un aviso («mostrando 20 de 340; usa `pagina=2`»). Ver [[disciplinas/diseno-de-herramientas]].
 - **Compacta cuando el historial crece.** Resume las vueltas antiguas en un estado breve (decisiones, datos confirmados, pendientes) y descarta el detalle. Es la [[glosario/compactacion|compactación]]. La API de Claude la ofrece también en el servidor, en beta, junto con la limpieza de resultados de herramientas antiguos ([[docs/contexto/05-compactacion-y-limpieza-en-el-servidor]]).

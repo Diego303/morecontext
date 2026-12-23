@@ -62,3 +62,5 @@ Con recuperación y memoria resueltas, el siguiente paso es dejar que el modelo 
 - [[cursos/rag-a-fondo/09-cuando-el-rag-vectorial-no-basta]]: GraphRAG, RAG agéntico y contexto largo.
 
 Y si quieres el sistema entero sin depender de ninguna API, [[cursos/agentes-con-modelos-abiertos/05-rag-cien-por-cien-local]] lo monta con modelos abiertos en tu máquina.
+
+La referencia de todo el campo está en [[rag/index]].

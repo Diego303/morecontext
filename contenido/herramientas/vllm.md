@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://docs.vllm.ai
 repositorio: https://github.com/vllm-project/vllm
-version: "0.32.0"
-revisado: 2026-10-29
+version: "0.35.0"
+revisado: 2026-12-23
 ---
 
 vLLM es el servidor de referencia para servir modelos de [[glosario/pesos-abiertos]] en GPU. Agrupa peticiones de muchos usuarios a la vez (*continuous batching*), gestiona el [[glosario/kv-cache]] por bloques y expone endpoints compatibles con OpenAI (`/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`…) y uno compatible con Anthropic (`/v1/messages`). Licencia Apache-2.0; requiere Python ≥ 3.11.

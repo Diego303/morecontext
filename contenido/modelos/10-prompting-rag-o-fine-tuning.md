@@ -27,6 +27,8 @@ Entrenar ajusta los pesos para imitar los ejemplos. Lo que el modelo aprende con
 
 Además, el conocimiento entrenado no se puede citar (no hay fuente que enseñar), no se puede filtrar por usuario (todo el que usa el modelo lo «sabe») y caduca el día que cambia el documento. RAG resuelve esas tres cosas por diseño: el modelo lee el fragmento en el momento de la pregunta, lo cita y solo recibe lo que el usuario puede ver.
 
+Hay datos que lo respaldan. Ovadia et al. (Microsoft, EMNLP 2024) compararon ajuste fino no supervisado y RAG para inyectar conocimiento, y RAG ganó de forma consistente, tanto con conocimiento que el modelo ya había visto como con conocimiento nuevo ([Fine-Tuning or Retrieval?](https://aclanthology.org/2024.emnlp-main.15), resumido en [[biblioteca/rag-frente-a-fine-tuning]]). Cuándo conviene cada opción frente al contexto largo está en [[rag/que-es]].
+
 ## El árbol de decisión
 
 ```mermaid

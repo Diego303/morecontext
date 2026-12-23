@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://docling-project.github.io/docling/
 repositorio: https://github.com/docling-project/docling
-version: "2.145.0"
-revisado: 2026-10-29
+version: "2.159.1"
+revisado: 2026-12-23
 ---
 
 Docling es una biblioteca de Python (proyecto de LF AI & Data) que convierte documentos en una representación estructurada: títulos, párrafos en orden de lectura, tablas, fórmulas e imágenes. Lee PDF, DOCX, PPTX, HTML e imágenes, aplica OCR a los escaneados y exporta a Markdown, HTML o JSON. El **código es MIT**; los modelos que descarga (maquetación, tablas, el VLM GraniteDocling) tienen **cada uno su licencia**, que conviene revisar.

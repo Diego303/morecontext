@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript, Java, Kotlin, Go]
 url: https://google.github.io/adk-docs/
 repositorio: https://github.com/google/adk-python
-version: "2.13.0"
-revisado: 2026-10-29
+version: "2.17.1"
+revisado: 2026-12-23
 ---
 
 Google ADK (Agent Development Kit) es el framework de agentes de Google. Un `Agent` (alias de `LlmAgent`) combina modelo, instrucciones, herramientas y subagentes; `SequentialAgent`, `ParallelAgent` y `LoopAgent` componen workflows, y un `Runner` ejecuta todo con sesiones.
 
-**Licencia**: Apache-2.0, open source (`google-adk` 2.13.0 en Python; `@google/adk` 2.4.0 en npm; el README enlaza también versiones para Java, Kotlin y Go). Lo comercial: **Vertex AI** y el resto de Google Cloud, donde ADK se integra de forma natural, son servicios de pago.
+**Licencia**: Apache-2.0, open source (`google-adk` 2.17.1 en Python; `@google/adk` 2.7.0 en npm; el README enlaza también versiones para Java, Kotlin y Go). Lo comercial: **Vertex AI** y el resto de Google Cloud, donde ADK se integra de forma natural, son servicios de pago.
 
 ## Para qué sirve
 

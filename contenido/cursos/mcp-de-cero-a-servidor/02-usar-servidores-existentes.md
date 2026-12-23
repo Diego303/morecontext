@@ -141,8 +141,8 @@ Conectar un servidor es instalar código que se ejecuta con tus permisos y dar a
 | ¿Quién lo mantiene y puedes leer el código? | se ejecuta con tus permisos y tus credenciales |
 | ¿Fijas la versión? | `npx -y paquete` sin versión instala lo último cada vez; una actualización maliciosa entra sola |
 | ¿Qué credenciales pide y con qué alcance? | un token con permisos de escritura en toda la organización es un riesgo para una tarea de lectura |
-| ¿Qué dicen las descripciones de sus herramientas? | son texto que entra en el contexto del modelo y pueden contener instrucciones ocultas ([[glosario/envenenamiento-de-herramientas|envenenamiento de herramientas]]) |
-| ¿Pueden cambiar después de aprobarlas? | una actualización puede reescribir una descripción ya revisada ([[glosario/rug-pull|rug pull]]); fija versiones y compara |
+| ¿Qué dicen las descripciones de sus herramientas? | son texto que entra en el contexto del modelo y pueden contener instrucciones ocultas ([[glosario/envenenamiento-de-herramientas\|envenenamiento de herramientas]]) |
+| ¿Pueden cambiar después de aprobarlas? | una actualización puede reescribir una descripción ya revisada ([[glosario/rug-pull\|rug pull]]); fija versiones y compara |
 | ¿Cuántas herramientas expone? | cada definición ocupa tokens en todas las llamadas y más herramientas empeoran la elección |
 | ¿Qué herramientas escriben, borran o envían? | son las que deben pedir confirmación en tu host |
 

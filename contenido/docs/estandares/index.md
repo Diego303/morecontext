@@ -27,10 +27,10 @@ Que un estándar esté en una fundación neutral importa en la práctica: ningun
 
 | Necesitas… | Estándar | Lo que intercambias |
 |---|---|---|
-| Que tu agente use una base de datos, una API o un sistema interno | [[glosario/mcp|MCP]] | Herramientas, recursos y prompts de un servidor |
-| Encargar una tarea entera a un agente que no controlas | [[glosario/a2a|A2A]] | Tareas con estado, mensajes y artefactos |
+| Que tu agente use una base de datos, una API o un sistema interno | [[glosario/mcp\|MCP]] | Herramientas, recursos y prompts de un servidor |
+| Encargar una tarea entera a un agente que no controlas | [[glosario/a2a\|A2A]] | Tareas con estado, mensajes y artefactos |
 | Enseñar a tu agente un procedimiento que solo hace falta a veces | Agent Skills | Una carpeta con `SKILL.md`, scripts y referencias |
-| Dar a cualquier agente de código las reglas de tu repositorio | [[glosario/agents-md|AGENTS.md]] | Un archivo Markdown en la raíz |
+| Dar a cualquier agente de código las reglas de tu repositorio | [[glosario/agents-md\|AGENTS.md]] | Un archivo Markdown en la raíz |
 
 Las fronteras son claras. MCP y A2A son **protocolos**: definen mensajes que viajan entre procesos. Agent Skills y AGENTS.md son **formatos de archivo**: definen qué lee el agente desde disco o desde un servidor. Se combinan sin problema: un agente de código lee el AGENTS.md del repositorio, activa una *skill* para preparar la *release*, llama por MCP al sistema de tickets y delega por A2A la revisión legal a un agente de otro equipo.
 

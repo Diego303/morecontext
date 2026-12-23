@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://openai.github.io/openai-agents-python/
 repositorio: https://github.com/openai/openai-agents-python
-version: "0.24.0"
-revisado: 2026-10-29
+version: "0.29.0"
+revisado: 2026-12-23
 ---
 
 El OpenAI Agents SDK (`openai-agents`) es un SDK pequeño para agentes con pocas primitivas: `Agent` (configuración), `Runner` (el bucle), herramientas, *[[glosario/handoff|handoffs]]*, [[glosario/guardrails|guardrails]] y sesiones. Se declara independiente del proveedor: con el extra `[litellm]` funciona con Claude y con modelos locales.
 
-**Licencia**: MIT, open source; la versión JavaScript (`@openai/agents` 0.21.0) también. Lo comercial: el panel de trazas de la plataforma OpenAI, que es **el destino por defecto de las trazas** aunque uses otro modelo.
+**Licencia**: MIT, open source; la versión JavaScript (`@openai/agents` 0.25.0) también. Lo comercial: el panel de trazas de la plataforma OpenAI, que es **el destino por defecto de las trazas** aunque uses otro modelo.
 
 ## Para qué sirve
 

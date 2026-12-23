@@ -11,7 +11,7 @@ lenguajes: [Python, TypeScript]
 url: https://docs.trychroma.com
 repositorio: https://github.com/chroma-core/chroma
 version: "1.5.9"
-revisado: 2026-10-29
+revisado: 2026-12-23
 ---
 
 Chroma es una base de datos vectorial con licencia Apache-2.0 que se usa como biblioteca: `pip install chromadb` y en tres líneas tienes una colección en memoria o en una carpeta. Guarda documentos, [[glosario/embeddings]] y metadatos, y consulta por similitud con filtros `where` (metadatos) y `where_document` (texto). La empresa detrás ofrece además Chroma Cloud, un servicio comercial.

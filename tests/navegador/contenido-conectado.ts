@@ -83,8 +83,55 @@ for (const ancho of ANCHOS) {
   await p.waitForTimeout(500);
   const enPaleta = await p.locator('#buscador [data-resultados] a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
   comprobar(!enPaleta.includes('/mapa-del-contenido/'), 'mapa: buscar «Mapa del contenido» en la paleta no devuelve esta página');
+
+  // Portada /rag/: interacción, anclas y sin scroll
+  const errores: string[] = [];
+  const pr = await ctx.newPage();
+  pr.on('pageerror', (e) => errores.push(e.message));
+  pr.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+  await abrir(pr, '/rag/');
+  comprobar(await sinScroll(pr), 'rag: sin scroll horizontal');
+  comprobar(await pr.locator('[data-hero-rag][data-animando]').count() === 1, 'rag: el hero se anima');
+  comprobar(await pr.locator('[data-hero-rag] [data-controles]').isVisible(), 'rag: los controles del hero se ven');
+  const ids = await pr.locator('.hz h2[id]').evaluateAll((hs) => hs.map((h) => h.id));
+  comprobar(ids.length === 16 && new Set(ids).size === 16, `rag: 16 bloques con id único (${ids.length})`);
+  await pr.locator('.rg-comps [data-comp="rerank"]').click();
+  comprobar(await pr.locator('.rg-pieza.on').count() === 1 && await pr.locator('#pieza-rerank').isVisible(), 'rag: un botón de pieza abre solo su ficha');
+  comprobar(await pr.locator('[data-b="pausa"]').getAttribute('aria-pressed') === 'true', 'rag: abrir una ficha pausa el hero');
+  await pr.keyboard.press('Escape');
+  comprobar(!(await pr.locator('#pieza-rerank').isVisible()), 'rag: Esc cierra la ficha');
+  await pr.locator('.capa-g[data-i="5"] .capa-t').click();
+  comprobar(await pr.locator('#capa-6').isVisible() && !(await pr.locator('#capa-3').isVisible()), 'rag: la torre cambia la ficha de capa');
+  await pr.locator('[data-arbol] [data-no]').click();
+  await pr.locator('[data-arbol] [data-si]').click();
+  comprobar((await pr.locator('[data-q-p]').textContent())?.includes('SQL') === true, 'rag: árbol, «no» y «sí» llevan a datos estructurados');
+  await pr.locator('[data-tri-b="2"]').click();
+  comprobar((await pr.locator('[data-tri-m]').textContent())?.startsWith('Dos de tres') === true, 'rag: apagar una propiedad cambia el mensaje de la trifecta');
+  await pr.locator('[data-rrf-a]').fill('1');
+  await pr.locator('[data-rrf-b]').fill('1');
+  comprobar((await pr.locator('[data-rrf-s]').textContent()) === '0,0328', 'rag: RRF con 1 y 1 da 0,0328');
+  comprobar(errores.length === 0, `rag: sin errores en la consola${errores.length ? ` (${errores.join(' | ')})` : ''}`);
+  await abrir(pr, '/disciplinas/');
+  comprobar(await sinScroll(pr) && await pr.locator('[data-mini-rag]').count() === 1, 'disciplinas: tarjeta de RAG con su plano y sin scroll horizontal');
+  await abrir(pr, '/rag/fuentes/');
+  comprobar(await sinScroll(pr) && await pr.locator('.rg-cabecera .n4').count() === 18, 'rag/fuentes: plano con sus 18 piezas en la cabecera y sin scroll horizontal');
+  await pr.close();
   await ctx.close();
 }
+
+// /rag/ sin JavaScript y con movimiento reducido: la vista estática se lee entera
+const sinJs = await navegador.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+const ps = await sinJs.newPage();
+await ps.goto(`${BASE}/rag/`);
+comprobar(await ps.locator('.rg-pieza:visible').count() === 18, 'rag sin JS: se leen las 18 fichas de piezas');
+comprobar(await ps.locator('.capa-ficha:visible').count() === 8 && await ps.locator('.rg-esc-det:visible').count() === 10, 'rag sin JS: se leen las 8 capas y los 10 niveles');
+comprobar(await ps.locator('[data-log] li').count() > 20 && !(await ps.locator('[data-controles]').isVisible()), 'rag sin JS: traza completa y sin controles');
+await sinJs.close();
+const reducido = await navegador.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+const pm = await reducido.newPage();
+await pm.goto(`${BASE}/rag/`, { waitUntil: 'networkidle' });
+comprobar(await pm.locator('[data-hero-rag][data-animando]').count() === 0, 'rag con movimiento reducido: el hero no se anima');
+await reducido.close();
 
 // Markdown y corpus (no dependen del ancho)
 const receta = mapa.puntos.find((x) => x.c === 'recetas')!.u;

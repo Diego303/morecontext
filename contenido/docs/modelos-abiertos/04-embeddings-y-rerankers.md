@@ -14,10 +14,10 @@ Un modelo de **[[glosario/embeddings|embeddings]]** convierte un texto en un vec
 
 | Tipo | Qué produce | Cuándo | En `sentence-transformers` |
 |---|---|---|---|
-| **Denso** ([[glosario/bi-encoder|bi-encoder]]) | Un vector por texto | Primera etapa: buscar entre millones de fragmentos | `SentenceTransformer` |
+| **Denso** ([[glosario/bi-encoder\|bi-encoder]]) | Un vector por texto | Primera etapa: buscar entre millones de fragmentos | `SentenceTransformer` |
 | ***Sparse*** (SPLADE) | Un vector disperso del tamaño del vocabulario | Búsqueda léxica aprendida; híbrida sin BM25 aparte | `SparseEncoder` |
-| **Multivector** ([[glosario/interaccion-tardia|interacción tardía]], tipo ColBERT) | Un vector por token | Más precisión que el denso, con más almacenamiento | `MultiVectorEncoder` |
-| **Reranker** ([[glosario/cross-encoder|cross-encoder]]) | Una puntuación por par pregunta-documento | Segunda etapa: reordenar los 20–100 primeros | `CrossEncoder` |
+| **Multivector** ([[glosario/interaccion-tardia\|interacción tardía]], tipo ColBERT) | Un vector por token | Más precisión que el denso, con más almacenamiento | `MultiVectorEncoder` |
+| **Reranker** ([[glosario/cross-encoder\|cross-encoder]]) | Una puntuación por par pregunta-documento | Segunda etapa: reordenar los 20–100 primeros | `CrossEncoder` |
 
 El bi-encoder es rápido porque calcula los vectores de los documentos una vez, al indexar. El cross-encoder es más preciso porque ve pregunta y documento a la vez, pero tiene que ejecutarse en cada consulta y con cada candidato: por eso solo se aplica a unos pocos.
 

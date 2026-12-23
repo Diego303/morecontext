@@ -1,0 +1,31 @@
+---
+// Lo recuperado es una superficie de ataque: la trifecta letal (tres propiedades que se encienden y apagan) y el
+// checklist. Sin JS se ven las tres encendidas, con su explicación.
+import { CHECKLIST, FUENTES_CHECKLIST, FUENTES_TRIFECTA, TRIFECTA_TEXTO } from '../../lib/rag/datos/portada';
+import { TRIFECTA_GEO, trifectaSVG } from '../../lib/rag/objetos';
+import { FAM_RAG } from '../../lib/rag/familias';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const ENCENDIDAS = [true, true, true];
+const tri = trifectaSVG(ENCENDIDAS);
+---
+<Seccion mas="seguridad" n="11" titulo="Lo recuperado es una superficie de ataque" lead="Un documento, una web o un correo recuperados pueden traer instrucciones. Si el sistema reúne las tres propiedades de la trifecta letal, una inyección puede sacar datos fuera. Enciende y apaga cada una.">
+  <div class="rg-seg">
+    <div class="card" data-trifecta={JSON.stringify(TRIFECTA_TEXTO)}>
+      <svg class="rg-trif" viewBox={tri.viewBox} role="img" aria-label="Tres círculos solapados: datos privados, contenido no confiable y comunicación hacia fuera. El centro, donde se juntan los tres, es el riesgo de exfiltración." set:html={tri.contenido} />
+      <div class="rg-trif-b" role="group" aria-label="Propiedades del sistema">
+        {TRIFECTA_GEO.map((p, i) => (
+          <button type="button" class="rg-tchip" data-tri-b={i} aria-pressed={ENCENDIDAS[i] ? 'true' : 'false'} style={`--gl:${FAM_RAG[p.f].css}`}>{p.n}</button>
+        ))}
+      </div>
+      <p class="rg-trif-m" aria-live="polite" data-tri-m>{TRIFECTA_TEXTO[3]}</p>
+      <Fuentes lista={FUENTES_TRIFECTA} />
+    </div>
+    <div class="card">
+      <h3>Checklist de seguridad para RAG</h3>
+      <ul class="rg-check">{CHECKLIST.map((c) => <li>{c}</li>)}</ul>
+      <Fuentes lista={FUENTES_CHECKLIST} />
+    </div>
+  </div>
+</Seccion>

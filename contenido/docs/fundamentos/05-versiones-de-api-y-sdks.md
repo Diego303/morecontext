@@ -43,8 +43,8 @@ Cada SDK envía la versión que era vigente cuando salió su versión mayor. Las
 
 | Lenguaje | Paquete | Primera versión con `2026-10-21` |
 |---|---|---|
-| Python | `anthropic` | 2.0.0 (hoy 2.3.0) |
-| TypeScript | `@anthropic-ai/sdk` | 1.0.0 (hoy 1.3.0) |
+| Python | `anthropic` | 2.0.0 (hoy 2.25.0) |
+| TypeScript | `@anthropic-ai/sdk` | 1.0.0 (hoy 1.25.0) |
 | C# | `Anthropic` | 13.0.0 |
 | Go | `github.com/anthropics/anthropic-sdk-go/v2` | 2.0.0 (cambia la ruta de importación) |
 | Java | `com.anthropic:anthropic-java` | 3.0.0 |

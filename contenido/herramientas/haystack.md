@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://github.com/deepset-ai/haystack
 repositorio: https://github.com/deepset-ai/haystack
-version: "3.4.1"
-revisado: 2026-10-29
+version: "3.6.0"
+revisado: 2026-12-23
 ---
 
 Haystack es un framework para construir aplicaciones con modelos como **pipelines**: grafos explícitos de componentes (conversores, *retrievers*, generadores, agentes) que se conectan por sus entradas y salidas. La serie actual es la 3.x (`haystack-ai` 3.4.1), no la 2.x que aparece en muchos tutoriales.

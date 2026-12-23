@@ -288,7 +288,7 @@ Lo probé con un modelo simulado de LangChain y SQLite real: el grafo se para co
 | Quién ejecuta lo aprobado | Tu ejecutor, fuera del modelo | El `ToolNode` al reanudar; la política se revalida dentro de la herramienta |
 | Errores de política | `tool_result` con `is_error` | `ToolNode(handle_tool_errors=PoliticaError)`; sin eso, la excepción corta el grafo |
 | Límite de pasos | Tu `max_pasos` | `recursion_limit` explícito: el valor por defecto es tan alto que no frena nada |
-| Trazas | Tu registro | [[herramientas/langfuse|Langfuse]] o cualquier backend OpenTelemetry; LangSmith es comercial |
+| Trazas | Tu registro | [[herramientas/langfuse\|Langfuse]] o cualquier backend OpenTelemetry; LangSmith es comercial |
 
 Si tu agente cabe en `create_agent`, `HumanInTheLoopMiddleware(interrupt_on={"reembolsar": …})` hace lo mismo sin escribir el nodo de aprobación ([[recetas/aprobacion-humana-con-langgraph]], [[cursos/langchain-y-langgraph/07-humano-en-el-bucle-con-interrupt]]). En otros *frameworks* la pieza se llama `needs_approval=True` (OpenAI Agents SDK) o `requires_approval=True` (Pydantic AI); la tabla completa está en [[docs/frameworks/02-equivalencias]]. Si el grafo no reanuda, mira [[problemas/langgraph-no-reanuda-tras-interrupt]].
 

@@ -1,0 +1,21 @@
+---
+// Cuánto contexto y en qué orden: la curva en U (forma cualitativa) y tres datos con fuente.
+import { ORDEN } from '../../lib/rag/datos/portada';
+import { F } from '../../lib/rag/datos/fuentes';
+import { curvaSVG } from '../../lib/rag/objetos';
+import Seccion from './Seccion.astro';
+import Fuentes from './Fuentes.astro';
+
+const curva = curvaSVG();
+---
+<Seccion mas="reranking-y-contexto" n="08" titulo="Cuánto contexto y en qué orden" lead="Más fragmentos no mejoran la respuesta por sí solos. Los modelos usan mejor lo que está al principio y al final de la ventana que lo que queda en medio, y cada modelo lo sufre en distinto grado: mídelo con el tuyo.">
+  <div class="rg-lm">
+    <figure class="card">
+      <svg class="rg-lm-svg" viewBox={curva.viewBox} role="img" aria-label="Curva en U: el modelo usa mejor la información situada al principio y al final del contexto que la del medio" set:html={curva.contenido} />
+      <figcaption><Fuentes lista={[F.liu]} prefijo="Forma cualitativa, sin escala, de la curva de" /></figcaption>
+    </figure>
+    <ul class="rg-datos">
+      {ORDEN.map((d) => <li class="card rg-dato"><b>{d.v}</b><span>{d.t}.</span><Fuentes lista={[d.fuente]} /></li>)}
+    </ul>
+  </div>
+</Seccion>

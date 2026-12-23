@@ -14,13 +14,13 @@ Las [[glosario/evals|evals]] comprueban, con casos fijos y criterios explícitos
 
 | Necesidad | Herramienta | Versión · licencia |
 |---|---|---|
-| Comparar *prompts* y modelos en YAML, sin código; *red teaming*; CI | [[herramientas/promptfoo\|promptfoo]] | 0.125.1 · MIT (ahora «parte de OpenAI», sigue siendo MIT) |
-| Tests de tu app al estilo pytest, con jueces y métricas de agente | [[herramientas/deepeval\|DeepEval]] | 4.3.2 · Apache-2.0 |
-| Métricas específicas de RAG (fidelidad, precisión del contexto…) | [[herramientas/ragas\|RAGAS]] | 0.4.3 · Apache-2.0 |
-| Evals reproducibles de agentes con *sandbox*, límites y registro | [[herramientas/inspect-ai\|Inspect AI]] (UK AISI) | 0.3.286 · MIT |
+| Comparar *prompts* y modelos en YAML, sin código; *red teaming*; CI | [[herramientas/promptfoo\|promptfoo]] | 0.128.0 · MIT (ahora «parte de OpenAI», sigue siendo MIT) |
+| Tests de tu app al estilo pytest, con jueces y métricas de agente | [[herramientas/deepeval\|DeepEval]] | 4.3.7 · Apache-2.0 |
+| Métricas específicas de RAG (fidelidad, precisión del contexto…) | [[herramientas/ragas\|RAGAS]] | 0.4.4 · Apache-2.0 |
+| Evals reproducibles de agentes con *sandbox*, límites y registro | [[herramientas/inspect-ai\|Inspect AI]] (UK AISI) | 0.3.298 · MIT |
 | Benchmarks académicos de modelos base | lm-evaluation-harness | 0.4.13 · MIT; no sirve para evaluar tu app |
 
-Versiones según PyPI y npm a 29 de octubre de 2026. `evals` de OpenAI no publica versiones en PyPI desde mayo de 2024: no lo uses para proyectos nuevos.
+Versiones según PyPI y npm a 23 de diciembre de 2026. `evals` de OpenAI no publica versiones en PyPI desde mayo de 2024: no lo uses para proyectos nuevos.
 
 ## promptfoo: casos en YAML
 
@@ -90,7 +90,7 @@ print(r.value, r.reason)
 ```
 
 > [!aviso] RAGAS 0.4.3 no importa con `langchain-community` 0.4
-> `pip install ragas` resuelve `langchain-community` 0.4.x y la importación falla con `No module named 'langchain_community.chat_models.vertexai'`. Fija la versión: `pip install ragas==0.4.3 "langchain-community<0.4"`, y mejor en un entorno aparte del de tu agente si este usa LangChain 1.x. La 0.4.3 es de enero de 2026.
+> Con la 0.4.3 (enero de 2026), `pip install ragas` resolvía `langchain-community` 0.4.x y la importación fallaba con `No module named 'langchain_community.chat_models.vertexai'`. La 0.4.4 (14 nov. 2026) importa bien con `langchain-community` 0.4.2 (comprobado el 23 dic. 2026): actualiza, o si te quedas en la 0.4.3, fija `"langchain-community<0.4"`. Mejor en un entorno aparte del de tu agente si este usa LangChain 1.x.
 
 ## Inspect AI: evals de agentes
 
@@ -158,7 +158,7 @@ Más trampas con modelos locales:
 |---|---|---|
 | `llm-rubric` sin proveedor de juez | Llamadas de pago que no esperabas | `defaultTest.options.provider` |
 | Importar `LLMTestCaseParams` en DeepEval 4 | Error de importación | `SingleTurnParams` |
-| `pip install ragas` sin fijar versiones | Importación rota | `ragas==0.4.3 "langchain-community<0.4"` |
+| RAGAS 0.4.3 con `langchain-community` 0.4 | Importación rota | Actualiza a `ragas` 0.4.4, o fija `"langchain-community<0.4"` |
 | Juez local sin validar | Notas infladas | TPR y TNR contra etiquetas humanas |
 | Usar lm-eval-harness para tu app | Mides el modelo base, no tu sistema | promptfoo, DeepEval o Inspect con tus casos |
 

@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [TypeScript]
 url: https://cline.bot
 repositorio: https://github.com/cline/cline
-version: "3.0.74"
-revisado: 2026-10-29
+version: "3.0.77"
+revisado: 2026-12-23
 ---
 
 Cline es un agente de código con licencia Apache-2.0 que se usa como extensión del editor o como CLI (`npm install -g cline`). Separa **planificar** y **actuar** (modos *plan* y *act*), pide aprobación antes de cada herramienta salvo que lo desactives, y declara soporte nativo de [[glosario/mcp]], reglas y [[glosario/skill|skills]]. Acepta la API de varios proveedores y cualquier endpoint compatible con OpenAI.

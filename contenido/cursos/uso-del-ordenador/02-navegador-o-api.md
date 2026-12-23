@@ -36,7 +36,7 @@ flowchart TD
 | Escalón | Qué ve el agente | Fiabilidad | Coste por paso | Mantenimiento |
 |---|---|---|---|---|
 | API | JSON con campos definidos | Alta | Bajo | Bajo: contrato estable y versionado |
-| Servidor [[glosario/mcp|MCP]] | Herramientas ya descritas | Alta, según el servidor | Bajo | Lo mantiene otro (revisa quién) |
+| Servidor [[glosario/mcp\|MCP]] | Herramientas ya descritas | Alta, según el servidor | Bajo | Lo mantiene otro (revisa quién) |
 | Navegador por DOM | Texto y estructura de la página | Media | Medio, según cuánto texto devuelvas | Se rompe si cambia el HTML |
 | Uso del ordenador | Capturas de pantalla | Media-baja | Alto (imágenes) | Se rompe si cambia el aspecto |
 

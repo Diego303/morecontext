@@ -10,7 +10,7 @@ open_source: false
 lenguajes: [Python]
 url: https://huggingface.co/meta-llama/Llama-Guard-4-12B
 version: "4 (12B)"
-revisado: 2026-10-29
+revisado: 2026-12-23
 ---
 
 Llama Guard es una familia de modelos de Meta entrenados para **clasificar** conversaciones, no para responderlas. Le pasas un mensaje del usuario o una respuesta de tu modelo y devuelve si es seguro y, si no lo es, qué categorías incumple, según la taxonomía S1–S14 de MLCommons (S14 es abuso del intérprete de código). La versión vigente es **Llama Guard 4** (12B, abril de 2025), que filtra entrada y salida y admite varias imágenes.

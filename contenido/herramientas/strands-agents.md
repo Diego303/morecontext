@@ -10,13 +10,13 @@ open_source: true
 lenguajes: [Python, TypeScript]
 url: https://strandsagents.com
 repositorio: https://github.com/strands-agents/harness-sdk
-version: "1.62.0"
-revisado: 2026-10-29
+version: "1.70.0"
+revisado: 2026-12-23
 ---
 
 Strands Agents es el SDK de agentes de AWS. Un `Agent` combina modelo, herramientas (funciones con `@tool`) y prompt de sistema, y se llama como una función: `agente("pregunta")`. Para varios agentes trae `GraphBuilder` y `Swarm` en `strands.multiagent`.
 
-**Licencia**: Apache-2.0, open source (`strands-agents` 1.62.0 en Python, estable; `@strands-agents/sdk` 1.22.0 en npm). Lo comercial: **Amazon Bedrock**, que es el proveedor de modelos **por defecto** si no pasas `model=`. Su README lo dice: «For the default Amazon Bedrock model provider, you'll need AWS credentials».
+**Licencia**: Apache-2.0, open source (`strands-agents` 1.70.0 en Python, estable; `@strands-agents/sdk` 1.29.0 en npm). Lo comercial: **Amazon Bedrock**, que es el proveedor de modelos **por defecto** si no pasas `model=`. Su README lo dice: «For the default Amazon Bedrock model provider, you'll need AWS credentials».
 
 ## Para qué sirve
 

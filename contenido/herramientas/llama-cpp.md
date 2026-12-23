@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [C++]
 url: https://github.com/ggml-org/llama.cpp
 repositorio: https://github.com/ggml-org/llama.cpp
-version: "0.7.0"
-revisado: 2026-10-29
+version: "1.2.0"
+revisado: 2026-12-23
 ---
 
 llama.cpp es un motor de inferencia escrito en C/C++ que ejecuta modelos en formato [[glosario/gguf]] en CPU, GPU o Apple Silicon. Trae `llama-server`, un servidor HTTP con endpoints compatibles con OpenAI (chat, completions, responses, embeddings), con la API de mensajes de Anthropic, *rerank* y `/health`. Licencia MIT. Muchas herramientas locales se apoyan en él por debajo.

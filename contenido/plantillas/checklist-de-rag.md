@@ -68,6 +68,13 @@ Pregunta tipo: «<una pregunta real que el sistema debe responder>»
 - [ ] ¿Hay varios clientes (multi-tenant)? Aislamiento: <índice por cliente | filtro obligatorio>
 - [ ] ¿Cómo manejo la inyección de prompt en los documentos? <se tratan como datos; qué herramientas puede usar el modelo>
 - [ ] ¿Qué datos sensibles no deben entrar en el índice ni en los logs? <lista>
+- [ ] ¿Pruebo los permisos? <tests automáticos por rol que fallan si aparece un documento prohibido>
+- [ ] ¿Quién puede escribir en el corpus? <control de escritura y registro de procedencia>
+- [ ] ¿El agente que lee contenido externo puede escribir o enviar? <sin herramientas de escritura, o con confirmación humana>
+- [ ] ¿Se renderizan enlaces o imágenes externas que genera el modelo? <no, o solo de dominios en una lista permitida>
+- [ ] ¿Trato los embeddings como datos sensibles? Se pueden invertir: <cifrado y control de acceso>
+- [ ] ¿Qué límites de coste y de pasos hay por sesión? <tokens, pasos, tiempo>
+- [ ] ¿Cada cuánto hago red teaming con documentos envenenados? <frecuencia y responsable>
 
 ### Evaluación
 - [ ] ¿Cómo evalúo la recuperación? Conjunto: <n preguntas con su documento esperado> · Métricas: <Recall@K, MRR>
@@ -78,6 +85,13 @@ Pregunta tipo: «<una pregunta real que el sistema debe responder>»
 - [ ] ¿Qué pasa cuando cambia o se borra un documento? <reindexado incremental por id y hash>
 - [ ] ¿Cómo detecto documentos obsoletos? <campo de vigencia y alerta>
 - [ ] ¿Cómo versiono el modelo de embeddings? Cambiarlo obliga a reindexar todo: <procedimiento>
+
+### Gobierno del corpus
+- [ ] ¿Cada fuente tiene propietario y ciclo de revisión? <responsable · cada cuánto>
+- [ ] ¿Hay una fuente de verdad por tema? <cómo deduplico versiones y borradores>
+- [ ] ¿Guardo el linaje de cada fragmento? <documento, versión, fecha de ingesta>
+- [ ] ¿Registro las preguntas sin respuesta y a quién llegan? <lista de huecos y equipo dueño>
+- [ ] ¿Cómo retiro un documento de índices, cachés y memorias? <proceso y constancia>
 
 ### Observabilidad, coste y latencia
 - [ ] ¿Qué registro por consulta? <consulta, ids recuperados con puntuación, filtros, contexto enviado, modelo, tokens, latencia, respuesta>
@@ -134,3 +148,4 @@ Pregunta tipo: «¿Cuántos días de vacaciones tengo si entré en marzo?»
 - [[recetas/depurar-un-rag]]: ocho preguntas cuando responde mal.
 - [[sistemas/rag-con-citas]]: un RAG completo con citas verificables.
 - [[problemas/el-rag-no-encuentra-el-documento]] · [[problemas/el-rag-encuentra-pero-responde-mal]]
+- [[rag/seguridad]]: las amenazas y el checklist de seguridad comentado · [[rag/conocimiento]]: el gobierno del corpus.

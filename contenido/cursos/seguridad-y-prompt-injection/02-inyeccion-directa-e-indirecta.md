@@ -50,7 +50,7 @@ Los vectores habituales:
 | Documento compartido | un párrafo en un PDF o en una hoja de cálculo que pide modificar el resumen |
 | Fragmento recuperado por RAG | una página de la wiki editada por cualquiera del equipo |
 | Resultado de herramienta | el campo `descripcion` de un issue público, la biografía de un perfil, un comentario de código |
-| Definición de herramienta | la descripción de una herramienta de un servidor MCP de terceros con instrucciones ocultas ([[glosario/envenenamiento-de-herramientas|envenenamiento de herramientas]]) |
+| Definición de herramienta | la descripción de una herramienta de un servidor MCP de terceros con instrucciones ocultas ([[glosario/envenenamiento-de-herramientas\|envenenamiento de herramientas]]) |
 | Skill de terceros | un `SKILL.md` o un script incluido en una skill instalada de un registro público |
 | Memoria persistente | una nota que el agente guardó tras leer contenido malicioso y que relee en sesiones futuras |
 

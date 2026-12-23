@@ -10,8 +10,8 @@ open_source: true
 lenguajes: [Python]
 url: https://deepeval.com
 repositorio: https://github.com/confident-ai/deepeval
-version: "4.3.2"
-revisado: 2026-10-29
+version: "4.3.7"
+revisado: 2026-12-23
 ---
 
 DeepEval es un framework de [[glosario/evals]] en Python con licencia Apache-2.0. Escribes cada caso como un test de pytest (`LLMTestCase` con entrada, salida real y salida esperada), eliges métricas y lo lanzas con `deepeval test run`. Trae métricas genéricas con [[glosario/modelo-juez]] (`GEval`, con tu propio criterio), de RAG y de agentes (`TaskCompletionMetric`, `ToolCorrectnessMetric`).

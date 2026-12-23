@@ -1,0 +1,32 @@
+---
+// Ocho capas: torre isométrica (cada capa es un botón) y su ficha. Sin JS se leen las ocho fichas; con JS, la elegida.
+import { CAPAS, CAPA_INICIAL } from '../../lib/rag/datos/portada';
+import { torreSVG } from '../../lib/rag/objetos';
+import { FAM_RAG } from '../../lib/rag/familias';
+import { resolverEnlaces } from '../../lib/contenido';
+import Seccion from './Seccion.astro';
+
+const idFicha = (i: number) => `capa-${i + 1}`;
+const torre = torreSVG(CAPAS, CAPA_INICIAL, idFicha);
+---
+<Seccion mas="anatomia" n="02" titulo="Ocho capas, de los datos a la calidad" lead="Cada capa responde a una pregunta. Las cinco primeras son el pipeline; las tres últimas deciden cuándo se busca, cómo se gestiona la ventana y cómo se mide.">
+  <div class="rg-capas" data-capas>
+    <div class="rg-torre" data-pagefind-ignore>
+      <svg class="rg-torre-svg" viewBox={torre.viewBox} role="group" aria-label="Las ocho capas de un sistema RAG, de conocimiento abajo a calidad arriba: elige una" set:html={torre.contenido} />
+    </div>
+    <ol class="rg-capa-fichas">
+      {CAPAS.map((c, i) => {
+        const enlaces = resolverEnlaces(c.paginas.map((p) => `[[${p}]]`));
+        return (
+          <li class:list={['card', 'capa-ficha', { on: i === CAPA_INICIAL }]} id={idFicha(i)} data-capa={i} style={`--gl:${FAM_RAG[c.f].css}`}>
+            <span class="capa-n">capa {i + 1} de {CAPAS.length}</span>
+            <h3>{c.n}</h3>
+            <p class="capa-q">{c.q}</p>
+            <p>{c.d}</p>
+            {enlaces.length > 0 && <p class="capa-ps">{enlaces.map((e) => <a class="tag c" href={e.url}>{e.titulo}</a>)}</p>}
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</Seccion>
