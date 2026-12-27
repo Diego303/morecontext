@@ -26,6 +26,8 @@ const tituloCompleto = titulo === SITIO.nombre ? `${SITIO.nombre} · Más contex
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const imagenAbs = new URL(imagen, Astro.site).href;
 const ld = jsonld && JSON.stringify(jsonld).replace(/</g, '\\u003c');
+// Cloudflare Web Analytics: el beacon solo se carga en el dominio real (ni en dev ni en la preview de CI).
+const CLOUDFLARE_TOKEN = '8718ed7061de4f5ab2ef061f07a82f8a';
 ---
 <!doctype html>
 <html lang="es">
@@ -81,5 +83,15 @@ const ld = jsonld && JSON.stringify(jsonld).replace(/</g, '\\u003c');
       import '../scripts/aprender.ts';
       import '../scripts/mermaid.ts';
     </script>
+    {import.meta.env.PROD && (
+      <script is:inline define:vars={{ dominio: new URL(SITIO.url).hostname, beacon: `https://static.cloudflareinsights.com/beacon.min.js?token=${CLOUDFLARE_TOKEN}` }}>
+        if (location.hostname === dominio) {
+          const s = document.createElement('script');
+          s.type = 'module';
+          s.src = beacon;
+          document.body.append(s);
+        }
+      </script>
+    )}
   </body>
 </html>
