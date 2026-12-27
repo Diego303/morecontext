@@ -81,5 +81,6 @@ const ld = jsonld && JSON.stringify(jsonld).replace(/</g, '\\u003c');
       import '../scripts/aprender.ts';
       import '../scripts/mermaid.ts';
     </script>
+    {import.meta.env.PROD && (<script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8718ed7061de4f5ab2ef061f07a82f8a"}'></script>)}
   </body>
 </html>
